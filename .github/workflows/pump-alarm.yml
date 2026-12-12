@@ -1,0 +1,54 @@
+name: Pump Alarmi
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # her 5 dakikada (GitHub'ın izin verdiği en kısa aralık)
+  workflow_dispatch:        # elle çalıştırma butonu
+    inputs:
+      test:
+        description: "Sadece test bildirimi gönder"
+        type: boolean
+        default: false
+
+concurrency:
+  group: pump-alarm
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Önceki durumu geri yükle
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: pump-state-${{ github.run_id }}
+          restore-keys: pump-state-
+
+      - name: Tarama
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          EMAIL_TO: ${{ vars.EMAIL_TO }}
+          THRESHOLD_PCT: ${{ vars.THRESHOLD_PCT }}
+          WINDOW_MINUTES: ${{ vars.WINDOW_MINUTES }}
+          COOLDOWN_MINUTES: ${{ vars.COOLDOWN_MINUTES }}
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then
+            python3 pump_alert_cloud.py --test
+          else
+            python3 pump_alert_cloud.py
+          fi
+
+      - name: Durumu kaydet
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state.json
+          key: pump-state-${{ github.run_id }}
+
