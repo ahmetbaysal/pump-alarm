@@ -50,3 +50,9 @@ Linke dokunduğunda web sitesi yerine doğrudan **TradingView mobil uygulamasın
 - Her çalışma 340 dakika (~5.5 saat) boyunca her 5 dakikada bir 1 dakikalık mumları tarar, durumu (`state.json`) önbelleğe kaydeder ve bitmeden önce bir sonraki çalışmayı `workflow_dispatch` ile sıraya alır.
 - `schedule` (6 saatte bir) yalnızca zincir koparsa yedek kurtarma olarak durur.
 - `Keepalive` işi ayda bir küçük bir commit atarak GitHub'ın zamanlanmış yedek işini aktif tutar.
+
+## Uzun Vadeli Çalışma ve Sağlık Kontrolü
+- **Sistemin hayatta olduğunu anlama:** Her gün **09:00 (TSİ)** civarı Telegram'a günlük özet mesajı gelir. O mesaj geliyorsa taramalar kesintisiz devam ediyor demektir.
+- **Geçici kesintiler:** OKX API'de kısa bakım olursa tarama döngüsü kırılmaz; 5 dakikada bir tekrar dener. Kesinti uzarsa en fazla 3 saatte bir Telegram'dan uyarı verir.
+- **Kaynak limitleri:** Depo `public` olduğu için GitHub Actions dakikası ücretsiz ve sınırsızdır. `state.json` 24 saatten eski kayıtları otomatik temizler; `RAPOR.md` son 100 işlemi gösterir.
+- **Yıllık bakım notları:** Birkaç yılda bir GitHub eski action sürümlerini (ör. `@v6`) güncelleyebilir veya `coins.txt` içindeki delist olmuş coinleri yenilemek isteyebilirsin.
