@@ -2,7 +2,7 @@ name: Pump Alarmi
 
 on:
   schedule:
-    - cron: "*/5 * * * *"   # her 5 dakikada (GitHub'ın izin verdiği en kısa aralık)
+    - cron: "3-58/5 * * * *"   # her 5 dakikada (GitHub'ın izin verdiği en kısa aralık)
   workflow_dispatch:        # elle çalıştırma butonu
     inputs:
       test:
