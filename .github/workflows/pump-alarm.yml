@@ -16,7 +16,7 @@ on:
 
 permissions:
   actions: write
-  contents: read
+  contents: write
 
 concurrency:
   group: pump-alarm
@@ -60,6 +60,10 @@ jobs:
           WINDOW_MINUTES: ${{ vars.WINDOW_MINUTES }}
           COOLDOWN_MINUTES: ${{ vars.COOLDOWN_MINUTES }}
           HEARTBEAT_HOUR: ${{ vars.HEARTBEAT_HOUR }}
+          SIM_TRADE_USD: ${{ vars.SIM_TRADE_USD }}
+          SIM_TP_PCT: ${{ vars.SIM_TP_PCT }}
+          SIM_SL_PCT: ${{ vars.SIM_SL_PCT }}
+          SIM_FEE_PCT: ${{ vars.SIM_FEE_PCT }}
         run: python3 pump_alert_cloud.py
 
       - name: Sürekli tarama döngüsü (5.5 saat)
@@ -71,6 +75,10 @@ jobs:
           WINDOW_MINUTES: ${{ vars.WINDOW_MINUTES }}
           COOLDOWN_MINUTES: ${{ vars.COOLDOWN_MINUTES }}
           HEARTBEAT_HOUR: ${{ vars.HEARTBEAT_HOUR }}
+          SIM_TRADE_USD: ${{ vars.SIM_TRADE_USD }}
+          SIM_TP_PCT: ${{ vars.SIM_TP_PCT }}
+          SIM_SL_PCT: ${{ vars.SIM_SL_PCT }}
+          SIM_FEE_PCT: ${{ vars.SIM_FEE_PCT }}
         run: python3 pump_alert_cloud.py --loop 340 --every 300
 
       - name: Durumu kaydet
