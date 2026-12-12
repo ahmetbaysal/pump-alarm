@@ -165,7 +165,7 @@ def notify(alerts):
     lines = [f"🚀 <b>PUMP ALARMI</b> ({now}) — {WINDOW} dk'da >%{THRESHOLD:g}\n"]
     for a in alerts:
         c = a["sym"].replace("-USDT", "")
-        tv = f"https://www.tradingview.com/chart/?symbol=OKX:{c}USDT"
+        tv = f"https://www.tradingview.com/chart/?symbol=OKX%3A{c}USDT"
         t = datetime.fromtimestamp(a["ts"] / 1000, TR).strftime("%H:%M")
         lines.append(f"<b>{c}</b>  +{a['pct']:.2f}%  ({a['lo']:.6g} → {a['peak']:.6g}, {t})\n"
                      f"   şimdi: {a['last']:.6g} · {a['cat']} · <a href=\"{tv}\">grafik</a>")
