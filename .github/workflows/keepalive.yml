@@ -1,7 +1,7 @@
 name: Keepalive
 
 # GitHub, 60 gün boyunca hiç commit olmayan depolarda zamanlanmış işleri durdurur.
-# Bu iş ayda bir küçük bir commit atarak alarmın kesintisiz çalışmasını sağlar.
+# Bu iş ayda bir küçük bir commit atarak yedek zamanlayıcının aktif kalmasını sağlar.
 on:
   schedule:
     - cron: "0 6 1 * *"
@@ -14,11 +14,10 @@ jobs:
   keepalive:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: |
           date -u +"%Y-%m-%dT%H:%M:%SZ" > .keepalive
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add .keepalive
-          git commit -m "keepalive" && git push
-
+          git diff --cached --quiet || (git commit -m "keepalive" && git push)
