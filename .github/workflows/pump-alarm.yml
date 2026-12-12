@@ -45,7 +45,7 @@ jobs:
         run: python3 pump_alert_cloud.py --test
 
       - name: OKX erişim kontrolü
-        if: inputs.test != true
+        if: inputs.test != true && inputs.once == true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -89,18 +89,19 @@ jobs:
           key: pump-state-${{ github.run_id }}
 
       - name: Sonraki döngüyü başlat (devir)
-        if: success() && inputs.test != true && inputs.once != true
+        if: always() && !cancelled() && inputs.test != true && inputs.once != true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          QUEUED=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+          QUEUED=$(curl -fsS --retry 5 --retry-delay 10 --retry-all-errors \
+            -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pump-alarm.yml/runs?status=queued&per_page=1" \
             | python3 -c "import json,sys; print(json.load(sys.stdin).get('total_count', 0))")
           if [ "$QUEUED" -gt 0 ]; then
             echo "Sırada zaten bekleyen bir çalışma var, ek tetikleme atlandı."
           else
-            curl -fsS -X POST \
+            curl -fsS --retry 5 --retry-delay 10 --retry-all-errors -X POST \
               -H "Authorization: Bearer $GH_TOKEN" \
               -H "Accept: application/vnd.github+json" \
               "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pump-alarm.yml/dispatches" \
