@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400">
+<defs><style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;}
+.title{fill:#f0f6fc;font-size:17px;font-weight:700}
+.sub{fill:#8b949e;font-size:12px}
+.k-lbl{fill:#8b949e;font-size:11px}
+.k-val{font-size:17px;font-weight:700}
+.ax{fill:#8b949e;font-size:11px}
+</style></defs>
+<rect width="920" height="400" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="24" y="32" class="title">Simülasyon Kâr/Zarar Grafiği ($1,000 / İşlem)</text>
+<text x="24" y="50" class="sub">Kural: Alert fiyatından giriş · TP +%10 · SL -%2 · Son güncelleme: 13.12.2026 00:13 TSİ</text>
+<rect x="24.0" y="62" width="166.4" height="44" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="34.0" y="78" class="k-lbl">Gerçekleşen K/Z</text>
+<text x="34.0" y="98" class="k-val" fill="#3fb950">+$0.00</text>
+<rect x="200.4" y="62" width="166.4" height="44" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="210.4" y="78" class="k-lbl">Açık K/Z</text>
+<text x="210.4" y="98" class="k-val" fill="#3fb950">+$0.00</text>
+<rect x="376.8" y="62" width="166.4" height="44" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="386.8" y="78" class="k-lbl">Toplam Net</text>
+<text x="386.8" y="98" class="k-val" fill="#3fb950">+$0.00</text>
+<rect x="553.2" y="62" width="166.4" height="44" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="563.2" y="78" class="k-lbl">TP / SL (Başarı)</text>
+<text x="563.2" y="98" class="k-val" fill="#58a6ff">0 / 0 (%0)</text>
+<rect x="729.6" y="62" width="166.4" height="44" rx="8" fill="#161b22" stroke="#30363d"/>
+<text x="739.6" y="78" class="k-lbl">Açık Pozisyon</text>
+<text x="739.6" y="98" class="k-val" fill="#d29922">0 adet</text>
+<line x1="76" y1="348.0" x2="884" y2="348.0" stroke="#21262d"/>
+<text x="68" y="352.0" text-anchor="end" class="ax">-$64.00</text>
+<line x1="76" y1="290.5" x2="884" y2="290.5" stroke="#21262d"/>
+<text x="68" y="294.5" text-anchor="end" class="ax">-$32.00</text>
+<line x1="76" y1="233.0" x2="884" y2="233.0" stroke="#21262d"/>
+<text x="68" y="237.0" text-anchor="end" class="ax">+$0.00</text>
+<line x1="76" y1="175.5" x2="884" y2="175.5" stroke="#21262d"/>
+<text x="68" y="179.5" text-anchor="end" class="ax">+$32.00</text>
+<line x1="76" y1="118.0" x2="884" y2="118.0" stroke="#21262d"/>
+<text x="68" y="122.0" text-anchor="end" class="ax">+$64.00</text>
+<line x1="76" y1="233.0" x2="884" y2="233.0" stroke="#484f58" stroke-dasharray="5,4"/>
+<text x="480.0" y="233.0" text-anchor="middle" fill="#8b949e" font-size="14">Henüz TP veya SL ile kapanan işlem yok — kapanan işlemler burada çizilecek.</text>
+</svg>
