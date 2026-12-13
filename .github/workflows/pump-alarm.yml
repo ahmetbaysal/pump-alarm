@@ -41,8 +41,8 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: state.json
-          key: pump-state-${{ github.run_id }}
-          restore-keys: pump-state-
+          key: pump-v3-state-${{ github.run_id }}
+          restore-keys: pump-v3-state-
 
       - name: Test bildirimi
         if: inputs.test == true
@@ -82,6 +82,9 @@ jobs:
           MAX_DROP_PEAK_PCT: ${{ vars.MAX_DROP_PEAK_PCT }}
           BTC_MAX_DROP_15M: ${{ vars.BTC_MAX_DROP_15M }}
           REQUIRE_GREEN_CANDLE: ${{ vars.REQUIRE_GREEN_CANDLE }}
+          MAX_OPEN_TRADES: ${{ vars.MAX_OPEN_TRADES }}
+          DAILY_MAX_LOSS_R: ${{ vars.DAILY_MAX_LOSS_R }}
+          MAX_ASK_WALL_RATIO: ${{ vars.MAX_ASK_WALL_RATIO }}
         run: python3 pump_alert_cloud.py
 
       - name: Sürekli tarama döngüsü (5.5 saat)
@@ -108,6 +111,9 @@ jobs:
           MAX_DROP_PEAK_PCT: ${{ vars.MAX_DROP_PEAK_PCT }}
           BTC_MAX_DROP_15M: ${{ vars.BTC_MAX_DROP_15M }}
           REQUIRE_GREEN_CANDLE: ${{ vars.REQUIRE_GREEN_CANDLE }}
+          MAX_OPEN_TRADES: ${{ vars.MAX_OPEN_TRADES }}
+          DAILY_MAX_LOSS_R: ${{ vars.DAILY_MAX_LOSS_R }}
+          MAX_ASK_WALL_RATIO: ${{ vars.MAX_ASK_WALL_RATIO }}
         run: python3 pump_alert_cloud.py --loop 340 --every 300
 
       - name: Durumu kaydet
@@ -115,7 +121,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: state.json
-          key: pump-state-${{ github.run_id }}
+          key: pump-v3-state-${{ github.run_id }}
 
       - name: Sonraki döngüyü başlat (devir)
         if: always() && !cancelled() && inputs.test != true && inputs.once != true

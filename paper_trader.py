@@ -92,6 +92,7 @@ def export_csv(path, trades):
         "entry_price", "tp_price", "sl_price", "exit_price", "last_price",
         "pnl_usd", "pnl_pct", "unrealized_pnl_usd", "be_active",
         "vol15", "med15", "vol_med_x", "spread_pct", "wick_pct",
+        "ofi", "ask_wall_ratio", "taker_buy_pct",
     ]
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
@@ -153,6 +154,9 @@ def open_trade(store, alert, now_ms, opened_candle_ts, params=None):
         "vol_med_x": round(float(alert.get("vol_med_x", 0.0)), 2),
         "spread_pct": round(float(alert.get("spread_pct", 0.0)), 3),
         "wick_pct": round(float(alert.get("wick_pct", 0.0)), 1),
+        "ofi": alert.get("ofi"),
+        "ask_wall_ratio": alert.get("ask_wall_ratio"),
+        "taker_buy_pct": alert.get("taker_buy_pct"),
     }
     store["trades"].append(trade)
     return trade
@@ -665,3 +669,73 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
     ]
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
+
+
+def today_realized_r(trades, now_ms=None, default_risk=20.0):
+    now_dt = datetime.fromtimestamp(now_ms / 1000, TR) if now_ms else datetime.now(TR)
+    today = now_dt.strftime("%Y-%m-%d")
+    total_r = 0.0
+    for t in trades:
+        if t["status"] in ("TP", "SL", "BE") and (t.get("closed_at") or "").startswith(today):
+            total_r += _trade_pnl(t, default_risk)[1]
+    return round(total_r, 2)
+
+
+def export_dashboard_json(json_path, trades, fake_items=None, blocked_info=None, params=None, safety_info=None):
+    """GitHub Pages canlı web paneli için docs/data.json üretir."""
+    params = params or sim_params()
+    st = compute_stats(trades, default_risk=params["risk_usd"])
+    os.makedirs(os.path.dirname(json_path), exist_ok=True)
+
+    curve = []
+    cum_usd, cum_r = 0.0, 0.0
+    for t in st["closed"]:
+        u_usd, r_val = _trade_pnl(t, params["risk_usd"])
+        cum_usd = round(cum_usd + u_usd, 2)
+        cum_r = round(cum_r + r_val, 2)
+        curve.append({
+            "id": t["id"], "coin": t["coin"], "status": t["status"],
+            "closed_at": t["closed_at"], "pnl_usd": u_usd, "pnl_r": r_val,
+            "cum_usd": cum_usd, "cum_r": cum_r,
+        })
+
+    def norm_trade(t):
+        u_usd, r_val = _trade_pnl(t, params["risk_usd"])
+        stt = t["status"]
+        last_p = t["exit_price"] if (stt != "OPEN" and t.get("exit_price") is not None) else t["last_price"]
+        return {
+            **t,
+            "last_or_exit": last_p,
+            "calc_usd": u_usd,
+            "calc_r": r_val,
+        }
+
+    payload = {
+        "updated_at": datetime.now(TR).strftime("%d.%m.%Y %H:%M TSİ"),
+        "today": st["today"],
+        "rules": params,
+        "safety": safety_info or {},
+        "summary": {
+            "total": st["total"],
+            "closed": len(st["closed"]),
+            "open": len(st["opened"]),
+            "tp": st["tp"],
+            "sl": st["sl"],
+            "be": st["be"],
+            "win_rate": st["win_rate"],
+            "realized": st["realized"],
+            "realized_r": st["realized_r"],
+            "unrealized": st["unrealized"],
+            "unrealized_r": st["unrealized_r"],
+            "net_total": st["net_total"],
+            "net_total_r": st["net_total_r"],
+        },
+        "equity_curve": curve,
+        "today_trades": [norm_trade(t) for t in reversed(st["today_trades"])],
+        "daily": [{"date": d, **row} for d, row in st["daily"].items()],
+        "trades": [norm_trade(t) for t in reversed(trades)],
+        "fake_pumps": list(reversed((fake_items or [])[-100:])),
+        "blocked": [{"coin": k.replace("-USDT", ""), "reason": v} for k, v in sorted((blocked_info or {}).items())],
+    }
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)

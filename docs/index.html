@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKX Pump Alarmı — Canlı K/Z Paneli</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--bd:#30363d;--tx:#e6edf3;--mut:#8b949e;--g:#3fb950;--r:#f85149;--b:#58a6ff;--y:#d29922}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+  h1{font-size:20px;margin:0}
+  .sub{color:var(--mut);font-size:12.5px;margin-top:3px}
+  .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 12px;font-size:12.5px;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--b)}
+  .btn.active{background:#1f6feb;border-color:#388bfd;color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px}
+  .kpi .lbl{color:var(--mut);font-size:11.5px;margin-bottom:4px}
+  .kpi .val{font-size:20px;font-weight:700}
+  .kpi .subv{color:var(--mut);font-size:11.5px;margin-top:3px}
+  .box{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin-bottom:18px}
+  .box-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .box-title{font-size:15px;font-weight:700;margin:0}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .search{margin-left:auto;background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:7px 11px;font-size:12.5px;min-width:190px}
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:9px 10px;border-bottom:1px solid #21262d;white-space:nowrap;text-align:left}
+  th{color:var(--mut);font-weight:600;font-size:11.5px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:hover td{background:rgba(88,166,255,.04)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+  .b-TP{background:rgba(63,185,80,.15);color:var(--g)}
+  .b-SL{background:rgba(248,81,73,.15);color:var(--r)}
+  .b-BE{background:rgba(88,166,255,.15);color:var(--b)}
+  .b-OPEN{background:rgba(210,153,34,.15);color:var(--y)}
+  .pos{color:var(--g);font-weight:700}.neg{color:var(--r);font-weight:700}.neu{color:var(--mut)}
+  .empty{text-align:center;color:var(--mut);padding:24px 10px;font-size:13px}
+  svg{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>OKX Pump Alarmı &amp; R:R Simülasyon Paneli</h1>
+      <div class="sub" id="meta">Yükleniyor...</div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="loadData()">Yenile</button>
+      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/RAPOR.md" target="_blank">RAPOR.md</a>
+      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/benchmarks/v1_vs_v2_benchmark.md" target="_blank">Benchmark</a>
+      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/archive/v1_2026-12-13/RAPOR.md" target="_blank">v1 Arşivi</a>
+    </div>
+  </header>
+
+  <div class="grid" id="kpis"></div>
+
+  <div class="box">
+    <div class="box-head">
+      <h2 class="box-title">Kümülatif Kâr / Zarar Eğrisi</h2>
+      <div class="actions">
+        <button class="btn active" id="modeR" onclick="setMode('r')">R Cinsinden</button>
+        <button class="btn" id="modeUSD" onclick="setMode('usd')">Dolar ($)</button>
+      </div>
+    </div>
+    <div id="chart"></div>
+  </div>
+
+  <div class="box">
+    <div class="tabs">
+      <button class="btn active" data-tab="today" onclick="setTab('today',this)">Bugün Açılanlar</button>
+      <button class="btn" data-tab="all" onclick="setTab('all',this)">Tüm İşlemler</button>
+      <button class="btn" data-tab="daily" onclick="setTab('daily',this)">Günlük Özet</button>
+      <button class="btn" data-tab="fake" onclick="setTab('fake',this)">Fake Pump Takibi</button>
+      <button class="btn" data-tab="blocked" onclick="setTab('blocked',this)">Delist / Engelli</button>
+      <input class="search" id="q" placeholder="Coin ara (örn. VINE, JOE)..." oninput="renderTable()">
+    </div>
+    <div class="tbl-wrap" id="tbl"></div>
+  </div>
+</div>
+
+<script>
+let DATA = null, MODE = 'r', TAB = 'today';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmtUSD = v => (v >= 0 ? '+$' : '-$') + Math.abs(Number(v || 0)).toFixed(2);
+const fmtR = v => (v >= 0 ? '+' : '-') + Math.abs(Number(v || 0)).toFixed(2) + 'R';
+const fmtPx = v => v == null ? '-' : Number(v).toPrecision(5).replace(/\.?0+$/,'');
+const clsP = v => v > 0 ? 'pos' : (v < 0 ? 'neg' : 'neu');
+
+function setMode(m) {
+  MODE = m;
+  document.getElementById('modeR').classList.toggle('active', m === 'r');
+  document.getElementById('modeUSD').classList.toggle('active', m === 'usd');
+  renderChart();
+}
+
+function setTab(t, btn) {
+  TAB = t;
+  document.querySelectorAll('.tabs .btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+
+function renderKPIs() {
+  const s = DATA.summary || {}, sf = DATA.safety || {}, r = DATA.rules || {};
+  const tripped = sf.circuit_tripped ? 'FREMLENDİ ⛔' : 'Aktif ✅';
+  const cards = [
+    ['Toplam Net (R / $)', `${fmtR(s.net_total_r)}`, `${fmtUSD(s.net_total)} · Gerçekleşen ${fmtR(s.realized_r)}`, s.net_total >= 0 ? 'var(--g)' : 'var(--r)'],
+    ['Kazanma Oranı', (s.tp + s.sl) ? `%${s.win_rate}` : '—', `${s.tp || 0} TP / ${s.sl || 0} SL / ${s.be || 0} BE`, 'var(--b)'],
+    ['Açık Pozisyon', `${s.open || 0} / ${sf.max_open || 5}`, `Anlık: ${fmtR(s.unrealized_r)} (${fmtUSD(s.unrealized)})`, 'var(--y)'],
+    ['Bugün Gerçekleşen', `${fmtR(sf.today_pnl_r || 0)}`, `Günlük Fren: ${sf.daily_max_loss_r ?? -3}R (${tripped})`, (sf.today_pnl_r || 0) >= 0 ? 'var(--g)' : 'var(--r)'],
+    ['Fake Pump Filtresi', `${(DATA.fake_pumps || []).length} kayıt`, `${(DATA.blocked || []).length} delist/haber engelli`, 'var(--tx)'],
+  ];
+  document.getElementById('kpis').innerHTML = cards.map(([l,v,sub,c]) =>
+    `<div class="kpi"><div class="lbl">${l}</div><div class="val" style="color:${c}">${v}</div><div class="subv">${sub}</div></div>`
+  ).join('');
+}
+
+function renderChart() {
+  const curve = DATA.equity_curve || [];
+  const el = document.getElementById('chart');
+  if (!curve.length) {
+    el.innerHTML = `<div class="empty">Henüz kapanan işlem yok — ilk işlem kapandığında kümülatif ${MODE === 'r' ? 'R' : '$'} eğrisi burada çizilecek.</div>`;
+    return;
+  }
+  const W = 900, H = 250, pl = 64, pr = 26, pt = 22, pb = 34, pw = W - pl - pr, ph = H - pt - pb;
+  const pts = [{label:'Başlangıç', cum:0, bar:0, status:'START'}].concat(
+    curve.map(p => ({label:`#${p.id} ${p.coin}`, cum: MODE==='r'?p.cum_r:p.cum_usd, bar: MODE==='r'?p.pnl_r:p.pnl_usd, status:p.status}))
+  );
+  const vals = pts.flatMap(p => [p.cum, p.bar]);
+  let lo = Math.min(...vals, 0), hi = Math.max(...vals, 0);
+  if (hi - lo < (MODE==='r' ? 3 : 50)) { hi += (MODE==='r'?2:40); lo -= (MODE==='r'?1:20); }
+  const pad = (hi - lo) * 0.15; lo -= pad; hi += pad;
+  const sx = i => pl + (i / (pts.length - 1)) * pw;
+  const sy = v => pt + ph - ((v - lo) / (hi - lo)) * ph;
+  const y0 = sy(0), lastV = pts[pts.length - 1].cum, col = lastV >= 0 ? '#3fb950' : '#f85149';
+  const fmt = v => MODE==='r' ? fmtR(v) : fmtUSD(v);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  for (let k = 0; k < 5; k++) {
+    const v = lo + (hi - lo) * k / 4, y = sy(v);
+    svg += `<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#21262d"/>`;
+    svg += `<text x="${pl-8}" y="${y+4}" text-anchor="end" fill="#8b949e" font-size="11">${fmt(v)}</text>`;
+  }
+  svg += `<line x1="${pl}" y1="${y0}" x2="${W-pr}" y2="${y0}" stroke="#6e7681" stroke-dasharray="5,4"/>`;
+  const bw = Math.max(5, Math.min(22, (pw / pts.length) * 0.45));
+  pts.slice(1).forEach((p, i) => {
+    const x = sx(i+1), yb = sy(p.bar), bc = p.status==='TP'?'#3fb950':(p.status==='BE'?'#58a6ff':'#f85149');
+    svg += `<rect x="${x-bw/2}" y="${Math.min(y0,yb)}" width="${bw}" height="${Math.max(2,Math.abs(yb-y0))}" rx="2" fill="${bc}" fill-opacity="0.32"/>`;
+  });
+  const line = pts.map((p,i) => `${sx(i).toFixed(1)},${sy(p.cum).toFixed(1)}`).join(' ');
+  svg += `<polyline fill="none" stroke="${col}" stroke-width="2.6" points="${line}"/>`;
+  pts.slice(1).forEach((p, i) => {
+    const x = sx(i+1), y = sy(p.cum), dc = p.status==='TP'?'#3fb950':(p.status==='BE'?'#58a6ff':'#f85149');
+    svg += `<circle cx="${x}" cy="${y}" r="4.2" fill="${dc}" stroke="#0d1117" stroke-width="1.2"><title>${esc(p.label)}: ${fmt(p.bar)} (Toplam: ${fmt(p.cum)})</title></circle>`;
+  });
+  svg += `<text x="${Math.min(sx(pts.length-1)+8, W-10)}" y="${sy(lastV)-8}" fill="${col}" font-size="12" font-weight="700">${fmt(lastV)}</text>`;
+  svg += `</svg>`;
+  el.innerHTML = svg;
+}
+
+function renderTable() {
+  const q = (document.getElementById('q').value || '').trim().toUpperCase();
+  const el = document.getElementById('tbl');
+  const match = x => !q || (x.coin || '').toUpperCase().includes(q) || (x.sym || '').toUpperCase().includes(q);
+
+  if (TAB === 'today' || TAB === 'all') {
+    const rows = (TAB === 'today' ? (DATA.today_trades || []) : (DATA.trades || [])).filter(match);
+    if (!rows.length) { el.innerHTML = '<div class="empty">Kayıtlı işlem bulunamadı.</div>'; return; }
+    el.innerHTML = `<table><thead><tr>
+      <th>#</th><th>Coin</th><th>Durum</th><th>Açılış</th><th class="num">Pozisyon</th>
+      <th class="num">Giriş</th><th class="num">TP Hedef</th><th class="num">SL Stop</th><th class="num">Son / Çıkış</th>
+      <th class="num">Hacim / OFI</th><th class="num">K/Z (R)</th><th class="num">K/Z ($)</th>
+    </tr></thead><tbody>${rows.map(t => {
+      const slTxt = t.be_active ? `${fmtPx(t.entry_price)} (BE)` : fmtPx(t.sl_price);
+      const micro = [t.vol_med_x ? `${t.vol_med_x}x` : '', t.ofi != null ? `OFI:${t.ofi}` : '', t.taker_buy_pct != null ? `T:%${t.taker_buy_pct}` : ''].filter(Boolean).join(' · ');
+      return `<tr>
+        <td>${t.id}</td><td><strong>${esc(t.coin)}</strong></td>
+        <td><span class="badge b-${esc(t.status)}">${esc(t.status)}</span></td>
+        <td>${esc(TAB==='today' ? (t.opened_at||'').slice(11) : t.opened_at)}</td>
+        <td class="num">$${Number(t.size_usd||0).toFixed(0)}</td>
+        <td class="num">${fmtPx(t.entry_price)}</td>
+        <td class="num pos">${fmtPx(t.tp_price)}</td>
+        <td class="num ${t.be_active?'':'neg'}">${slTxt}</td>
+        <td class="num">${fmtPx(t.last_or_exit)}</td>
+        <td class="num">${esc(micro || '-')}</td>
+        <td class="num ${clsP(t.calc_r)}">${fmtR(t.calc_r)}</td>
+        <td class="num ${clsP(t.calc_usd)}">${fmtUSD(t.calc_usd)}</td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+  } else if (TAB === 'daily') {
+    const rows = DATA.daily || [];
+    if (!rows.length) { el.innerHTML = '<div class="empty">Henüz günlük veri yok.</div>'; return; }
+    el.innerHTML = `<table><thead><tr><th>Tarih</th><th class="num">Açılan</th><th class="num">TP</th><th class="num">SL</th><th class="num">BE</th><th class="num">Net (R)</th><th class="num">Net ($)</th></tr></thead>
+      <tbody>${rows.map(d => `<tr><td>${esc(d.date)}</td><td class="num">${d.opened}</td><td class="num pos">${d.tp}</td><td class="num neg">${d.sl}</td><td class="num">${d.be}</td><td class="num ${clsP(d.pnl_r)}">${fmtR(d.pnl_r)}</td><td class="num ${clsP(d.pnl)}">${fmtUSD(d.pnl)}</td></tr>`).join('')}</tbody></table>`;
+  } else if (TAB === 'fake') {
+    const rows = (DATA.fake_pumps || []).filter(match);
+    if (!rows.length) { el.innerHTML = '<div class="empty">Henüz fake pump kaydı yok.</div>'; return; }
+    el.innerHTML = `<table><thead><tr><th>#</th><th>Coin</th><th>Tarih</th><th>Sebep</th><th class="num">Medyan x</th><th class="num">Sinyal → Güncel</th><th class="num">Değişim</th><th>Durum</th></tr></thead>
+      <tbody>${rows.map(f => `<tr><td>${f.id}</td><td><strong>${esc(f.coin)}</strong></td><td>${esc((f.detected_at||'').slice(5))}</td><td>${esc((f.reasons||[]).join(', '))}</td><td class="num">${Number(f.vol_med_x||0).toFixed(1)}x</td><td class="num">${fmtPx(f.signal_price)} → ${fmtPx(f.last_price)}</td><td class="num ${clsP(f.change_pct)}">${Number(f.change_pct||0).toFixed(1)}%</td><td>${esc(f.verdict)}</td></tr>`).join('')}</tbody></table>`;
+  } else if (TAB === 'blocked') {
+    const rows = (DATA.blocked || []).filter(match);
+    if (!rows.length) { el.innerHTML = '<div class="empty">Engellenen coin yok.</div>'; return; }
+    el.innerHTML = `<table><thead><tr><th>Coin</th><th>Engel Sebebi (OKX Resmi API)</th></tr></thead>
+      <tbody>${rows.map(b => `<tr><td><strong>${esc(b.coin)}</strong></td><td>${esc(b.reason)}</td></tr>`).join('')}</tbody></table>`;
+  }
+}
+
+async function loadData() {
+  try {
+    const res = await fetch('./data.json?t=' + Date.now());
+    DATA = await res.json();
+    const r = DATA.rules || {};
+    document.getElementById('meta').textContent =
+      `Son güncelleme: ${DATA.updated_at} · 1R = $${r.risk_usd} · ${r.rr}R TP · SL %${r.sl_min}–%${r.sl_max} · +${r.be_r}R BE`;
+    renderKPIs();
+    renderChart();
+    renderTable();
+  } catch (e) {
+    document.getElementById('meta').textContent = 'Veri yüklenemedi: ' + e;
+  }
+}
+
+loadData();
+setInterval(loadData, 60000);
+</script>
+</body>
+</html>
