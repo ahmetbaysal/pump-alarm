@@ -1,6 +1,6 @@
 # Simülasyon Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 13.12.2026 23:48 TSİ · **Strateji:** Her alarmda `$1,000` giriş · Kar Al (`TP`): `+10%` · Stop (`SL`): `-2%`
+> **Son Güncelleme:** 13.12.2026 23:58 TSİ · **Strateji:** Her alarmda `$1,000` giriş · Kar Al (`TP`): `+10%` · Stop (`SL`): `-2%`
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
 
@@ -8,29 +8,29 @@
 
 | Metrik | Değer |
 |---|---|
-| Toplam İşlem | 35 (33 kapalı, 2 açık) |
-| Kar Al (`TP`) / Stop (`SL`) | 2 TP / 31 SL (**%6.1** başarı) |
-| Gerçekleşen Kâr / Zarar | **-$420.00** |
+| Toplam İşlem | 35 (34 kapalı, 1 açık) |
+| Kar Al (`TP`) / Stop (`SL`) | 2 TP / 32 SL (**%5.9** başarı) |
+| Gerçekleşen Kâr / Zarar | **-$440.00** |
 | Açık Pozisyon Anlık K/Z | +$3.46 |
-| **Toplam Net Kâr / Zarar** | **-$416.54** |
+| **Toplam Net Kâr / Zarar** | **-$436.54** |
 
 ## Günlük Kâr / Zarar Özeti
 
 | Tarih | Açılan | TP | SL | Günlük Net ($) |
 |---|---:|---:|---:|---:|
-| 2026-12-13 | 35 | 2 | 31 | -$420.00 |
+| 2026-12-13 | 35 | 2 | 32 | -$440.00 |
 
 ## Açık Pozisyonlar
 
 | # | Coin | Açılış (TSİ) | Giriş | Güncel | Anlık K/Z | TP Hedefi | Stop Seviyesi |
 |---:|---|---|---:|---:|---:|---:|---:|
-| 35 | **SD** | 2026-12-13 23:48 | 0.048 | 0.048 | +$0.00 | 0.0528 | 0.04704 |
 | 3 | **MENGO** | 2026-12-13 07:02 | 0.01155 | 0.01159 | +$3.46 | 0.012705 | 0.011319 |
 
 ## Kapanan İşlemler (Son 100)
 
 | # | Coin | Sonuç | Açılış → Kapanış | Süre | Giriş → Çıkış | K/Z ($) |
 |---:|---|---|---|---|---|---:|
+| 35 | **SD** | 🔴 SL | 12-13 23:48 → 12-13 23:59 | 10 dk | 0.048 → 0.04704 | **-$20.00** |
 | 34 | **PROMPT** | 🔴 SL | 12-13 23:18 → 12-13 23:26 | 7 dk | 0.01196 → 0.0117208 | **-$20.00** |
 | 33 | **PROMPT** | 🔴 SL | 12-13 22:18 → 12-13 22:32 | 13 dk | 0.01187 → 0.0116326 | **-$20.00** |
 | 27 | **JOE** | 🔴 SL | 12-13 19:08 → 12-13 21:36 | 2 sa 27 dk | 0.02505 → 0.024549 | **-$20.00** |
