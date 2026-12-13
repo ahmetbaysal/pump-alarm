@@ -1,6 +1,6 @@
 # v2 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 00:39 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 00:43 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
 
 ## 1 Bakışta Özet
 
