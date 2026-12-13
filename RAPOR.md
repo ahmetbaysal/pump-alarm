@@ -1,6 +1,6 @@
 # Simülasyon Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 13.12.2026 20:13 TSİ · **Strateji:** Her alarmda `$1,000` giriş · Kar Al (`TP`): `+10%` · Stop (`SL`): `-2%`
+> **Son Güncelleme:** 13.12.2026 20:18 TSİ · **Strateji:** Her alarmda `$1,000` giriş · Kar Al (`TP`): `+10%` · Stop (`SL`): `-2%`
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
 
@@ -8,30 +8,31 @@
 
 | Metrik | Değer |
 |---|---|
-| Toplam İşlem | 29 (26 kapalı, 3 açık) |
-| Kar Al (`TP`) / Stop (`SL`) | 2 TP / 24 SL (**%7.7** başarı) |
-| Gerçekleşen Kâr / Zarar | **-$280.00** |
-| Açık Pozisyon Anlık K/Z | +$24.08 |
-| **Toplam Net Kâr / Zarar** | **-$255.92** |
+| Toplam İşlem | 30 (27 kapalı, 3 açık) |
+| Kar Al (`TP`) / Stop (`SL`) | 2 TP / 25 SL (**%7.4** başarı) |
+| Gerçekleşen Kâr / Zarar | **-$300.00** |
+| Açık Pozisyon Anlık K/Z | +$32.87 |
+| **Toplam Net Kâr / Zarar** | **-$267.13** |
 
 ## Günlük Kâr / Zarar Özeti
 
 | Tarih | Açılan | TP | SL | Günlük Net ($) |
 |---|---:|---:|---:|---:|
-| 2026-12-13 | 29 | 2 | 24 | -$280.00 |
+| 2026-12-13 | 30 | 2 | 25 | -$300.00 |
 
 ## Açık Pozisyonlar
 
 | # | Coin | Açılış (TSİ) | Giriş | Güncel | Anlık K/Z | TP Hedefi | Stop Seviyesi |
 |---:|---|---|---:|---:|---:|---:|---:|
-| 29 | **DGB** | 2026-12-13 20:13 | 0.002402 | 0.002402 | +$0.00 | 0.0026422 | 0.00235396 |
-| 27 | **JOE** | 2026-12-13 19:08 | 0.02505 | 0.02574 | +$27.54 | 0.027555 | 0.024549 |
+| 30 | **PROMPT** | 2026-12-13 20:18 | 0.01098 | 0.01098 | +$0.00 | 0.012078 | 0.0107604 |
+| 27 | **JOE** | 2026-12-13 19:08 | 0.02505 | 0.02596 | +$36.33 | 0.027555 | 0.024549 |
 | 3 | **MENGO** | 2026-12-13 07:02 | 0.01155 | 0.01151 | -$3.46 | 0.012705 | 0.011319 |
 
 ## Kapanan İşlemler (Son 100)
 
 | # | Coin | Sonuç | Açılış → Kapanış | Süre | Giriş → Çıkış | K/Z ($) |
 |---:|---|---|---|---|---|---:|
+| 29 | **DGB** | 🔴 SL | 12-13 20:13 → 12-13 20:15 | 1 dk | 0.002402 → 0.00235396 | **-$20.00** |
 | 26 | **PROMPT** | 🟢 TP | 12-13 19:03 → 12-13 19:24 | 20 dk | 0.00965 → 0.010615 | **+$100.00** |
 | 28 | **AEON** | 🔴 SL | 12-13 19:13 → 12-13 19:15 | 1 dk | 0.01324 → 0.0129752 | **-$20.00** |
 | 25 | **PROMPT** | 🔴 SL | 12-13 18:03 → 12-13 18:05 | 1 dk | 0.00785 → 0.007693 | **-$20.00** |
