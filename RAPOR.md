@@ -12,9 +12,9 @@
 
 ## Bugün Açılan İşlemler (2026-12-14)
 
-| # | Coin | Durum | Açılış (TSİ) | Giriş Fiyatı | Son / Çıkış Fiyatı | K/Z (R) | K/Z ($) |
-|---:|---|---|---|---|---|---:|---:|
-| 1 | **VINE** | 🟡 Açık | 00:38 | 0.007888 | 0.007888 | **+0.00R** | **+$0.00** |
+| # | Coin | Durum | Açılış (TSİ) | Giriş | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |
+|---:|---|---|---|---|---|---|---|---|---:|
+| 1 | **VINE** | 🟡 Açık | 00:38 | 0.007888 | 0.008381 | 0.0076908 | 0.007888 | **+0.00R** | **+$0.00** |
 
 ## Günlük Kâr / Zarar Tablosu
 
@@ -41,8 +41,10 @@ _Henüz kapanan işlem yok._
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
 - **NAVX**: OKX Delist planlandı (expTime)
+- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Delist planlandı (expTime)
 - **SD**: OKX Delist planlandı (expTime)
+- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZKJ**: OKX Delist planlandı (expTime)
 
 ---
