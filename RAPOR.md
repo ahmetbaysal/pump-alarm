@@ -1,6 +1,6 @@
 # v2 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 02:38 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 02:43 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
 
 ## 1 Bakışta Özet
 
@@ -30,7 +30,7 @@ _Henüz kapanan işlem yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 1 | **PROMPT** | 12-14 01:13 | HacimMed(0.9x<1.5x), Hacim24s(1.1x<1.5x), KırmızıMum | 0.9x | 0.01154 → 0.01103 | -4.4% | -5.4% / +0.5% | ✅ Haklı Eleme |
+| 1 | **PROMPT** | 12-14 01:13 | HacimMed(0.9x<1.5x), Hacim24s(1.1x<1.5x), KırmızıMum | 0.9x | 0.01154 → 0.01093 | -5.3% | -5.4% / +0.5% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
