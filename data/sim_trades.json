@@ -1,5 +1,5 @@
 {
-  "next_id": 28,
+  "next_id": 29,
   "trades": [
     {
       "id": 1,
@@ -62,7 +62,7 @@
       "opened_ts": 1797134547003,
       "opened_at": "2026-12-13 07:02",
       "opened_candle_ts": 1797134520000,
-      "last_checked_candle_ts": 1797178020000,
+      "last_checked_candle_ts": 1797178320000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 1000.0,
@@ -660,7 +660,7 @@
       "opened_ts": 1797177797238,
       "opened_at": "2026-12-13 19:03",
       "opened_candle_ts": 1797177780000,
-      "last_checked_candle_ts": 1797178020000,
+      "last_checked_candle_ts": 1797178320000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 1000.0,
@@ -669,12 +669,12 @@
       "sl_price": 0.009457,
       "fee_pct": 0.0,
       "exit_price": null,
-      "last_price": 0.01005,
+      "last_price": 0.01011,
       "max_price": 0.01053,
       "min_price": 0.00965,
       "pnl_usd": 0.0,
       "pnl_pct": 0.0,
-      "unrealized_pnl_usd": 41.45,
+      "unrealized_pnl_usd": 47.67,
       "alert_rise_pct": 11.95
     },
     {
@@ -686,7 +686,7 @@
       "opened_ts": 1797178097238,
       "opened_at": "2026-12-13 19:08",
       "opened_candle_ts": 1797178080000,
-      "last_checked_candle_ts": 1797178080000,
+      "last_checked_candle_ts": 1797178320000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 1000.0,
@@ -695,13 +695,39 @@
       "sl_price": 0.024548999999999998,
       "fee_pct": 0.0,
       "exit_price": null,
-      "last_price": 0.02505,
-      "max_price": 0.02505,
-      "min_price": 0.02505,
+      "last_price": 0.02529,
+      "max_price": 0.0254,
+      "min_price": 0.02498,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 9.58,
+      "alert_rise_pct": 5.52
+    },
+    {
+      "id": 28,
+      "sym": "AEON-USDT",
+      "coin": "AEON",
+      "category": "GAMING - METAVERSE - NFT",
+      "status": "OPEN",
+      "opened_ts": 1797178397238,
+      "opened_at": "2026-12-13 19:13",
+      "opened_candle_ts": 1797178380000,
+      "last_checked_candle_ts": 1797178380000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 1000.0,
+      "entry_price": 0.01324,
+      "tp_price": 0.014564,
+      "sl_price": 0.0129752,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.01324,
+      "max_price": 0.01324,
+      "min_price": 0.01324,
       "pnl_usd": 0.0,
       "pnl_pct": 0.0,
       "unrealized_pnl_usd": 0.0,
-      "alert_rise_pct": 5.52
+      "alert_rise_pct": 10.29
     }
   ]
 }
