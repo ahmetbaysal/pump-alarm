@@ -62,7 +62,7 @@
       "opened_ts": 1797134547003,
       "opened_at": "2026-12-13 07:02",
       "opened_candle_ts": 1797134520000,
-      "last_checked_candle_ts": 1797189420000,
+      "last_checked_candle_ts": 1797189720000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 1000.0,
@@ -842,7 +842,7 @@
       "opened_ts": 1797189497242,
       "opened_at": "2026-12-13 22:18",
       "opened_candle_ts": 1797189480000,
-      "last_checked_candle_ts": 1797189480000,
+      "last_checked_candle_ts": 1797189720000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 1000.0,
@@ -851,12 +851,12 @@
       "sl_price": 0.0116326,
       "fee_pct": 0.0,
       "exit_price": null,
-      "last_price": 0.01187,
-      "max_price": 0.01187,
+      "last_price": 0.01208,
+      "max_price": 0.01221,
       "min_price": 0.01187,
       "pnl_usd": 0.0,
       "pnl_pct": 0.0,
-      "unrealized_pnl_usd": 0.0,
+      "unrealized_pnl_usd": 17.69,
       "alert_rise_pct": 6.96
     }
   ]
