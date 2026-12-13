@@ -1,5 +1,5 @@
 {
-  "next_id": 20,
+  "next_id": 21,
   "trades": [
     {
       "id": 1,
@@ -62,7 +62,7 @@
       "opened_ts": 1797134547003,
       "opened_at": "2026-12-13 07:02",
       "opened_candle_ts": 1797134520000,
-      "last_checked_candle_ts": 1797163620000,
+      "last_checked_candle_ts": 1797164820000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 1000.0,
@@ -71,12 +71,12 @@
       "sl_price": 0.011319,
       "fee_pct": 0.0,
       "exit_price": null,
-      "last_price": 0.01154,
+      "last_price": 0.01149,
       "max_price": 0.01219,
       "min_price": 0.01142,
       "pnl_usd": 0.0,
       "pnl_pct": 0.0,
-      "unrealized_pnl_usd": -0.87,
+      "unrealized_pnl_usd": -5.19,
       "alert_rise_pct": 6.18
     },
     {
@@ -494,6 +494,32 @@
       "pnl_pct": -2.0,
       "unrealized_pnl_usd": 0.0,
       "alert_rise_pct": 12.99
+    },
+    {
+      "id": 20,
+      "sym": "JOE-USDT",
+      "coin": "JOE",
+      "category": "DEFI - DEX",
+      "status": "OPEN",
+      "opened_ts": 1797164872528,
+      "opened_at": "2026-12-13 15:27",
+      "opened_candle_ts": 1797164820000,
+      "last_checked_candle_ts": 1797164820000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 1000.0,
+      "entry_price": 0.02493,
+      "tp_price": 0.027423000000000003,
+      "sl_price": 0.0244314,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.02493,
+      "max_price": 0.02493,
+      "min_price": 0.02493,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 5.03
     }
   ]
 }
