@@ -343,23 +343,23 @@ def render_svg(svg_path, trades, params=None):
     closed = st["closed"]
     os.makedirs(os.path.dirname(svg_path), exist_ok=True)
 
-    W, H = 920, 400
-    pad_l, pad_r, pad_t, pad_b = 76, 36, 118, 52
+    W, H = 900, 390
+    pad_l, pad_r, pad_t, pad_b = 72, 34, 118, 48
     pw, ph = W - pad_l - pad_r, H - pad_t - pad_b
 
-    pts = [(0.0, "Başlangıç", "START")]
+    pts = [(0.0, "Başlangıç", "START", 0.0)]
     cum = 0.0
     for t in closed:
         cum = round(cum + t["pnl_usd"], 2)
-        pts.append((cum, t["closed_at"][5:], t["status"]))
+        pts.append((cum, f"#{t['id']} {t['coin']}", t["status"], t["pnl_usd"]))
 
-    vals = [p[0] for p in pts]
+    vals = [p[0] for p in pts] + [p[3] for p in pts]
     lo_v = min(min(vals), 0.0)
     hi_v = max(max(vals), 0.0)
-    if hi_v - lo_v < 50:
-        hi_v += 50
-        lo_v -= 50
-    margin = (hi_v - lo_v) * 0.14
+    if hi_v - lo_v < 60:
+        hi_v = max(hi_v, 60.0)
+        lo_v = min(lo_v, -30.0)
+    margin = (hi_v - lo_v) * 0.16
     y_min, y_max = lo_v - margin, hi_v + margin
 
     def sx(i):
@@ -377,30 +377,29 @@ def render_svg(svg_path, trades, params=None):
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         '<defs><style>',
         'text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;}',
-        '.title{fill:#f0f6fc;font-size:17px;font-weight:700}',
-        '.sub{fill:#8b949e;font-size:12px}',
+        '.title{fill:#f0f6fc;font-size:16px;font-weight:700}',
+        '.sub{fill:#8b949e;font-size:11.5px}',
         '.k-lbl{fill:#8b949e;font-size:11px}',
-        '.k-val{font-size:16px;font-weight:700}',
+        '.k-val{font-size:17px;font-weight:700}',
         '.ax{fill:#8b949e;font-size:11px}',
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#0d1117" stroke="#30363d"/>',
-        f'<text x="24" y="32" class="title">v2 Kâr/Zarar Grafiği (1R = ${params["risk_usd"]:g} · {params["rr"]:g}R Hedef)</text>',
-        f'<text x="24" y="50" class="sub">Seçenek B: SL %{params["sl_min"]:g}–%{params["sl_max"]:g} · +{params["be_r"]:g}R Başabaş · Medyan Hacim ≥1.3x · 12s Cooldown · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
+        f'<text x="24" y="30" class="title">v2 Kâr / Zarar Durumu (1R = ${params["risk_usd"]:g} · {params["rr"]:g}R = +${params["risk_usd"]*params["rr"]:g})</text>',
+        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params["sl_max"]:g} · +{params["be_r"]:g}R Başabaş · Medyan &amp; 24s Ort. Hacim ≥1.5x · 12s Cooldown · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
     ]
 
     cards = [
-        ("Gerçekleşen K/Z", _fmt_usd(st["realized"]), realized_col),
-        ("Açık K/Z", _fmt_usd(st["unrealized"]), "#3fb950" if st["unrealized"] >= 0 else "#f85149"),
-        ("Toplam Net", _fmt_usd(st["net_total"]), net_col),
-        ("TP / SL / BE", f'{st["tp"]} / {st["sl"]} / {st["be"]} (%{st["win_rate"]:g})', "#58a6ff"),
-        ("Açık Pozisyon", f'{len(st["opened"])} adet', "#d29922"),
+        ("Toplam Net K/Z", _fmt_usd(st["net_total"]), net_col),
+        ("Kazanma Oranı", f'%{st["win_rate"]:g}' if (st["tp"] + st["sl"]) else "—", "#58a6ff"),
+        ("TP / SL / BE", f'{st["tp"]} / {st["sl"]} / {st["be"]}', "#e6edf3"),
+        ("Açık Pozisyon", f'{len(st["opened"])} ({_fmt_usd(st["unrealized"])})', "#d29922"),
     ]
-    cw = (W - 48 - 4 * 10) / 5
+    cw = (W - 48 - 3 * 12) / 4
     for idx, (lbl, val, col) in enumerate(cards):
-        cx = 24 + idx * (cw + 10)
-        parts.append(f'<rect x="{cx:.1f}" y="62" width="{cw:.1f}" height="44" rx="8" fill="#161b22" stroke="#30363d"/>')
-        parts.append(f'<text x="{cx + 10:.1f}" y="78" class="k-lbl">{html.escape(lbl)}</text>')
-        parts.append(f'<text x="{cx + 10:.1f}" y="98" class="k-val" fill="{col}">{html.escape(val)}</text>')
+        cx = 24 + idx * (cw + 12)
+        parts.append(f'<rect x="{cx:.1f}" y="60" width="{cw:.1f}" height="46" rx="8" fill="#161b22" stroke="#30363d"/>')
+        parts.append(f'<text x="{cx + 12:.1f}" y="77" class="k-lbl">{html.escape(lbl)}</text>')
+        parts.append(f'<text x="{cx + 12:.1f}" y="98" class="k-val" fill="{col}">{html.escape(val)}</text>')
 
     for k in range(5):
         v = y_min + (y_max - y_min) * k / 4
@@ -409,34 +408,44 @@ def render_svg(svg_path, trades, params=None):
         parts.append(f'<text x="{pad_l - 8}" y="{y + 4:.1f}" text-anchor="end" class="ax">{_fmt_usd(v, signed=True)}</text>')
 
     y0 = sy(0.0)
-    parts.append(f'<line x1="{pad_l}" y1="{y0:.1f}" x2="{W - pad_r}" y2="{y0:.1f}" stroke="#484f58" stroke-dasharray="5,4"/>')
+    parts.append(f'<line x1="{pad_l}" y1="{y0:.1f}" x2="{W - pad_r}" y2="{y0:.1f}" stroke="#6e7681" stroke-dasharray="5,4"/>')
 
     if not closed:
-        parts.append(f'<text x="{pad_l + pw / 2:.1f}" y="{pad_t + ph / 2:.1f}" text-anchor="middle" fill="#8b949e" font-size="14">'
-                     'v2 aktif — ilk kapanan işlemler burada çizilecek.</text>')
+        parts.append(f'<text x="{pad_l + pw / 2:.1f}" y="{pad_t + ph / 2 - 6:.1f}" text-anchor="middle" fill="#c9d1d9" font-size="14" font-weight="600">'
+                     'Sıfırdan Başlatıldı — İlk Kapanan İşlem Bekleniyor</text>')
+        parts.append(f'<text x="{pad_l + pw / 2:.1f}" y="{pad_t + ph / 2 + 16:.1f}" text-anchor="middle" fill="#8b949e" font-size="12">'
+                     'Her işlemin kâr/zarar çubuğu ve toplam bakiye eğrisi burada otomatik oluşacak.</text>')
     else:
-        coords = [(sx(i), sy(v), v, lbl, kind) for i, (v, lbl, kind) in enumerate(pts)]
-        line_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y, *_ in coords)
-        area_pts = f"{coords[0][0]:.1f},{y0:.1f} {line_pts} {coords[-1][0]:.1f},{y0:.1f}"
-        parts.append(f'<polygon points="{area_pts}" fill="{realized_col}" fill-opacity="0.12"/>')
-        parts.append(f'<polyline fill="none" stroke="{realized_col}" stroke-width="2.5" points="{line_pts}"/>')
+        coords = [(sx(i), sy(v), v, lbl, kind, pnl) for i, (v, lbl, kind, pnl) in enumerate(pts)]
+        bar_w = max(4.0, min(22.0, (pw / max(len(coords), 1)) * 0.45))
+        for i, (x, y, v, lbl, kind, pnl) in enumerate(coords):
+            if i == 0:
+                continue
+            b_col = "#3fb950" if kind == "TP" else ("#58a6ff" if kind == "BE" else "#f85149")
+            y_bar = sy(pnl)
+            top_y = min(y0, y_bar)
+            bh = max(2.0, abs(y_bar - y0))
+            parts.append(f'<rect x="{x - bar_w / 2:.1f}" y="{top_y:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="2" fill="{b_col}" fill-opacity="0.32"/>')
 
-        for i, (x, y, v, lbl, kind) in enumerate(coords):
+        line_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y, *_ in coords)
+        parts.append(f'<polyline fill="none" stroke="{realized_col}" stroke-width="2.8" points="{line_pts}"/>')
+
+        for i, (x, y, v, lbl, kind, pnl) in enumerate(coords):
             if i == 0:
                 continue
             dot_col = "#3fb950" if kind == "TP" else ("#58a6ff" if kind == "BE" else "#f85149")
-            r = 4.5 if len(coords) <= 40 else 3.0
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{dot_col}" stroke="#0d1117" stroke-width="1.2"/>')
+            r = 4.5 if len(coords) <= 35 else 3.0
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{dot_col}" stroke="#0d1117" stroke-width="1.3"/>')
 
-        lx, ly, lv, _, _ = coords[-1]
-        parts.append(f'<text x="{min(lx + 6, W - 8):.1f}" y="{ly - 8:.1f}" fill="{realized_col}" font-size="12" font-weight="700">'
+        lx, ly, lv, _, _, _ = coords[-1]
+        parts.append(f'<text x="{min(lx + 8, W - 8):.1f}" y="{ly - 8:.1f}" fill="{realized_col}" font-size="12" font-weight="700">'
                      f'{html.escape(_fmt_usd(lv))}</text>')
 
         step = max(1, (len(coords) - 1) // 5)
         shown = sorted(set([0, len(coords) - 1] + list(range(0, len(coords), step))))
         for idx in shown:
-            x, _, _, lbl, _ = coords[idx]
-            parts.append(f'<text x="{x:.1f}" y="{H - 18}" text-anchor="middle" class="ax">{html.escape(lbl)}</text>')
+            x, _, _, lbl, _, _ = coords[idx]
+            parts.append(f'<text x="{x:.1f}" y="{H - 15}" text-anchor="middle" class="ax">{html.escape(lbl)}</text>')
 
     parts.append("</svg>")
     with open(svg_path, "w", encoding="utf-8") as f:
@@ -451,25 +460,24 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
     blocked_info = blocked_info or {}
 
     lines = [
-        "# v2 Kâr / Zarar & Kalite Raporu",
+        "# v2 Kâr / Zarar Raporu",
         "",
         f"> **Son Güncelleme:** {datetime.now(TR):%d.%m.%Y %H:%M} TSİ · "
-        f"**Strateji (Seçenek B):** `1R = ${params['risk_usd']:g}` Risk · `{params['rr']:g}R (+${params['risk_usd']*params['rr']:g})` Hedef · "
-        f"Dinamik SL `%{params['sl_min']:g}–%{params['sl_max']:g}` · `+{params['be_r']:g}R` Başabaş · `12s` Cooldown",
+        f"**Kurallar:** `1R = ${params['risk_usd']:g}` · `{params['rr']:g}R (+${params['risk_usd']*params['rr']:g})` · "
+        f"SL `%{params['sl_min']:g}–%{params['sl_max']:g}` · `+{params['be_r']:g}R` Başabaş · "
+        f"Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown",
+        "",
+        "## 1 Bakışta Özet",
+        "",
+        "| Toplam İşlem | TP / SL / BE | Başarı | Gerçekleşen K/Z | Açık Pozisyon K/Z | **Net Toplam** |",
+        "|---:|---|---:|---:|---:|---:|",
+        f"| {st['total']} ({len(st['closed'])} kapalı, {len(st['opened'])} açık) | "
+        f"{st['tp']} TP / {st['sl']} SL / {st['be']} BE | **%{st['win_rate']:g}** | "
+        f"**{_fmt_usd(st['realized'])}** | {_fmt_usd(st['unrealized'])} | **{_fmt_usd(st['net_total'])}** |",
         "",
         "![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)",
         "",
-        "## Genel Özet",
-        "",
-        "| Metrik | Değer |",
-        "|---|---|",
-        f"| Toplam İşlem | {st['total']} ({len(st['closed'])} kapalı, {len(st['opened'])} açık) |",
-        f"| Sonuç Dağılımı | {st['tp']} TP / {st['sl']} SL / {st['be']} BE (**%{st['win_rate']:g}** başarı) |",
-        f"| Gerçekleşen Kâr / Zarar | **{_fmt_usd(st['realized'])}** |",
-        f"| Açık Pozisyon Anlık K/Z | {_fmt_usd(st['unrealized'])} |",
-        f"| **Toplam Net Kâr / Zarar** | **{_fmt_usd(st['net_total'])}** |",
-        "",
-        "## Günlük Kâr / Zarar Özeti",
+        "## Günlük Kâr / Zarar Tablosu",
         "",
     ]
 

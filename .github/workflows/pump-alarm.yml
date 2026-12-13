@@ -74,6 +74,7 @@ jobs:
           SIM_BE_R: ${{ vars.SIM_BE_R }}
           SIM_FEE_PCT: ${{ vars.SIM_FEE_PCT }}
           MIN_VOL_MEDIAN_MULT: ${{ vars.MIN_VOL_MEDIAN_MULT }}
+          MIN_VOL_24H_MULT: ${{ vars.MIN_VOL_24H_MULT }}
           MIN_VOL_15M: ${{ vars.MIN_VOL_15M }}
           MIN_VOL_24H: ${{ vars.MIN_VOL_24H }}
           MAX_SPREAD_PCT: ${{ vars.MAX_SPREAD_PCT }}
@@ -99,6 +100,7 @@ jobs:
           SIM_BE_R: ${{ vars.SIM_BE_R }}
           SIM_FEE_PCT: ${{ vars.SIM_FEE_PCT }}
           MIN_VOL_MEDIAN_MULT: ${{ vars.MIN_VOL_MEDIAN_MULT }}
+          MIN_VOL_24H_MULT: ${{ vars.MIN_VOL_24H_MULT }}
           MIN_VOL_15M: ${{ vars.MIN_VOL_15M }}
           MIN_VOL_24H: ${{ vars.MIN_VOL_24H }}
           MAX_SPREAD_PCT: ${{ vars.MAX_SPREAD_PCT }}

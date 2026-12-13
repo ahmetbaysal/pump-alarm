@@ -55,7 +55,8 @@ THRESHOLD = env_num("THRESHOLD_PCT", 5.0)
 WINDOW = env_num("WINDOW_MINUTES", 15, int)
 COOLDOWN = env_num("COOLDOWN_MINUTES", 720, int)       # 12 saat
 HEARTBEAT_HOUR = env_num("HEARTBEAT_HOUR", 9, int)     # -1 = kapalı
-MIN_VOL_MED_X = env_num("MIN_VOL_MEDIAN_MULT", 1.3)    # kendi medyanının en az 1.3x
+MIN_VOL_MED_X = env_num("MIN_VOL_MEDIAN_MULT", 1.5)    # kendi kısa vade medyanının >= 1.5x
+MIN_VOL_24H_X = env_num("MIN_VOL_24H_MULT", 1.5)       # 24s ortalama 15dk hacminin >= 1.5x
 MIN_VOL_15M = env_num("MIN_VOL_15M", 1000.0)           # boş tahta alt sınırı ($)
 MIN_VOL_24H = env_num("MIN_VOL_24H", 50000.0)          # 24s ölü tahta alt sınırı ($)
 MAX_SPREAD = env_num("MAX_SPREAD_PCT", 1.0)            # maks bid-ask makası (%)
@@ -241,6 +242,8 @@ def analyze_quality(sym, candles, tickers, blocked, btc_chg_15m):
     tk = tickers.get(sym, {})
     vol24h = tk.get("vol24h", 0.0)
     spread = tk.get("spread", 99.0)
+    avg15_24h = vol24h / 96.0
+    vol_24h_x = (vol15 / avg15_24h) if avg15_24h > 0 else 0.0
 
     reasons = []
     if sym in blocked:
@@ -252,7 +255,9 @@ def analyze_quality(sym, candles, tickers, blocked, btc_chg_15m):
     if vol15 < MIN_VOL_15M:
         reasons.append("BoşTahta")
     if med15 <= 0 or vol_med_x < MIN_VOL_MED_X:
-        reasons.append(f"Hacim({vol_med_x:.1f}x<{MIN_VOL_MED_X:g}x)")
+        reasons.append(f"HacimMed({vol_med_x:.1f}x<{MIN_VOL_MED_X:g}x)")
+    if avg15_24h <= 0 or vol_24h_x < MIN_VOL_24H_X:
+        reasons.append(f"Hacim24s({vol_24h_x:.1f}x<{MIN_VOL_24H_X:g}x)")
     if drop_from_peak > MAX_DROP_PEAK:
         reasons.append(f"BayatTepe(-%{drop_from_peak:.1f})")
     if wick_pct > MAX_WICK:
@@ -266,6 +271,7 @@ def analyze_quality(sym, candles, tickers, blocked, btc_chg_15m):
         "vol15": vol15,
         "med15": med15,
         "vol_med_x": vol_med_x,
+        "vol_24h_x": vol_24h_x,
         "vol24h": vol24h,
         "spread_pct": spread,
         "wick_pct": wick_pct,
@@ -549,7 +555,7 @@ def run_loop(minutes, every):
             if first and (gap is None or gap > 20):
                 send_telegram(
                     f"🟢 <b>Pump Alarmı v2 Aktif</b> — {n_ok}/{len(syms)} coin ({len(last_blocked)} delist engelli), "
-                    f"medyan hacim ≥{MIN_VOL_MED_X:g}x, 12s cooldown, Seçenek B (1R=$20 / 2.5R TP)."
+                    f"medyan &amp; 24s hacim ≥{MIN_VOL_MED_X:g}x, 12s cooldown, Seçenek B (1R=$20 / 2.5R TP)."
                 )
             warn_if_failing(st, n_ok, len(syms), errors)
             hb_sent = heartbeat(st, len(syms), trades_store, fake_store, last_blocked)
