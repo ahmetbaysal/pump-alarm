@@ -1,6 +1,6 @@
 # Simülasyon Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 13.12.2026 21:18 TSİ · **Strateji:** Her alarmda `$1,000` giriş · Kar Al (`TP`): `+10%` · Stop (`SL`): `-2%`
+> **Son Güncelleme:** 13.12.2026 21:23 TSİ · **Strateji:** Her alarmda `$1,000` giriş · Kar Al (`TP`): `+10%` · Stop (`SL`): `-2%`
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
 
@@ -8,30 +8,30 @@
 
 | Metrik | Değer |
 |---|---|
-| Toplam İşlem | 32 (29 kapalı, 3 açık) |
-| Kar Al (`TP`) / Stop (`SL`) | 2 TP / 27 SL (**%6.9** başarı) |
-| Gerçekleşen Kâr / Zarar | **-$340.00** |
-| Açık Pozisyon Anlık K/Z | +$4.12 |
-| **Toplam Net Kâr / Zarar** | **-$335.88** |
+| Toplam İşlem | 32 (30 kapalı, 2 açık) |
+| Kar Al (`TP`) / Stop (`SL`) | 2 TP / 28 SL (**%6.7** başarı) |
+| Gerçekleşen Kâr / Zarar | **-$360.00** |
+| Açık Pozisyon Anlık K/Z | -$1.06 |
+| **Toplam Net Kâr / Zarar** | **-$361.06** |
 
 ## Günlük Kâr / Zarar Özeti
 
 | Tarih | Açılan | TP | SL | Günlük Net ($) |
 |---|---:|---:|---:|---:|
-| 2026-12-13 | 32 | 2 | 27 | -$340.00 |
+| 2026-12-13 | 32 | 2 | 28 | -$360.00 |
 
 ## Açık Pozisyonlar
 
 | # | Coin | Açılış (TSİ) | Giriş | Güncel | Anlık K/Z | TP Hedefi | Stop Seviyesi |
 |---:|---|---|---:|---:|---:|---:|---:|
-| 32 | **PROMPT** | 2026-12-13 21:18 | 0.01133 | 0.01133 | +$0.00 | 0.012463 | 0.0111034 |
-| 27 | **JOE** | 2026-12-13 19:08 | 0.02505 | 0.02524 | +$7.58 | 0.027555 | 0.024549 |
+| 27 | **JOE** | 2026-12-13 19:08 | 0.02505 | 0.02511 | +$2.40 | 0.027555 | 0.024549 |
 | 3 | **MENGO** | 2026-12-13 07:02 | 0.01155 | 0.01151 | -$3.46 | 0.012705 | 0.011319 |
 
 ## Kapanan İşlemler (Son 100)
 
 | # | Coin | Sonuç | Açılış → Kapanış | Süre | Giriş → Çıkış | K/Z ($) |
 |---:|---|---|---|---|---|---:|
+| 32 | **PROMPT** | 🔴 SL | 12-13 21:18 → 12-13 21:20 | 1 dk | 0.01133 → 0.0111034 | **-$20.00** |
 | 31 | **LAT** | 🔴 SL | 12-13 21:13 → 12-13 21:15 | 1 dk | 0.0004405 → 0.00043169 | **-$20.00** |
 | 30 | **PROMPT** | 🔴 SL | 12-13 20:18 → 12-13 20:21 | 2 dk | 0.01098 → 0.0107604 | **-$20.00** |
 | 29 | **DGB** | 🔴 SL | 12-13 20:13 → 12-13 20:15 | 1 dk | 0.002402 → 0.00235396 | **-$20.00** |
