@@ -1,6 +1,6 @@
 # Simülasyon Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 13.12.2026 19:18 TSİ · **Strateji:** Her alarmda `$1,000` giriş · Kar Al (`TP`): `+10%` · Stop (`SL`): `-2%`
+> **Son Güncelleme:** 13.12.2026 19:23 TSİ · **Strateji:** Her alarmda `$1,000` giriş · Kar Al (`TP`): `+10%` · Stop (`SL`): `-2%`
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
 
@@ -8,30 +8,30 @@
 
 | Metrik | Değer |
 |---|---|
-| Toplam İşlem | 28 (25 kapalı, 3 açık) |
-| Kar Al (`TP`) / Stop (`SL`) | 1 TP / 24 SL (**%4** başarı) |
-| Gerçekleşen Kâr / Zarar | **-$380.00** |
-| Açık Pozisyon Anlık K/Z | +$66.18 |
-| **Toplam Net Kâr / Zarar** | **-$313.82** |
+| Toplam İşlem | 28 (26 kapalı, 2 açık) |
+| Kar Al (`TP`) / Stop (`SL`) | 2 TP / 24 SL (**%7.7** başarı) |
+| Gerçekleşen Kâr / Zarar | **-$280.00** |
+| Açık Pozisyon Anlık K/Z | -$2.19 |
+| **Toplam Net Kâr / Zarar** | **-$282.19** |
 
 ## Günlük Kâr / Zarar Özeti
 
 | Tarih | Açılan | TP | SL | Günlük Net ($) |
 |---|---:|---:|---:|---:|
-| 2026-12-13 | 28 | 1 | 24 | -$380.00 |
+| 2026-12-13 | 28 | 2 | 24 | -$280.00 |
 
 ## Açık Pozisyonlar
 
 | # | Coin | Açılış (TSİ) | Giriş | Güncel | Anlık K/Z | TP Hedefi | Stop Seviyesi |
 |---:|---|---|---:|---:|---:|---:|---:|
-| 27 | **JOE** | 2026-12-13 19:08 | 0.02505 | 0.02492 | -$5.19 | 0.027555 | 0.024549 |
-| 26 | **PROMPT** | 2026-12-13 19:03 | 0.00965 | 0.01018 | +$54.92 | 0.010615 | 0.009457 |
-| 3 | **MENGO** | 2026-12-13 07:02 | 0.01155 | 0.01174 | +$16.45 | 0.012705 | 0.011319 |
+| 27 | **JOE** | 2026-12-13 19:08 | 0.02505 | 0.02493 | -$4.79 | 0.027555 | 0.024549 |
+| 3 | **MENGO** | 2026-12-13 07:02 | 0.01155 | 0.01158 | +$2.60 | 0.012705 | 0.011319 |
 
 ## Kapanan İşlemler (Son 100)
 
 | # | Coin | Sonuç | Açılış → Kapanış | Süre | Giriş → Çıkış | K/Z ($) |
 |---:|---|---|---|---|---|---:|
+| 26 | **PROMPT** | 🟢 TP | 12-13 19:03 → 12-13 19:24 | 20 dk | 0.00965 → 0.010615 | **+$100.00** |
 | 28 | **AEON** | 🔴 SL | 12-13 19:13 → 12-13 19:15 | 1 dk | 0.01324 → 0.0129752 | **-$20.00** |
 | 25 | **PROMPT** | 🔴 SL | 12-13 18:03 → 12-13 18:05 | 1 dk | 0.00785 → 0.007693 | **-$20.00** |
 | 22 | **GOAT** | 🔴 SL | 12-13 15:37 → 12-13 17:05 | 1 sa 27 dk | 0.010332 → 0.0101254 | **-$20.00** |
