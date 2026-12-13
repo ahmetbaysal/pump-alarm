@@ -33,6 +33,25 @@ Tüm testler `archive/v1_2026-12-13/sim_trades.json` sinyalleri ve OKX 1 dakikal
 
 ---
 
+## 2b. R:R Oranı Optimizasyonu (`1:1.0` – `1:5.0` Duyarlılık Testi)
+
+Aynı 36 arşiv verisi üzerinde (`1R = $20`, Seçenek B SL `%2.0–%2.5`, `12s CD`) en optimum R:R oranı hem **v2 temiz sinyallerde** hem **tüm sinyallerde (filtresiz)** test edildi:
+
+| R:R Oranı | Temiz Sinyal (`N=7`, BE Yok) | Temiz Sinyal (`+1.2R BE`) | Tüm Sinyaller (`N=21`, BE Yok) | Tüm Sinyaller (`+1.2R BE`) |
+|---|---|---|---|---|
+| `1:1.0` (`+$20`) | 4 TP / 3 SL · `%57.1` · `+$20` | — | 9 TP / 12 SL · `%42.9` · `-$60` | — |
+| `1:1.5` (`+$30`) | 4 TP / 3 SL · `%57.1` · `+$60` | 4 TP / 3 SL · `+$60` | 7 TP / 14 SL · `%33.3` · `-$70` | 7 TP / 12 SL / 2 BE · `-$30` |
+| `1:2.0` (`+$40`) | 4 TP / 3 SL · `%57.1` · `+$100` | 4 TP / 3 SL · `+$100` | 7 TP / 14 SL · `%33.3` · `+$0` | 7 TP / 12 SL / 2 BE · `+$40` |
+| **`1:2.5` (`+$50`)** | **4 TP / 3 SL · `%57.1` · `+$140`** | **4 TP / 3 SL · `+$140` (PF 3.33)** | **7 TP / 14 SL · `%33.3` · `+$70`** | **7 TP / 12 SL / 2 BE · `+$110` (PF 1.46)** |
+| `1:3.0` (`+$60`) | 2 TP / 5 SL · `%28.6` · `+$20` | 2 TP / 3 SL / 2 BE · `+$60` | 3 TP / 17 SL · `%15.0` · `-$160` | 3 TP / 12 SL / 6 BE · `-$60` |
+| `1:3.5` (`+$70`) | 2 TP / 5 SL · `%28.6` · `+$40` | 2 TP / 3 SL / 2 BE · `+$80` | 3 TP / 17 SL · `%15.0` · `-$130` | 3 TP / 12 SL / 6 BE · `-$30` |
+| `1:4.0` (`+$80`) | 1 TP / 6 SL · `%14.3` · `-$40` | 1 TP / 3 SL / 3 BE · `+$20` | 2 TP / 18 SL · `%10.0` · `-$200` | — |
+| `1:5.0` (`+$100`) | 1 TP / 6 SL · `%14.3` · `-$20` | — | 1 TP / 19 SL · `%5.0` · `-$280` | — |
+
+**Sonuç:** Hem filtreli grupta (`+$140`, PF `3.33`) hem filtresiz tüm grupta (`+$110`, PF `1.46`) **zirve noktası `1:2.5` + `+1.2R BE`** olmuştur. `1:3.0`'a çıkıldığında başarı oranı yarı yarıya çökmektedir.
+
+---
+
 ## 3. v2 ile Devreye Alınan Nihai Kurallar
 
 1. **R:R Pozisyon Boyutlandırma (`1R = $20`, `2.5R = +$50`):**
