@@ -1,14 +1,18 @@
 # v2 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 00:37 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 00:38 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
 
 ## 1 Bakışta Özet
 
-| Toplam İşlem | TP / SL / BE | Başarı | Gerçekleşen K/Z | Açık Pozisyon K/Z | **Net Toplam** |
+| Toplam İşlem | TP / SL / BE | Başarı | Gerçekleşen (R / $) | Açık Pozisyon (R / $) | **Net Toplam (R / $)** |
 |---:|---|---:|---:|---:|---:|
-| 0 (0 kapalı, 0 açık) | 0 TP / 0 SL / 0 BE | **%0** | **+$0.00** | +$0.00 | **+$0.00** |
+| 0 (0 kapalı, 0 açık) | 0 TP / 0 SL / 0 BE | **%0** | +0.00R / **+$0.00** | +0.00R / +$0.00 | **+0.00R / +$0.00** |
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
+
+## Bugün Açılan İşlemler (2026-12-14)
+
+_Bugün henüz açılan v2 işlemi yok._
 
 ## Günlük Kâr / Zarar Tablosu
 
@@ -31,8 +35,10 @@ _Henüz kapanan işlem yok._
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
 - **NAVX**: OKX Delist planlandı (expTime)
+- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Delist planlandı (expTime)
 - **SD**: OKX Delist planlandı (expTime)
+- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZKJ**: OKX Delist planlandı (expTime)
 
 ---
