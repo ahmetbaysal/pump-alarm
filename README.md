@@ -1,5 +1,6 @@
 # OKX Pump Alarmı & v2 K/Z Simülasyonu (GitHub Actions)
 
+[![Canlı Web Paneli](https://img.shields.io/badge/Web%20Paneli-Canlı%20Dashboard-brightgreen)](https://ahmetbaysal.github.io/pump-alarm/)
 [![Günlük Rapor](https://img.shields.io/badge/Rapor-RAPOR.md-blue)](RAPOR.md)
 [![Benchmark](https://img.shields.io/badge/Analiz-Benchmark-green)](benchmarks/v1_vs_v2_benchmark.md)
 
@@ -19,6 +20,8 @@
 - **Delist & Kötü Haber:** OKX `instruments` (`expTime` / `state != live`) ve OKX resmi duyurularında delist, durdurma veya hack uyarısı olup olmadığına.
 - **BTC Piyasa Rejimi:** Bitcoin son 15 dakikada **`-%1.5`** veya daha fazla düşüyorsa altcoin long sinyallerini bekletir.
 - **12 Saat Cooldown:** Bir coin sisteme takıldığı andan itibaren **12 saat (`720 dk`)** boyunca aynı pariteye tekrar işlem açmaz.
+- **OKX Emir Defteri & Taker Akışı:** Sadece aday çıkan coinlerde top-20 emir defterinde `4x` üzeri satış duvarı varsa fake sayar; gerçek **OFI** ve **Taker Alış %** değerini mesaja ve web paneline ekler.
+- **Portföy Güvenlik Frenleri:** Aynı anda en fazla **5 açık işlem** (`MAX_OPEN_TRADES=5`) ve günde **`-3R` (`-$60`) kayıp freni** (`DAILY_MAX_LOSS_R=-3`).
 - **Dinamik R:R Yönetimi (Seçenek B):** Risk sabit **`1R = $20`**, hedef **`2.5R (+$50)`**. Stop son 15 dk dibine göre **`%2.0–%2.5`** arasında belirlenir (`$800–$1,000` pozisyon); **`+1.2R`** kârda stop giriş fiyatına (`Başabaş`) çekilir.
 
 ### Neye Bakmaz?
@@ -38,6 +41,7 @@
 | **Artış oranı / pencere / cooldown** | **Settings → Secrets and variables → Actions → Variables**: `THRESHOLD_PCT` (`5`), `WINDOW_MINUTES` (`15`), `COOLDOWN_MINUTES` (`720` = 12 saat). |
 | **R:R ve dinamik stop ayarları** | **Variables**: `SIM_RISK_USD` (`20`), `SIM_RR` (`2.5`), `SIM_SL_MIN` (`2.0`), `SIM_SL_MAX` (`2.5`), `SIM_BE_R` (`1.2`), `SIM_FEE_PCT` (`0`). |
 | **Medyan & 24s hacim & fake pump eşikleri** | **Variables**: `MIN_VOL_MEDIAN_MULT` (`1.5`), `MIN_VOL_24H_MULT` (`1.5`), `MAX_SPREAD_PCT` (`1.0`), `MAX_WICK_PCT` (`55`), `MAX_DROP_PEAK_PCT` (`1.5`), `BTC_MAX_DROP_15M` (`-1.5`). |
+| **Portföy frenleri & duvar sınırı** | **Variables**: `MAX_OPEN_TRADES` (`5`), `DAILY_MAX_LOSS_R` (`-3.0`), `MAX_ASK_WALL_RATIO` (`4.0`). |
 | **Sabah raporu saati** *(varsayılan 09:00 TSİ)* | **Variables**: `HEARTBEAT_HOUR` (`9`, kapatmak için `-1`). |
 | **Telegram bot token veya Chat ID** | **Settings → Secrets and variables → Actions → Secrets**: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. |
 | **Alarmı durdurmak / başlatmak** | **Actions → Pump Alarmi → `···` → Disable workflow** (ve çalışan işi **Cancel** et). Başlatmak için **Enable → Run workflow**. |

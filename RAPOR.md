@@ -1,42 +1,34 @@
 # v2 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 00:43 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 00:58 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
 
 ## 1 Bakışta Özet
 
 | Toplam İşlem | TP / SL / BE | Başarı | Gerçekleşen (R / $) | Açık Pozisyon (R / $) | **Net Toplam (R / $)** |
 |---:|---|---:|---:|---:|---:|
-| 1 (0 kapalı, 1 açık) | 0 TP / 0 SL / 0 BE | **%0** | +0.00R / **+$0.00** | +0.00R / +$0.00 | **+0.00R / +$0.00** |
+| 0 (0 kapalı, 0 açık) | 0 TP / 0 SL / 0 BE | **%0** | +0.00R / **+$0.00** | +0.00R / +$0.00 | **+0.00R / +$0.00** |
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
 
 ## Bugün Açılan İşlemler (2026-12-14)
 
-| # | Coin | Durum | Açılış (TSİ) | Giriş | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |
-|---:|---|---|---|---|---|---|---|---|---:|
-| 1 | **VINE** | 🟡 Açık | 00:38 | 0.007888 | 0.008381 | 0.0076908 | 0.007888 | **+0.00R** | **+$0.00** |
+_Bugün henüz açılan v2 işlemi yok._
 
 ## Günlük Kâr / Zarar Tablosu
 
-| Tarih | Açılan | TP | SL | BE | Günlük Net (R) | Günlük Net ($) |
-|---|---:|---:|---:|---:|---:|---:|
-| 2026-12-14 | 1 | 0 | 0 | 0 | +0.00R | +$0.00 |
+_Henüz kaydedilmiş v2 işlemi yok._
 
 ## Açık Pozisyonlar
 
-| # | Coin | Açılış (TSİ) | Pozisyon | SL% | Giriş | Güncel | K/Z (R) | K/Z ($) | TP Hedefi | Stop (BE) |
-|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | **VINE** | 2026-12-14 00:38 | $800 | %2.5 | 0.007888 | 0.007888 | +0.00R | +$0.00 | 0.008381 | 0.0076908 |
+_Şu anda açık pozisyon yok._
 
 ## Kapanan İşlemler (Son 100)
 
 _Henüz kapanan işlem yok._
 
-## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: 0 · Kaçan: 1
+## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: 0 · Kaçan: 0
 
-| # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
-|---:|---|---|---|---:|---|---:|---:|---|
-| 1 | **VINE** | 12-14 00:31 | Fitil(%65), KırmızıMum | 263.1x | 0.007303 → 0.007888 | +8.0% | +0.0% / +8.0% | ⚠️ Kaçan Fırsat |
+_Henüz fake pump filtresine takılan aday yok._
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 

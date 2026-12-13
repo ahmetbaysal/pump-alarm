@@ -1,0 +1,65 @@
+{
+  "updated_at": "14.12.2026 00:58 TSİ",
+  "today": "2026-12-14",
+  "rules": {
+    "risk_usd": 20.0,
+    "rr": 2.5,
+    "sl_min": 2.0,
+    "sl_max": 2.5,
+    "be_r": 1.2,
+    "fee_pct": 0.0
+  },
+  "safety": {
+    "open_count": 0,
+    "max_open": 5,
+    "today_pnl_r": 0.0,
+    "daily_max_loss_r": -3.0,
+    "circuit_tripped": false
+  },
+  "summary": {
+    "total": 0,
+    "closed": 0,
+    "open": 0,
+    "tp": 0,
+    "sl": 0,
+    "be": 0,
+    "win_rate": 0.0,
+    "realized": 0,
+    "realized_r": 0,
+    "unrealized": 0,
+    "unrealized_r": 0,
+    "net_total": 0,
+    "net_total_r": 0
+  },
+  "equity_curve": [],
+  "today_trades": [],
+  "daily": [],
+  "trades": [],
+  "fake_pumps": [],
+  "blocked": [
+    {
+      "coin": "NAVX",
+      "reason": "OKX Delist planlandı (expTime)"
+    },
+    {
+      "coin": "PNUT",
+      "reason": "OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT"
+    },
+    {
+      "coin": "RVN",
+      "reason": "OKX Delist planlandı (expTime)"
+    },
+    {
+      "coin": "SD",
+      "reason": "OKX Delist planlandı (expTime)"
+    },
+    {
+      "coin": "SOPH",
+      "reason": "OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU"
+    },
+    {
+      "coin": "ZKJ",
+      "reason": "OKX Delist planlandı (expTime)"
+    }
+  ]
+}
