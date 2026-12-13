@@ -1,5 +1,5 @@
 {
-  "updated_at": "14.12.2026 02:28 TSİ",
+  "updated_at": "14.12.2026 02:33 TSİ",
   "today": "2026-12-14",
   "rules": {
     "risk_usd": 20.0,
@@ -55,12 +55,12 @@
       "spread_pct": 0.17,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.52,
-      "last_price": 0.01107,
-      "change_pct": -4.07,
+      "last_price": 0.01111,
+      "change_pct": -3.73,
       "max_pct": 0.52,
       "min_pct": -5.37,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 02:28"
+      "updated_at": "2026-12-14 02:33"
     }
   ],
   "blocked": [
