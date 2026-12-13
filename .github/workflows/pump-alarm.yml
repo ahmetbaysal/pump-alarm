@@ -1,6 +1,13 @@
 name: Pump Alarmi
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "pump_alert_cloud.py"
+      - "paper_trader.py"
+      - "coins.txt"
+      - ".github/workflows/pump-alarm.yml"
   schedule:
     - cron: "17 */6 * * *"   # Yedek kurtarma zamanlayıcısı (zincir koparsa devreye girer)
   workflow_dispatch:
@@ -20,7 +27,7 @@ permissions:
 
 concurrency:
   group: pump-alarm
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   scan:
@@ -60,10 +67,20 @@ jobs:
           WINDOW_MINUTES: ${{ vars.WINDOW_MINUTES }}
           COOLDOWN_MINUTES: ${{ vars.COOLDOWN_MINUTES }}
           HEARTBEAT_HOUR: ${{ vars.HEARTBEAT_HOUR }}
-          SIM_TRADE_USD: ${{ vars.SIM_TRADE_USD }}
-          SIM_TP_PCT: ${{ vars.SIM_TP_PCT }}
-          SIM_SL_PCT: ${{ vars.SIM_SL_PCT }}
+          SIM_RISK_USD: ${{ vars.SIM_RISK_USD }}
+          SIM_RR: ${{ vars.SIM_RR }}
+          SIM_SL_MIN: ${{ vars.SIM_SL_MIN }}
+          SIM_SL_MAX: ${{ vars.SIM_SL_MAX }}
+          SIM_BE_R: ${{ vars.SIM_BE_R }}
           SIM_FEE_PCT: ${{ vars.SIM_FEE_PCT }}
+          MIN_VOL_MEDIAN_MULT: ${{ vars.MIN_VOL_MEDIAN_MULT }}
+          MIN_VOL_15M: ${{ vars.MIN_VOL_15M }}
+          MIN_VOL_24H: ${{ vars.MIN_VOL_24H }}
+          MAX_SPREAD_PCT: ${{ vars.MAX_SPREAD_PCT }}
+          MAX_WICK_PCT: ${{ vars.MAX_WICK_PCT }}
+          MAX_DROP_PEAK_PCT: ${{ vars.MAX_DROP_PEAK_PCT }}
+          BTC_MAX_DROP_15M: ${{ vars.BTC_MAX_DROP_15M }}
+          REQUIRE_GREEN_CANDLE: ${{ vars.REQUIRE_GREEN_CANDLE }}
         run: python3 pump_alert_cloud.py
 
       - name: Sürekli tarama döngüsü (5.5 saat)
@@ -75,10 +92,20 @@ jobs:
           WINDOW_MINUTES: ${{ vars.WINDOW_MINUTES }}
           COOLDOWN_MINUTES: ${{ vars.COOLDOWN_MINUTES }}
           HEARTBEAT_HOUR: ${{ vars.HEARTBEAT_HOUR }}
-          SIM_TRADE_USD: ${{ vars.SIM_TRADE_USD }}
-          SIM_TP_PCT: ${{ vars.SIM_TP_PCT }}
-          SIM_SL_PCT: ${{ vars.SIM_SL_PCT }}
+          SIM_RISK_USD: ${{ vars.SIM_RISK_USD }}
+          SIM_RR: ${{ vars.SIM_RR }}
+          SIM_SL_MIN: ${{ vars.SIM_SL_MIN }}
+          SIM_SL_MAX: ${{ vars.SIM_SL_MAX }}
+          SIM_BE_R: ${{ vars.SIM_BE_R }}
           SIM_FEE_PCT: ${{ vars.SIM_FEE_PCT }}
+          MIN_VOL_MEDIAN_MULT: ${{ vars.MIN_VOL_MEDIAN_MULT }}
+          MIN_VOL_15M: ${{ vars.MIN_VOL_15M }}
+          MIN_VOL_24H: ${{ vars.MIN_VOL_24H }}
+          MAX_SPREAD_PCT: ${{ vars.MAX_SPREAD_PCT }}
+          MAX_WICK_PCT: ${{ vars.MAX_WICK_PCT }}
+          MAX_DROP_PEAK_PCT: ${{ vars.MAX_DROP_PEAK_PCT }}
+          BTC_MAX_DROP_15M: ${{ vars.BTC_MAX_DROP_15M }}
+          REQUIRE_GREEN_CANDLE: ${{ vars.REQUIRE_GREEN_CANDLE }}
         run: python3 pump_alert_cloud.py --loop 340 --every 300
 
       - name: Durumu kaydet

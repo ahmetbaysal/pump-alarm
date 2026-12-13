@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-Kağıt (simülasyon) işlem takipçisi ve rapor üreticisi.
-------------------------------------------------------
-Her pump alarmında o anki fiyattan sabit tutarda (varsayılan $1,000) pozisyon açar;
-sonraki 1 dakikalık mumlarda +%10 hedefe (TP) veya -%2 stopa (SL) ulaşınca kapatır.
-Verileri data/sim_trades.json + .csv olarak saklar, data/equity_curve.svg grafiğini
-ve RAPOR.md dosyasını üretir.
+Kağıt (simülasyon) işlem takipçisi, fake pump izleyici ve rapor üreticisi (v2).
+-------------------------------------------------------------------------------
+- Dinamik Seçenek B risk yönetimi: 1R = $20 risk, 2.5R = +$50 kâr hedefi.
+- Stop yüzdesi son 15 dk Swing Low yapısına göre %2.0–%2.5 arası belirlenir;
+  pozisyon boyutu $20 / SL% olarak ayarlanır ($800–$1,000).
+- +1.2R kâra ulaşıldığında stop otomatik giriş fiyatına (Başabaş / BE) çekilir.
+- Fake pump olarak elenen sinyalleri data/fake_pumps.json'da saklar ve 12 saat
+  boyunca gerçek fiyat seyrini günceller.
 """
 import csv
 import html
@@ -27,19 +29,17 @@ def env_num(name, default, cast=float):
 
 def sim_params():
     return {
-        "usd": env_num("SIM_TRADE_USD", 1000.0),
-        "tp_pct": env_num("SIM_TP_PCT", 10.0),
-        "sl_pct": env_num("SIM_SL_PCT", 2.0),
-        "fee_pct": env_num("SIM_FEE_PCT", 0.0),  # tek yön komisyon % (0 = komisyonsuz)
+        "risk_usd": env_num("SIM_RISK_USD", 20.0),
+        "rr": env_num("SIM_RR", 2.5),
+        "sl_min": env_num("SIM_SL_MIN", 2.0),
+        "sl_max": env_num("SIM_SL_MAX", 2.5),
+        "be_r": env_num("SIM_BE_R", 1.2),       # 0 = başabaş kapalı
+        "fee_pct": env_num("SIM_FEE_PCT", 0.0),
     }
 
 
 def _fmt_dt(ts_ms):
     return datetime.fromtimestamp(ts_ms / 1000, TR).strftime("%Y-%m-%d %H:%M")
-
-
-def _fmt_day(ts_ms):
-    return datetime.fromtimestamp(ts_ms / 1000, TR).strftime("%Y-%m-%d")
 
 
 def _fmt_dur(ms):
@@ -56,6 +56,7 @@ def _fmt_usd(v, signed=True):
     return f"${v:,.2f}"
 
 
+# ---------------- İşlem Kaydı ----------------
 def load_trades(path):
     try:
         with open(path, encoding="utf-8") as f:
@@ -77,9 +78,10 @@ def export_csv(path, trades):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     cols = [
         "id", "coin", "sym", "category", "status",
-        "opened_at", "closed_at", "size_usd",
+        "opened_at", "closed_at", "size_usd", "risk_usd", "sl_pct", "tp_pct",
         "entry_price", "tp_price", "sl_price", "exit_price", "last_price",
-        "pnl_usd", "pnl_pct", "unrealized_pnl_usd", "max_price", "min_price",
+        "pnl_usd", "pnl_pct", "unrealized_pnl_usd", "be_active",
+        "vol15", "med15", "vol_med_x", "spread_pct", "wick_pct",
     ]
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
@@ -89,7 +91,7 @@ def export_csv(path, trades):
 
 
 def open_trade(store, alert, now_ms, opened_candle_ts, params=None):
-    """Aynı coin için açık pozisyon yoksa yeni simülasyon işlemi açar."""
+    """Aynı coin için açık pozisyon yoksa Seçenek B dinamik R:R işlemi açar."""
     params = params or sim_params()
     sym = alert["sym"]
     if any(t["sym"] == sym and t["status"] == "OPEN" for t in store["trades"]):
@@ -97,6 +99,13 @@ def open_trade(store, alert, now_ms, opened_candle_ts, params=None):
     entry = float(alert["last"])
     if entry <= 0:
         return None
+
+    swing_sl = float(alert.get("swing_sl_pct", params["sl_min"]))
+    sl_pct = round(min(max(swing_sl * 0.5, params["sl_min"]), params["sl_max"]), 2)
+    tp_pct = round(sl_pct * params["rr"], 2)
+    size_usd = round(params["risk_usd"] / (sl_pct / 100.0), 2)
+    be_trigger = entry * (1 + (sl_pct * params["be_r"]) / 100.0) if params["be_r"] > 0 else None
+
     tid = store["next_id"]
     store["next_id"] += 1
     trade = {
@@ -111,10 +120,15 @@ def open_trade(store, alert, now_ms, opened_candle_ts, params=None):
         "last_checked_candle_ts": int(opened_candle_ts),
         "closed_ts": None,
         "closed_at": "",
-        "size_usd": params["usd"],
+        "size_usd": size_usd,
+        "risk_usd": params["risk_usd"],
+        "sl_pct": sl_pct,
+        "tp_pct": tp_pct,
         "entry_price": entry,
-        "tp_price": entry * (1 + params["tp_pct"] / 100.0),
-        "sl_price": entry * (1 - params["sl_pct"] / 100.0),
+        "tp_price": entry * (1 + tp_pct / 100.0),
+        "sl_price": entry * (1 - sl_pct / 100.0),
+        "be_trigger_price": be_trigger,
+        "be_active": False,
         "fee_pct": params["fee_pct"],
         "exit_price": None,
         "last_price": entry,
@@ -124,6 +138,11 @@ def open_trade(store, alert, now_ms, opened_candle_ts, params=None):
         "pnl_pct": 0.0,
         "unrealized_pnl_usd": 0.0,
         "alert_rise_pct": round(float(alert.get("pct", 0.0)), 2),
+        "vol15": round(float(alert.get("vol15", 0.0)), 1),
+        "med15": round(float(alert.get("med15", 0.0)), 1),
+        "vol_med_x": round(float(alert.get("vol_med_x", 0.0)), 2),
+        "spread_pct": round(float(alert.get("spread_pct", 0.0)), 3),
+        "wick_pct": round(float(alert.get("wick_pct", 0.0)), 1),
     }
     store["trades"].append(trade)
     return trade
@@ -131,7 +150,6 @@ def open_trade(store, alert, now_ms, opened_candle_ts, params=None):
 
 def _calc_pnl(size_usd, entry, exit_price, fee_pct):
     raw_ratio = exit_price / entry
-    # Giriş ve çıkışta komisyon (varsayılan %0)
     net_ratio = raw_ratio * (1 - fee_pct / 100.0) * (1 - fee_pct / 100.0)
     pnl_pct = (net_ratio - 1.0) * 100.0
     pnl_usd = size_usd * (net_ratio - 1.0)
@@ -139,9 +157,7 @@ def _calc_pnl(size_usd, entry, exit_price, fee_pct):
 
 
 def update_open_trades(store, candles_by_sym):
-    """Açık işlemleri 1m mumlarla günceller; TP veya SL vurduysa kapatır.
-    Kapanan işlemlerin listesini döner.
-    """
+    """Açık işlemleri 1m mumlarla günceller; +1.2R BE, TP veya SL tetikler."""
     closed_now = []
     for t in store["trades"]:
         if t["status"] != "OPEN":
@@ -156,13 +172,17 @@ def update_open_trades(store, candles_by_sym):
                 continue
             t["max_price"] = max(t.get("max_price", t["entry_price"]), high)
             t["min_price"] = min(t.get("min_price", t["entry_price"]), low)
-            # Aynı 1m mumda ikisi de değdiyse muhafazakar olarak önce SL kabul edilir
-            if low <= t["sl_price"]:
-                hit = ("SL", t["sl_price"], ts + 60000)
+
+            cur_sl = t["entry_price"] if t.get("be_active") else t["sl_price"]
+            if low <= cur_sl:
+                hit = ("BE" if t.get("be_active") else "SL", cur_sl, ts + 60000)
                 break
             if high >= t["tp_price"]:
                 hit = ("TP", t["tp_price"], ts + 60000)
                 break
+            if t.get("be_trigger_price") and not t.get("be_active") and high >= t["be_trigger_price"]:
+                t["be_active"] = True
+
         if hit:
             status, exit_p, close_ts = hit
             pnl_usd, pnl_pct = _calc_pnl(t["size_usd"], t["entry_price"], exit_p, t.get("fee_pct", 0.0))
@@ -180,38 +200,119 @@ def update_open_trades(store, candles_by_sym):
             t["last_price"] = last_p
             u_usd, _ = _calc_pnl(t["size_usd"], t["entry_price"], last_p, t.get("fee_pct", 0.0))
             t["unrealized_pnl_usd"] = u_usd
-            # Son kapanmış 1m muma kadar işaretle (henüz kapanmamış son mum bir sonraki taramada tekrar kontrol edilir)
             if len(candles) >= 2 and candles[-2][0] > last_chk:
                 t["last_checked_candle_ts"] = int(candles[-2][0])
     return closed_now
 
 
+# ---------------- Fake Pump Kaydı & Takibi ----------------
+def load_fake_pumps(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        if isinstance(d, dict) and isinstance(d.get("items"), list):
+            return d
+    except Exception:
+        pass
+    return {"next_id": 1, "items": []}
+
+
+def save_fake_pumps(path, store):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(store, f, ensure_ascii=False, indent=2)
+
+
+def record_fake_pump(store, cand, now_ms):
+    """Aynı coin son 60 dk içinde zaten fake pump listesine yazılmadıysa ekler."""
+    sym = cand["sym"]
+    for it in reversed(store["items"]):
+        if it["sym"] == sym and (now_ms - it["detected_ts"]) < 3600_000:
+            return None
+    price = float(cand["last"])
+    if price <= 0:
+        return None
+    fid = store["next_id"]
+    store["next_id"] += 1
+    item = {
+        "id": fid,
+        "sym": sym,
+        "coin": sym.replace("-USDT", ""),
+        "detected_ts": int(now_ms),
+        "detected_at": _fmt_dt(now_ms),
+        "signal_price": price,
+        "rise_pct": round(float(cand.get("pct", 0.0)), 2),
+        "reasons": cand.get("reasons", []),
+        "vol15": round(float(cand.get("vol15", 0.0)), 1),
+        "med15": round(float(cand.get("med15", 0.0)), 1),
+        "vol_med_x": round(float(cand.get("vol_med_x", 0.0)), 2),
+        "spread_pct": round(float(cand.get("spread_pct", 0.0)), 2),
+        "wick_pct": round(float(cand.get("wick_pct", 0.0)), 1),
+        "drop_from_peak_pct": round(float(cand.get("drop_from_peak_pct", 0.0)), 2),
+        "last_price": price,
+        "change_pct": 0.0,
+        "max_pct": 0.0,
+        "min_pct": 0.0,
+        "verdict": "⏳ İzleniyor",
+        "updated_at": _fmt_dt(now_ms),
+    }
+    store["items"].append(item)
+    if len(store["items"]) > 200:
+        store["items"] = store["items"][-200:]
+    return item
+
+
+def update_fake_pumps(store, tickers, now_ms):
+    """Son 12 saatteki fake pump adaylarının güncel fiyatını ve doğrulamasını günceller."""
+    changed = False
+    for it in store["items"]:
+        if (now_ms - it["detected_ts"]) > 12 * 3600_000:
+            continue
+        tk = tickers.get(it["sym"])
+        if not tk or tk["last"] <= 0:
+            continue
+        chg = round((tk["last"] / it["signal_price"] - 1) * 100, 2)
+        it["last_price"] = tk["last"]
+        it["change_pct"] = chg
+        it["max_pct"] = max(it.get("max_pct", 0.0), chg)
+        it["min_pct"] = min(it.get("min_pct", 0.0), chg)
+        it["updated_at"] = _fmt_dt(now_ms)
+        if it["verdict"] == "⏳ İzleniyor":
+            if it["min_pct"] <= -2.0:
+                it["verdict"] = "✅ Haklı Eleme"
+            elif it["max_pct"] >= 5.0:
+                it["verdict"] = "⚠️ Kaçan Fırsat"
+        changed = True
+    return changed
+
+
+# ---------------- İstatistik, SVG & Markdown Rapor ----------------
 def compute_stats(trades, now_ms=None):
-    closed = sorted([t for t in trades if t["status"] in ("TP", "SL")],
+    closed = sorted([t for t in trades if t["status"] in ("TP", "SL", "BE")],
                     key=lambda x: x.get("closed_ts") or 0)
     opened = [t for t in trades if t["status"] == "OPEN"]
     tp_n = sum(1 for t in closed if t["status"] == "TP")
     sl_n = sum(1 for t in closed if t["status"] == "SL")
+    be_n = sum(1 for t in closed if t["status"] == "BE")
     realized = round(sum(t["pnl_usd"] for t in closed), 2)
     unrealized = round(sum(t.get("unrealized_pnl_usd", 0.0) for t in opened), 2)
-    win_rate = round((tp_n / len(closed) * 100.0), 1) if closed else 0.0
+    decided = tp_n + sl_n
+    win_rate = round((tp_n / decided * 100.0), 1) if decided else 0.0
 
-    # Günlük dağılım
-    daily = defaultdict(lambda: {"opened": 0, "tp": 0, "sl": 0, "pnl": 0.0})
+    daily = defaultdict(lambda: {"opened": 0, "tp": 0, "sl": 0, "be": 0, "pnl": 0.0})
     for t in trades:
         daily[t["opened_at"][:10]]["opened"] += 1
     for t in closed:
         d = t["closed_at"][:10]
         if t["status"] == "TP":
             daily[d]["tp"] += 1
-        else:
+        elif t["status"] == "SL":
             daily[d]["sl"] += 1
+        else:
+            daily[d]["be"] += 1
         daily[d]["pnl"] = round(daily[d]["pnl"] + t["pnl_usd"], 2)
 
-    # Dün ve son 24 saat özeti
     now_dt = datetime.fromtimestamp(now_ms / 1000, TR) if now_ms else datetime.now(TR)
-    yday = (now_dt - timedelta(days=1)).strftime("%Y-%m-%d")
-    today = now_dt.strftime("%Y-%m-%d")
     cutoff_24h = (now_dt.timestamp() - 86400) * 1000
     closed_24h = [t for t in closed if (t.get("closed_ts") or 0) >= cutoff_24h]
     opened_24h = [t for t in trades if (t.get("opened_ts") or 0) >= cutoff_24h]
@@ -222,16 +323,16 @@ def compute_stats(trades, now_ms=None):
         "opened": opened,
         "tp": tp_n,
         "sl": sl_n,
+        "be": be_n,
         "win_rate": win_rate,
         "realized": realized,
         "unrealized": unrealized,
         "net_total": round(realized + unrealized, 2),
         "daily": dict(sorted(daily.items(), reverse=True)),
-        "today": today,
-        "yesterday": yday,
         "opened_24h": len(opened_24h),
         "tp_24h": sum(1 for t in closed_24h if t["status"] == "TP"),
         "sl_24h": sum(1 for t in closed_24h if t["status"] == "SL"),
+        "be_24h": sum(1 for t in closed_24h if t["status"] == "BE"),
         "pnl_24h": round(sum(t["pnl_usd"] for t in closed_24h), 2),
     }
 
@@ -246,7 +347,6 @@ def render_svg(svg_path, trades, params=None):
     pad_l, pad_r, pad_t, pad_b = 76, 36, 118, 52
     pw, ph = W - pad_l - pad_r, H - pad_t - pad_b
 
-    # Kümülatif bakiye serisi: (0, 0) ile başlar
     pts = [(0.0, "Başlangıç", "START")]
     cum = 0.0
     for t in closed:
@@ -280,20 +380,19 @@ def render_svg(svg_path, trades, params=None):
         '.title{fill:#f0f6fc;font-size:17px;font-weight:700}',
         '.sub{fill:#8b949e;font-size:12px}',
         '.k-lbl{fill:#8b949e;font-size:11px}',
-        '.k-val{font-size:17px;font-weight:700}',
+        '.k-val{font-size:16px;font-weight:700}',
         '.ax{fill:#8b949e;font-size:11px}',
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#0d1117" stroke="#30363d"/>',
-        f'<text x="24" y="32" class="title">Simülasyon Kâr/Zarar Grafiği (${params["usd"]:,.0f} / İşlem)</text>',
-        f'<text x="24" y="50" class="sub">Kural: Alert fiyatından giriş · TP +%{params["tp_pct"]:g} · SL -%{params["sl_pct"]:g} · Son güncelleme: {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
+        f'<text x="24" y="32" class="title">v2 Kâr/Zarar Grafiği (1R = ${params["risk_usd"]:g} · {params["rr"]:g}R Hedef)</text>',
+        f'<text x="24" y="50" class="sub">Seçenek B: SL %{params["sl_min"]:g}–%{params["sl_max"]:g} · +{params["be_r"]:g}R Başabaş · Medyan Hacim ≥1.3x · 12s Cooldown · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
     ]
 
-    # Üst KPI kartları
     cards = [
         ("Gerçekleşen K/Z", _fmt_usd(st["realized"]), realized_col),
         ("Açık K/Z", _fmt_usd(st["unrealized"]), "#3fb950" if st["unrealized"] >= 0 else "#f85149"),
         ("Toplam Net", _fmt_usd(st["net_total"]), net_col),
-        ("TP / SL (Başarı)", f'{st["tp"]} / {st["sl"]} (%{st["win_rate"]:g})', "#58a6ff"),
+        ("TP / SL / BE", f'{st["tp"]} / {st["sl"]} / {st["be"]} (%{st["win_rate"]:g})', "#58a6ff"),
         ("Açık Pozisyon", f'{len(st["opened"])} adet', "#d29922"),
     ]
     cw = (W - 48 - 4 * 10) / 5
@@ -303,7 +402,6 @@ def render_svg(svg_path, trades, params=None):
         parts.append(f'<text x="{cx + 10:.1f}" y="78" class="k-lbl">{html.escape(lbl)}</text>')
         parts.append(f'<text x="{cx + 10:.1f}" y="98" class="k-val" fill="{col}">{html.escape(val)}</text>')
 
-    # Yatay ızgara ve 0 çizgisi
     for k in range(5):
         v = y_min + (y_max - y_min) * k / 4
         y = sy(v)
@@ -315,7 +413,7 @@ def render_svg(svg_path, trades, params=None):
 
     if not closed:
         parts.append(f'<text x="{pad_l + pw / 2:.1f}" y="{pad_t + ph / 2:.1f}" text-anchor="middle" fill="#8b949e" font-size="14">'
-                     'Henüz TP veya SL ile kapanan işlem yok — kapanan işlemler burada çizilecek.</text>')
+                     'v2 aktif — ilk kapanan işlemler burada çizilecek.</text>')
     else:
         coords = [(sx(i), sy(v), v, lbl, kind) for i, (v, lbl, kind) in enumerate(pts)]
         line_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y, *_ in coords)
@@ -326,16 +424,14 @@ def render_svg(svg_path, trades, params=None):
         for i, (x, y, v, lbl, kind) in enumerate(coords):
             if i == 0:
                 continue
-            dot_col = "#3fb950" if kind == "TP" else "#f85149"
+            dot_col = "#3fb950" if kind == "TP" else ("#58a6ff" if kind == "BE" else "#f85149")
             r = 4.5 if len(coords) <= 40 else 3.0
             parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{dot_col}" stroke="#0d1117" stroke-width="1.2"/>')
 
-        # Son değer etiketi
         lx, ly, lv, _, _ = coords[-1]
         parts.append(f'<text x="{min(lx + 6, W - 8):.1f}" y="{ly - 8:.1f}" fill="{realized_col}" font-size="12" font-weight="700">'
                      f'{html.escape(_fmt_usd(lv))}</text>')
 
-        # X ekseni etiketleri (en fazla 6)
         step = max(1, (len(coords) - 1) // 5)
         shown = sorted(set([0, len(coords) - 1] + list(range(0, len(coords), step))))
         for idx in shown:
@@ -347,17 +443,19 @@ def render_svg(svg_path, trades, params=None):
         f.write("\n".join(parts))
 
 
-def render_report(md_path, trades, params=None):
+def render_report(md_path, trades, fake_items=None, blocked_info=None, params=None):
     params = params or sim_params()
     st = compute_stats(trades)
     closed_desc = list(reversed(st["closed"]))
+    fake_items = list(reversed(fake_items or []))
+    blocked_info = blocked_info or {}
 
     lines = [
-        "# Simülasyon Kâr / Zarar Raporu",
+        "# v2 Kâr / Zarar & Kalite Raporu",
         "",
         f"> **Son Güncelleme:** {datetime.now(TR):%d.%m.%Y %H:%M} TSİ · "
-        f"**Strateji:** Her alarmda `${params['usd']:,.0f}` giriş · "
-        f"Kar Al (`TP`): `+{params['tp_pct']:g}%` · Stop (`SL`): `-{params['sl_pct']:g}%`",
+        f"**Strateji (Seçenek B):** `1R = ${params['risk_usd']:g}` Risk · `{params['rr']:g}R (+${params['risk_usd']*params['rr']:g})` Hedef · "
+        f"Dinamik SL `%{params['sl_min']:g}–%{params['sl_max']:g}` · `+{params['be_r']:g}R` Başabaş · `12s` Cooldown",
         "",
         "![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)",
         "",
@@ -366,7 +464,7 @@ def render_report(md_path, trades, params=None):
         "| Metrik | Değer |",
         "|---|---|",
         f"| Toplam İşlem | {st['total']} ({len(st['closed'])} kapalı, {len(st['opened'])} açık) |",
-        f"| Kar Al (`TP`) / Stop (`SL`) | {st['tp']} TP / {st['sl']} SL (**%{st['win_rate']:g}** başarı) |",
+        f"| Sonuç Dağılımı | {st['tp']} TP / {st['sl']} SL / {st['be']} BE (**%{st['win_rate']:g}** başarı) |",
         f"| Gerçekleşen Kâr / Zarar | **{_fmt_usd(st['realized'])}** |",
         f"| Açık Pozisyon Anlık K/Z | {_fmt_usd(st['unrealized'])} |",
         f"| **Toplam Net Kâr / Zarar** | **{_fmt_usd(st['net_total'])}** |",
@@ -376,28 +474,29 @@ def render_report(md_path, trades, params=None):
     ]
 
     if not st["daily"]:
-        lines.append("_Henüz kaydedilmiş işlem yok._")
+        lines.append("_Henüz kaydedilmiş v2 işlemi yok._")
     else:
         lines += [
-            "| Tarih | Açılan | TP | SL | Günlük Net ($) |",
-            "|---|---:|---:|---:|---:|",
+            "| Tarih | Açılan | TP | SL | BE | Günlük Net ($) |",
+            "|---|---:|---:|---:|---:|---:|",
         ]
         for day, row in st["daily"].items():
-            lines.append(f"| {day} | {row['opened']} | {row['tp']} | {row['sl']} | {_fmt_usd(row['pnl'])} |")
+            lines.append(f"| {day} | {row['opened']} | {row['tp']} | {row['sl']} | {row['be']} | {_fmt_usd(row['pnl'])} |")
 
     lines += ["", "## Açık Pozisyonlar", ""]
     if not st["opened"]:
         lines.append("_Şu anda açık pozisyon yok._")
     else:
         lines += [
-            "| # | Coin | Açılış (TSİ) | Giriş | Güncel | Anlık K/Z | TP Hedefi | Stop Seviyesi |",
-            "|---:|---|---|---:|---:|---:|---:|---:|",
+            "| # | Coin | Açılış (TSİ) | Pozisyon | SL% | Giriş | Güncel | Anlık K/Z | TP Hedefi | Stop (BE) |",
+            "|---:|---|---|---:|---:|---:|---:|---:|---:|---|",
         ]
         for t in reversed(st["opened"]):
             u = t.get("unrealized_pnl_usd", 0.0)
+            sl_txt = f"{t['entry_price']:.6g} (BE)" if t.get("be_active") else f"{t['sl_price']:.6g}"
             lines.append(
-                f"| {t['id']} | **{t['coin']}** | {t['opened_at']} | {t['entry_price']:.6g} | "
-                f"{t['last_price']:.6g} | {_fmt_usd(u)} | {t['tp_price']:.6g} | {t['sl_price']:.6g} |"
+                f"| {t['id']} | **{t['coin']}** | {t['opened_at']} | ${t['size_usd']:,.0f} | %{t.get('sl_pct', 2):g} | "
+                f"{t['entry_price']:.6g} | {t['last_price']:.6g} | {_fmt_usd(u)} | {t['tp_price']:.6g} | {sl_txt} |"
             )
 
     lines += ["", "## Kapanan İşlemler (Son 100)", ""]
@@ -405,23 +504,56 @@ def render_report(md_path, trades, params=None):
         lines.append("_Henüz kapanan işlem yok._")
     else:
         lines += [
-            "| # | Coin | Sonuç | Açılış → Kapanış | Süre | Giriş → Çıkış | K/Z ($) |",
-            "|---:|---|---|---|---|---|---:|",
+            "| # | Coin | Sonuç | Hacim | Açılış → Kapanış | Süre | Giriş → Çıkış | K/Z ($) |",
+            "|---:|---|---|---:|---|---|---|---:|",
         ]
         for t in closed_desc[:100]:
-            badge = "🟢 TP" if t["status"] == "TP" else "🔴 SL"
+            badge = "🟢 TP" if t["status"] == "TP" else ("🔵 BE" if t["status"] == "BE" else "🔴 SL")
             dur = _fmt_dur((t["closed_ts"] or t["opened_ts"]) - t["opened_ts"])
+            vx = f"{t.get('vol_med_x', 0):.1f}x"
             lines.append(
-                f"| {t['id']} | **{t['coin']}** | {badge} | {t['opened_at'][5:]} → {t['closed_at'][5:]} | "
+                f"| {t['id']} | **{t['coin']}** | {badge} | {vx} | {t['opened_at'][5:]} → {t['closed_at'][5:]} | "
                 f"{dur} | {t['entry_price']:.6g} → {t['exit_price']:.6g} | **{_fmt_usd(t['pnl_usd'])}** |"
             )
+
+    # Fake Pump Takip Tablosu
+    hakli = sum(1 for x in fake_items if "Haklı" in x.get("verdict", ""))
+    kacan = sum(1 for x in fake_items if "Kaçan" in x.get("verdict", ""))
+    lines += [
+        "",
+        f"## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: {hakli} · Kaçan: {kacan}",
+        "",
+    ]
+    if not fake_items:
+        lines.append("_Henüz fake pump filtresine takılan aday yok._")
+    else:
+        lines += [
+            "| # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |",
+            "|---:|---|---|---|---:|---|---:|---:|---|",
+        ]
+        for f_it in fake_items[:50]:
+            reasons = ", ".join(f_it.get("reasons", []))
+            lines.append(
+                f"| {f_it['id']} | **{f_it['coin']}** | {f_it['detected_at'][5:]} | {reasons} | "
+                f"{f_it.get('vol_med_x', 0):.1f}x | {f_it['signal_price']:.6g} → {f_it['last_price']:.6g} | "
+                f"{f_it.get('change_pct', 0):+.1f}% | {f_it.get('min_pct', 0):+.1f}% / {f_it.get('max_pct', 0):+.1f}% | "
+                f"{f_it.get('verdict', '')} |"
+            )
+
+    # Engellenen / Delist Riski Taşıyan Coinler
+    lines += ["", "## Delist / Kötü Haber Nedeniyle Engellenen Coinler", ""]
+    if not blocked_info:
+        lines.append("_Listede şu an engellenen coin yok._")
+    else:
+        for sym, why in sorted(blocked_info.items()):
+            lines.append(f"- **{sym.replace('-USDT', '')}**: {why}")
 
     lines += [
         "",
         "---",
         "Ham veri: [`data/sim_trades.json`](data/sim_trades.json) · [`data/sim_trades.csv`](data/sim_trades.csv) · "
-        "Not: Aynı coinde açık pozisyon varken yeni bir alarm gelirse üst üste ikinci pozisyon açılmaz; "
-        "aynı 1 dakikalık mum içinde hem TP hem SL seviyesine değerse muhafazakar olarak SL önce sayılır.",
+        "[`data/fake_pumps.json`](data/fake_pumps.json) | "
+        "Arşiv & Analiz: [v1 Arşivi](archive/v1_2026-12-13/RAPOR.md) · [v1 vs v2 Benchmark](benchmarks/v1_vs_v2_benchmark.md)",
         "",
     ]
     with open(md_path, "w", encoding="utf-8") as f:
