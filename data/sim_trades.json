@@ -1,5 +1,5 @@
 {
-  "next_id": 4,
+  "next_id": 5,
   "trades": [
     {
       "id": 1,
@@ -62,7 +62,7 @@
       "opened_ts": 1797134547003,
       "opened_at": "2026-12-13 07:02",
       "opened_candle_ts": 1797134520000,
-      "last_checked_candle_ts": 1797134520000,
+      "last_checked_candle_ts": 1797135360000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 1000.0,
@@ -71,13 +71,39 @@
       "sl_price": 0.011319,
       "fee_pct": 0.0,
       "exit_price": null,
-      "last_price": 0.01155,
-      "max_price": 0.01155,
-      "min_price": 0.01155,
+      "last_price": 0.01156,
+      "max_price": 0.01167,
+      "min_price": 0.01144,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.87,
+      "alert_rise_pct": 6.18
+    },
+    {
+      "id": 4,
+      "sym": "KAIA-USDT",
+      "coin": "KAIA",
+      "category": "MAJORS - LAYER 1",
+      "status": "OPEN",
+      "opened_ts": 1797135447003,
+      "opened_at": "2026-12-13 07:17",
+      "opened_candle_ts": 1797135420000,
+      "last_checked_candle_ts": 1797135420000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 1000.0,
+      "entry_price": 0.02789,
+      "tp_price": 0.030679000000000005,
+      "sl_price": 0.0273322,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.02789,
+      "max_price": 0.02789,
+      "min_price": 0.02789,
       "pnl_usd": 0.0,
       "pnl_pct": 0.0,
       "unrealized_pnl_usd": 0.0,
-      "alert_rise_pct": 6.18
+      "alert_rise_pct": 13.65
     }
   ]
 }
