@@ -481,8 +481,9 @@ def render_svg(svg_path, trades, params=None):
                  f'Bugün Açılan İşlemler ({st["today"]}) — {len(st["today_trades"])} adet</text>')
 
     hdrs = [("Coin", "start"), ("Durum", "start"), ("Açılış", "start"),
-            ("Giriş Fiyatı", "end"), ("Son Fiyat", "end"), ("K/Z (R)", "end"), ("K/Z ($)", "end")]
-    xs_h = [38, 135, 225, 445, 590, 725, 860]
+            ("Giriş", "end"), ("TP Hedef", "end"), ("SL Stop", "end"),
+            ("Son Fiyat", "end"), ("K/Z (R)", "end"), ("K/Z ($)", "end")]
+    xs_h = [36, 122, 185, 325, 425, 525, 630, 740, 862]
     hy = tbl_top + 42
     for (h_txt, anc), xh in zip(hdrs, xs_h):
         parts.append(f'<text x="{xh}" y="{hy}" text-anchor="{anc}" class="th">{h_txt}</text>')
@@ -500,17 +501,21 @@ def render_svg(svg_path, trades, params=None):
             st_lbl = "TP" if stt == "TP" else ("SL" if stt == "SL" else ("BE" if stt == "BE" else "AÇIK"))
             p_col = "#3fb950" if u_usd > 0 else ("#f85149" if u_usd < 0 else "#8b949e")
             last_p = t["exit_price"] if (stt != "OPEN" and t.get("exit_price") is not None) else t["last_price"]
+            sl_show = t["entry_price"] if t.get("be_active") else t["sl_price"]
+            sl_col = "#58a6ff" if t.get("be_active") else "#f85149"
             row_vals = [
                 (f"#{t['id']} {t['coin']}", "start", "#f0f6fc", "700"),
                 (st_lbl, "start", st_col, "700"),
                 (t["opened_at"][11:], "start", "#8b949e", "400"),
                 (f"{t['entry_price']:.6g}", "end", "#e6edf3", "400"),
+                (f"{t['tp_price']:.6g}", "end", "#3fb950", "400"),
+                (f"{sl_show:.6g}" + (" BE" if t.get("be_active") else ""), "end", sl_col, "400"),
                 (f"{last_p:.6g}", "end", "#e6edf3", "400"),
                 (_fmt_r(r_val), "end", p_col, "700"),
                 (_fmt_usd(u_usd), "end", p_col, "700"),
             ]
             for (txt, anc, col, fw), xh in zip(row_vals, xs_h):
-                parts.append(f'<text x="{xh}" y="{ry}" text-anchor="{anc}" fill="{col}" font-size="12" font-weight="{fw}">{html.escape(txt)}</text>')
+                parts.append(f'<text x="{xh}" y="{ry}" text-anchor="{anc}" fill="{col}" font-size="11.5" font-weight="{fw}">{html.escape(txt)}</text>')
 
     parts.append("</svg>")
     with open(svg_path, "w", encoding="utf-8") as f:
@@ -553,17 +558,19 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         lines.append("_Bugün henüz açılan v2 işlemi yok._")
     else:
         lines += [
-            "| # | Coin | Durum | Açılış (TSİ) | Giriş Fiyatı | Son / Çıkış Fiyatı | K/Z (R) | K/Z ($) |",
-            "|---:|---|---|---|---|---|---:|---:|",
+            "| # | Coin | Durum | Açılış (TSİ) | Giriş | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |",
+            "|---:|---|---|---|---|---|---|---|---|---:|",
         ]
         for t in today_desc:
             u_usd, r_val = _trade_pnl(t, params["risk_usd"])
             stt = t["status"]
             badge = "🟢 TP" if stt == "TP" else ("🔴 SL" if stt == "SL" else ("🔵 BE" if stt == "BE" else "🟡 Açık"))
             last_p = t["exit_price"] if (stt != "OPEN" and t.get("exit_price") is not None) else t["last_price"]
+            sl_txt = f"{t['entry_price']:.6g} (BE)" if t.get("be_active") else f"{t['sl_price']:.6g}"
             lines.append(
                 f"| {t['id']} | **{t['coin']}** | {badge} | {t['opened_at'][11:]} | "
-                f"{t['entry_price']:.6g} | {last_p:.6g} | **{_fmt_r(r_val)}** | **{_fmt_usd(u_usd)}** |"
+                f"{t['entry_price']:.6g} | {t['tp_price']:.6g} | {sl_txt} | {last_p:.6g} | "
+                f"**{_fmt_r(r_val)}** | **{_fmt_usd(u_usd)}** |"
             )
 
     lines += ["", "## Günlük Kâr / Zarar Tablosu", ""]
@@ -602,8 +609,8 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         lines.append("_Henüz kapanan işlem yok._")
     else:
         lines += [
-            "| # | Coin | Sonuç | Hacim | Açılış → Kapanış | Süre | Giriş → Çıkış | K/Z (R) | K/Z ($) |",
-            "|---:|---|---|---:|---|---|---|---:|---:|",
+            "| # | Coin | Sonuç | Hacim | Açılış → Kapanış | Süre | Giriş → Çıkış | TP / SL | K/Z (R) | K/Z ($) |",
+            "|---:|---|---|---:|---|---|---|---|---:|---:|",
         ]
         for t in closed_desc[:100]:
             u_usd, r_val = _trade_pnl(t, params["risk_usd"])
@@ -612,7 +619,8 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
             vx = f"{t.get('vol_med_x', 0):.1f}x"
             lines.append(
                 f"| {t['id']} | **{t['coin']}** | {badge} | {vx} | {t['opened_at'][5:]} → {t['closed_at'][5:]} | "
-                f"{dur} | {t['entry_price']:.6g} → {t['exit_price']:.6g} | {_fmt_r(r_val)} | **{_fmt_usd(u_usd)}** |"
+                f"{dur} | {t['entry_price']:.6g} → {t['exit_price']:.6g} | {t['tp_price']:.6g} / {t['sl_price']:.6g} | "
+                f"{_fmt_r(r_val)} | **{_fmt_usd(u_usd)}** |"
             )
 
     # Fake Pump Takip Tablosu
