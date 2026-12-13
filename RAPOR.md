@@ -1,6 +1,6 @@
 # v2 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 00:31 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 00:32 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
 
 ## 1 Bakışta Özet
 
@@ -24,15 +24,15 @@ _Henüz kapanan işlem yok._
 
 ## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: 0 · Kaçan: 0
 
-_Henüz fake pump filtresine takılan aday yok._
+| # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
+|---:|---|---|---|---:|---|---:|---:|---|
+| 1 | **VINE** | 12-14 00:31 | Fitil(%65), KırmızıMum | 263.1x | 0.007303 → 0.007303 | +0.0% | +0.0% / +0.0% | ⏳ İzleniyor |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
 - **NAVX**: OKX Delist planlandı (expTime)
-- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Delist planlandı (expTime)
 - **SD**: OKX Delist planlandı (expTime)
-- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZKJ**: OKX Delist planlandı (expTime)
 
 ---
