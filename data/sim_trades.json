@@ -1,5 +1,5 @@
 {
-  "next_id": 8,
+  "next_id": 9,
   "trades": [
     {
       "id": 1,
@@ -62,7 +62,7 @@
       "opened_ts": 1797134547003,
       "opened_at": "2026-12-13 07:02",
       "opened_candle_ts": 1797134520000,
-      "last_checked_candle_ts": 1797143760000,
+      "last_checked_candle_ts": 1797144060000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 1000.0,
@@ -182,6 +182,32 @@
       "pnl_pct": -2.0,
       "unrealized_pnl_usd": 0.0,
       "alert_rise_pct": 12.93
+    },
+    {
+      "id": 8,
+      "sym": "GOAT-USDT",
+      "coin": "GOAT",
+      "category": "MEME",
+      "status": "OPEN",
+      "opened_ts": 1797144147007,
+      "opened_at": "2026-12-13 09:42",
+      "opened_candle_ts": 1797144120000,
+      "last_checked_candle_ts": 1797144120000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 1000.0,
+      "entry_price": 0.011366,
+      "tp_price": 0.0125026,
+      "sl_price": 0.01113868,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.011366,
+      "max_price": 0.011366,
+      "min_price": 0.011366,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 5.18
     }
   ]
 }
