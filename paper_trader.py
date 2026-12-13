@@ -56,6 +56,16 @@ def _fmt_usd(v, signed=True):
     return f"${v:,.2f}"
 
 
+def _fmt_r(r):
+    return f"+{r:.2f}R" if r >= 0 else f"-{abs(r):.2f}R"
+
+
+def _trade_pnl(t, default_risk=20.0):
+    risk = float(t.get("risk_usd") or default_risk) or 20.0
+    usd = float(t.get("pnl_usd", 0.0) if t["status"] != "OPEN" else t.get("unrealized_pnl_usd", 0.0))
+    return round(usd, 2), round(usd / risk, 2)
+
+
 # ---------------- İşlem Kaydı ----------------
 def load_trades(path):
     try:
@@ -287,7 +297,7 @@ def update_fake_pumps(store, tickers, now_ms):
 
 
 # ---------------- İstatistik, SVG & Markdown Rapor ----------------
-def compute_stats(trades, now_ms=None):
+def compute_stats(trades, now_ms=None, default_risk=20.0):
     closed = sorted([t for t in trades if t["status"] in ("TP", "SL", "BE")],
                     key=lambda x: x.get("closed_ts") or 0)
     opened = [t for t in trades if t["status"] == "OPEN"]
@@ -295,11 +305,13 @@ def compute_stats(trades, now_ms=None):
     sl_n = sum(1 for t in closed if t["status"] == "SL")
     be_n = sum(1 for t in closed if t["status"] == "BE")
     realized = round(sum(t["pnl_usd"] for t in closed), 2)
+    realized_r = round(sum(_trade_pnl(t, default_risk)[1] for t in closed), 2)
     unrealized = round(sum(t.get("unrealized_pnl_usd", 0.0) for t in opened), 2)
+    unrealized_r = round(sum(_trade_pnl(t, default_risk)[1] for t in opened), 2)
     decided = tp_n + sl_n
     win_rate = round((tp_n / decided * 100.0), 1) if decided else 0.0
 
-    daily = defaultdict(lambda: {"opened": 0, "tp": 0, "sl": 0, "be": 0, "pnl": 0.0})
+    daily = defaultdict(lambda: {"opened": 0, "tp": 0, "sl": 0, "be": 0, "pnl": 0.0, "pnl_r": 0.0})
     for t in trades:
         daily[t["opened_at"][:10]]["opened"] += 1
     for t in closed:
@@ -310,9 +322,13 @@ def compute_stats(trades, now_ms=None):
             daily[d]["sl"] += 1
         else:
             daily[d]["be"] += 1
-        daily[d]["pnl"] = round(daily[d]["pnl"] + t["pnl_usd"], 2)
+        u_v, r_v = _trade_pnl(t, default_risk)
+        daily[d]["pnl"] = round(daily[d]["pnl"] + u_v, 2)
+        daily[d]["pnl_r"] = round(daily[d]["pnl_r"] + r_v, 2)
 
     now_dt = datetime.fromtimestamp(now_ms / 1000, TR) if now_ms else datetime.now(TR)
+    today = now_dt.strftime("%Y-%m-%d")
+    today_trades = [t for t in trades if t["opened_at"].startswith(today)]
     cutoff_24h = (now_dt.timestamp() - 86400) * 1000
     closed_24h = [t for t in closed if (t.get("closed_ts") or 0) >= cutoff_24h]
     opened_24h = [t for t in trades if (t.get("opened_ts") or 0) >= cutoff_24h]
@@ -326,9 +342,14 @@ def compute_stats(trades, now_ms=None):
         "be": be_n,
         "win_rate": win_rate,
         "realized": realized,
+        "realized_r": realized_r,
         "unrealized": unrealized,
+        "unrealized_r": unrealized_r,
         "net_total": round(realized + unrealized, 2),
+        "net_total_r": round(realized_r + unrealized_r, 2),
         "daily": dict(sorted(daily.items(), reverse=True)),
+        "today": today,
+        "today_trades": today_trades,
         "opened_24h": len(opened_24h),
         "tp_24h": sum(1 for t in closed_24h if t["status"] == "TP"),
         "sl_24h": sum(1 for t in closed_24h if t["status"] == "SL"),
@@ -339,13 +360,18 @@ def compute_stats(trades, now_ms=None):
 
 def render_svg(svg_path, trades, params=None):
     params = params or sim_params()
-    st = compute_stats(trades)
+    st = compute_stats(trades, default_risk=params["risk_usd"])
     closed = st["closed"]
+    today_rows = list(reversed(st["today_trades"]))[:10]
     os.makedirs(os.path.dirname(svg_path), exist_ok=True)
 
-    W, H = 900, 390
-    pad_l, pad_r, pad_t, pad_b = 72, 34, 118, 48
-    pw, ph = W - pad_l - pad_r, H - pad_t - pad_b
+    W, chart_H = 900, 385
+    pad_l, pad_r, pad_t, pad_b = 72, 34, 118, 44
+    pw, ph = W - pad_l - pad_r, chart_H - pad_t - pad_b
+    row_h = 26
+    tbl_top = chart_H + 14
+    tbl_h = 56 + (max(len(today_rows), 1) * row_h)
+    H = tbl_top + tbl_h + 16
 
     pts = [(0.0, "Başlangıç", "START", 0.0)]
     cum = 0.0
@@ -380,8 +406,10 @@ def render_svg(svg_path, trades, params=None):
         '.title{fill:#f0f6fc;font-size:16px;font-weight:700}',
         '.sub{fill:#8b949e;font-size:11.5px}',
         '.k-lbl{fill:#8b949e;font-size:11px}',
-        '.k-val{font-size:17px;font-weight:700}',
+        '.k-val{font-size:16px;font-weight:700}',
         '.ax{fill:#8b949e;font-size:11px}',
+        '.th{fill:#8b949e;font-size:11px;font-weight:600}',
+        '.td{fill:#e6edf3;font-size:12px}',
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#0d1117" stroke="#30363d"/>',
         f'<text x="24" y="30" class="title">v2 Kâr / Zarar Durumu (1R = ${params["risk_usd"]:g} · {params["rr"]:g}R = +${params["risk_usd"]*params["rr"]:g})</text>',
@@ -389,10 +417,10 @@ def render_svg(svg_path, trades, params=None):
     ]
 
     cards = [
-        ("Toplam Net K/Z", _fmt_usd(st["net_total"]), net_col),
+        ("Toplam Net (R / $)", f'{_fmt_r(st["net_total_r"])} ({_fmt_usd(st["net_total"])})', net_col),
         ("Kazanma Oranı", f'%{st["win_rate"]:g}' if (st["tp"] + st["sl"]) else "—", "#58a6ff"),
         ("TP / SL / BE", f'{st["tp"]} / {st["sl"]} / {st["be"]}', "#e6edf3"),
-        ("Açık Pozisyon", f'{len(st["opened"])} ({_fmt_usd(st["unrealized"])})', "#d29922"),
+        ("Açık Pozisyon", f'{len(st["opened"])} ({_fmt_r(st["unrealized_r"])})', "#d29922"),
     ]
     cw = (W - 48 - 3 * 12) / 4
     for idx, (lbl, val, col) in enumerate(cards):
@@ -445,7 +473,44 @@ def render_svg(svg_path, trades, params=None):
         shown = sorted(set([0, len(coords) - 1] + list(range(0, len(coords), step))))
         for idx in shown:
             x, _, _, lbl, _, _ = coords[idx]
-            parts.append(f'<text x="{x:.1f}" y="{H - 15}" text-anchor="middle" class="ax">{html.escape(lbl)}</text>')
+            parts.append(f'<text x="{x:.1f}" y="{chart_H - 12}" text-anchor="middle" class="ax">{html.escape(lbl)}</text>')
+
+    # Alt Panel: Bugün Açılan İşlemler Tablosu (Açılış | Giriş | Son Fiyat | R | $)
+    parts.append(f'<rect x="24" y="{tbl_top}" width="{W - 48}" height="{tbl_h}" rx="8" fill="#161b22" stroke="#30363d"/>')
+    parts.append(f'<text x="38" y="{tbl_top + 22}" fill="#f0f6fc" font-size="13" font-weight="700">'
+                 f'Bugün Açılan İşlemler ({st["today"]}) — {len(st["today_trades"])} adet</text>')
+
+    hdrs = [("Coin", "start"), ("Durum", "start"), ("Açılış", "start"),
+            ("Giriş Fiyatı", "end"), ("Son Fiyat", "end"), ("K/Z (R)", "end"), ("K/Z ($)", "end")]
+    xs_h = [38, 135, 225, 445, 590, 725, 860]
+    hy = tbl_top + 42
+    for (h_txt, anc), xh in zip(hdrs, xs_h):
+        parts.append(f'<text x="{xh}" y="{hy}" text-anchor="{anc}" class="th">{h_txt}</text>')
+    parts.append(f'<line x1="36" y1="{hy + 7}" x2="{W - 36}" y2="{hy + 7}" stroke="#30363d"/>')
+
+    if not today_rows:
+        parts.append(f'<text x="{W / 2:.1f}" y="{hy + 26}" text-anchor="middle" fill="#8b949e" font-size="12">'
+                     'Bugün henüz açılan işlem yok.</text>')
+    else:
+        for idx, t in enumerate(today_rows):
+            ry = hy + 25 + idx * row_h
+            u_usd, r_val = _trade_pnl(t, params["risk_usd"])
+            stt = t["status"]
+            st_col = "#3fb950" if stt == "TP" else ("#f85149" if stt == "SL" else ("#58a6ff" if stt == "BE" else "#d29922"))
+            st_lbl = "TP" if stt == "TP" else ("SL" if stt == "SL" else ("BE" if stt == "BE" else "AÇIK"))
+            p_col = "#3fb950" if u_usd > 0 else ("#f85149" if u_usd < 0 else "#8b949e")
+            last_p = t["exit_price"] if (stt != "OPEN" and t.get("exit_price") is not None) else t["last_price"]
+            row_vals = [
+                (f"#{t['id']} {t['coin']}", "start", "#f0f6fc", "700"),
+                (st_lbl, "start", st_col, "700"),
+                (t["opened_at"][11:], "start", "#8b949e", "400"),
+                (f"{t['entry_price']:.6g}", "end", "#e6edf3", "400"),
+                (f"{last_p:.6g}", "end", "#e6edf3", "400"),
+                (_fmt_r(r_val), "end", p_col, "700"),
+                (_fmt_usd(u_usd), "end", p_col, "700"),
+            ]
+            for (txt, anc, col, fw), xh in zip(row_vals, xs_h):
+                parts.append(f'<text x="{xh}" y="{ry}" text-anchor="{anc}" fill="{col}" font-size="12" font-weight="{fw}">{html.escape(txt)}</text>')
 
     parts.append("</svg>")
     with open(svg_path, "w", encoding="utf-8") as f:
@@ -454,8 +519,9 @@ def render_svg(svg_path, trades, params=None):
 
 def render_report(md_path, trades, fake_items=None, blocked_info=None, params=None):
     params = params or sim_params()
-    st = compute_stats(trades)
+    st = compute_stats(trades, default_risk=params["risk_usd"])
     closed_desc = list(reversed(st["closed"]))
+    today_desc = list(reversed(st["today_trades"]))
     fake_items = list(reversed(fake_items or []))
     blocked_info = blocked_info or {}
 
@@ -469,42 +535,66 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         "",
         "## 1 Bakışta Özet",
         "",
-        "| Toplam İşlem | TP / SL / BE | Başarı | Gerçekleşen K/Z | Açık Pozisyon K/Z | **Net Toplam** |",
+        "| Toplam İşlem | TP / SL / BE | Başarı | Gerçekleşen (R / $) | Açık Pozisyon (R / $) | **Net Toplam (R / $)** |",
         "|---:|---|---:|---:|---:|---:|",
         f"| {st['total']} ({len(st['closed'])} kapalı, {len(st['opened'])} açık) | "
         f"{st['tp']} TP / {st['sl']} SL / {st['be']} BE | **%{st['win_rate']:g}** | "
-        f"**{_fmt_usd(st['realized'])}** | {_fmt_usd(st['unrealized'])} | **{_fmt_usd(st['net_total'])}** |",
+        f"{_fmt_r(st['realized_r'])} / **{_fmt_usd(st['realized'])}** | "
+        f"{_fmt_r(st['unrealized_r'])} / {_fmt_usd(st['unrealized'])} | "
+        f"**{_fmt_r(st['net_total_r'])} / {_fmt_usd(st['net_total'])}** |",
         "",
         "![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)",
         "",
-        "## Günlük Kâr / Zarar Tablosu",
+        f"## Bugün Açılan İşlemler ({st['today']})",
         "",
     ]
+
+    if not today_desc:
+        lines.append("_Bugün henüz açılan v2 işlemi yok._")
+    else:
+        lines += [
+            "| # | Coin | Durum | Açılış (TSİ) | Giriş Fiyatı | Son / Çıkış Fiyatı | K/Z (R) | K/Z ($) |",
+            "|---:|---|---|---|---|---|---:|---:|",
+        ]
+        for t in today_desc:
+            u_usd, r_val = _trade_pnl(t, params["risk_usd"])
+            stt = t["status"]
+            badge = "🟢 TP" if stt == "TP" else ("🔴 SL" if stt == "SL" else ("🔵 BE" if stt == "BE" else "🟡 Açık"))
+            last_p = t["exit_price"] if (stt != "OPEN" and t.get("exit_price") is not None) else t["last_price"]
+            lines.append(
+                f"| {t['id']} | **{t['coin']}** | {badge} | {t['opened_at'][11:]} | "
+                f"{t['entry_price']:.6g} | {last_p:.6g} | **{_fmt_r(r_val)}** | **{_fmt_usd(u_usd)}** |"
+            )
+
+    lines += ["", "## Günlük Kâr / Zarar Tablosu", ""]
 
     if not st["daily"]:
         lines.append("_Henüz kaydedilmiş v2 işlemi yok._")
     else:
         lines += [
-            "| Tarih | Açılan | TP | SL | BE | Günlük Net ($) |",
-            "|---|---:|---:|---:|---:|---:|",
+            "| Tarih | Açılan | TP | SL | BE | Günlük Net (R) | Günlük Net ($) |",
+            "|---|---:|---:|---:|---:|---:|---:|",
         ]
         for day, row in st["daily"].items():
-            lines.append(f"| {day} | {row['opened']} | {row['tp']} | {row['sl']} | {row['be']} | {_fmt_usd(row['pnl'])} |")
+            lines.append(
+                f"| {day} | {row['opened']} | {row['tp']} | {row['sl']} | {row['be']} | "
+                f"{_fmt_r(row['pnl_r'])} | {_fmt_usd(row['pnl'])} |"
+            )
 
     lines += ["", "## Açık Pozisyonlar", ""]
     if not st["opened"]:
         lines.append("_Şu anda açık pozisyon yok._")
     else:
         lines += [
-            "| # | Coin | Açılış (TSİ) | Pozisyon | SL% | Giriş | Güncel | Anlık K/Z | TP Hedefi | Stop (BE) |",
-            "|---:|---|---|---:|---:|---:|---:|---:|---:|---|",
+            "| # | Coin | Açılış (TSİ) | Pozisyon | SL% | Giriş | Güncel | K/Z (R) | K/Z ($) | TP Hedefi | Stop (BE) |",
+            "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
         ]
         for t in reversed(st["opened"]):
-            u = t.get("unrealized_pnl_usd", 0.0)
+            u_usd, r_val = _trade_pnl(t, params["risk_usd"])
             sl_txt = f"{t['entry_price']:.6g} (BE)" if t.get("be_active") else f"{t['sl_price']:.6g}"
             lines.append(
                 f"| {t['id']} | **{t['coin']}** | {t['opened_at']} | ${t['size_usd']:,.0f} | %{t.get('sl_pct', 2):g} | "
-                f"{t['entry_price']:.6g} | {t['last_price']:.6g} | {_fmt_usd(u)} | {t['tp_price']:.6g} | {sl_txt} |"
+                f"{t['entry_price']:.6g} | {t['last_price']:.6g} | {_fmt_r(r_val)} | {_fmt_usd(u_usd)} | {t['tp_price']:.6g} | {sl_txt} |"
             )
 
     lines += ["", "## Kapanan İşlemler (Son 100)", ""]
@@ -512,16 +602,17 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         lines.append("_Henüz kapanan işlem yok._")
     else:
         lines += [
-            "| # | Coin | Sonuç | Hacim | Açılış → Kapanış | Süre | Giriş → Çıkış | K/Z ($) |",
-            "|---:|---|---|---:|---|---|---|---:|",
+            "| # | Coin | Sonuç | Hacim | Açılış → Kapanış | Süre | Giriş → Çıkış | K/Z (R) | K/Z ($) |",
+            "|---:|---|---|---:|---|---|---|---:|---:|",
         ]
         for t in closed_desc[:100]:
+            u_usd, r_val = _trade_pnl(t, params["risk_usd"])
             badge = "🟢 TP" if t["status"] == "TP" else ("🔵 BE" if t["status"] == "BE" else "🔴 SL")
             dur = _fmt_dur((t["closed_ts"] or t["opened_ts"]) - t["opened_ts"])
             vx = f"{t.get('vol_med_x', 0):.1f}x"
             lines.append(
                 f"| {t['id']} | **{t['coin']}** | {badge} | {vx} | {t['opened_at'][5:]} → {t['closed_at'][5:]} | "
-                f"{dur} | {t['entry_price']:.6g} → {t['exit_price']:.6g} | **{_fmt_usd(t['pnl_usd'])}** |"
+                f"{dur} | {t['entry_price']:.6g} → {t['exit_price']:.6g} | {_fmt_r(r_val)} | **{_fmt_usd(u_usd)}** |"
             )
 
     # Fake Pump Takip Tablosu
