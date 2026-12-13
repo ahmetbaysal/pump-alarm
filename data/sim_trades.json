@@ -1,4 +1,31 @@
 {
-  "next_id": 1,
-  "trades": []
+  "next_id": 2,
+  "trades": [
+    {
+      "id": 1,
+      "sym": "JOE-USDT",
+      "coin": "JOE",
+      "category": "DEFI - DEX",
+      "status": "OPEN",
+      "opened_ts": 1797133047002,
+      "opened_at": "2026-12-13 06:37",
+      "opened_candle_ts": 1797133020000,
+      "last_checked_candle_ts": 1797133020000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 1000.0,
+      "entry_price": 0.02352,
+      "tp_price": 0.025872000000000003,
+      "sl_price": 0.0230496,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.02352,
+      "max_price": 0.02352,
+      "min_price": 0.02352,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 8.2
+    }
+  ]
 }
