@@ -1,6 +1,6 @@
 # Simülasyon Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 13.12.2026 06:42 TSİ · **Strateji:** Her alarmda `$1,000` giriş · Kar Al (`TP`): `+10%` · Stop (`SL`): `-2%`
+> **Son Güncelleme:** 13.12.2026 06:52 TSİ · **Strateji:** Her alarmda `$1,000` giriş · Kar Al (`TP`): `+10%` · Stop (`SL`): `-2%`
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
 
@@ -8,7 +8,7 @@
 
 | Metrik | Değer |
 |---|---|
-| Toplam İşlem | 1 (1 kapalı, 0 açık) |
+| Toplam İşlem | 2 (1 kapalı, 1 açık) |
 | Kar Al (`TP`) / Stop (`SL`) | 0 TP / 1 SL (**%0** başarı) |
 | Gerçekleşen Kâr / Zarar | **-$20.00** |
 | Açık Pozisyon Anlık K/Z | +$0.00 |
@@ -18,11 +18,13 @@
 
 | Tarih | Açılan | TP | SL | Günlük Net ($) |
 |---|---:|---:|---:|---:|
-| 2026-12-13 | 1 | 0 | 1 | -$20.00 |
+| 2026-12-13 | 2 | 0 | 1 | -$20.00 |
 
 ## Açık Pozisyonlar
 
-_Şu anda açık pozisyon yok._
+| # | Coin | Açılış (TSİ) | Giriş | Güncel | Anlık K/Z | TP Hedefi | Stop Seviyesi |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 2 | **ZKJ** | 2026-12-13 06:52 | 0.00221 | 0.00221 | +$0.00 | 0.002431 | 0.0021658 |
 
 ## Kapanan İşlemler (Son 100)
 
