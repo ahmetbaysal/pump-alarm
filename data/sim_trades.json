@@ -1,5 +1,5 @@
 {
-  "next_id": 36,
+  "next_id": 37,
   "trades": [
     {
       "id": 1,
@@ -62,7 +62,7 @@
       "opened_ts": 1797134547003,
       "opened_at": "2026-12-13 07:02",
       "opened_candle_ts": 1797134520000,
-      "last_checked_candle_ts": 1797195420000,
+      "last_checked_candle_ts": 1797196620000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 1000.0,
@@ -71,12 +71,12 @@
       "sl_price": 0.011319,
       "fee_pct": 0.0,
       "exit_price": null,
-      "last_price": 0.01159,
+      "last_price": 0.01158,
       "max_price": 0.01219,
       "min_price": 0.01132,
       "pnl_usd": 0.0,
       "pnl_pct": 0.0,
-      "unrealized_pnl_usd": 3.46,
+      "unrealized_pnl_usd": 2.6,
       "alert_rise_pct": 6.18
     },
     {
@@ -910,6 +910,32 @@
       "pnl_pct": -2.0,
       "unrealized_pnl_usd": 0.0,
       "alert_rise_pct": 6.19
+    },
+    {
+      "id": 36,
+      "sym": "PROMPT-USDT",
+      "coin": "PROMPT",
+      "category": "YAPAY ZEKA (AI)",
+      "status": "OPEN",
+      "opened_ts": 1797196722361,
+      "opened_at": "2026-12-14 00:18",
+      "opened_candle_ts": 1797196680000,
+      "last_checked_candle_ts": 1797196680000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 1000.0,
+      "entry_price": 0.0118,
+      "tp_price": 0.01298,
+      "sl_price": 0.011564,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.0118,
+      "max_price": 0.0118,
+      "min_price": 0.0118,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 8.56
     }
   ]
 }
