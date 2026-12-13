@@ -9,56 +9,55 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style></defs>
 <rect width="920" height="400" rx="12" fill="#0d1117" stroke="#30363d"/>
 <text x="24" y="32" class="title">Simülasyon Kâr/Zarar Grafiği ($1,000 / İşlem)</text>
-<text x="24" y="50" class="sub">Kural: Alert fiyatından giriş · TP +%10 · SL -%2 · Son güncelleme: 13.12.2026 14:43 TSİ</text>
+<text x="24" y="50" class="sub">Kural: Alert fiyatından giriş · TP +%10 · SL -%2 · Son güncelleme: 13.12.2026 14:48 TSİ</text>
 <rect x="24.0" y="62" width="166.4" height="44" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="34.0" y="78" class="k-lbl">Gerçekleşen K/Z</text>
-<text x="34.0" y="98" class="k-val" fill="#f85149">-$160.00</text>
+<text x="34.0" y="98" class="k-val" fill="#f85149">-$180.00</text>
 <rect x="200.4" y="62" width="166.4" height="44" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="210.4" y="78" class="k-lbl">Açık K/Z</text>
-<text x="210.4" y="98" class="k-val" fill="#3fb950">+$11.35</text>
+<text x="210.4" y="98" class="k-val" fill="#3fb950">+$10.25</text>
 <rect x="376.8" y="62" width="166.4" height="44" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="386.8" y="78" class="k-lbl">Toplam Net</text>
-<text x="386.8" y="98" class="k-val" fill="#f85149">-$148.65</text>
+<text x="386.8" y="98" class="k-val" fill="#f85149">-$169.75</text>
 <rect x="553.2" y="62" width="166.4" height="44" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="563.2" y="78" class="k-lbl">TP / SL (Başarı)</text>
-<text x="563.2" y="98" class="k-val" fill="#58a6ff">1 / 13 (%7.1)</text>
+<text x="563.2" y="98" class="k-val" fill="#58a6ff">1 / 14 (%6.7)</text>
 <rect x="729.6" y="62" width="166.4" height="44" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="739.6" y="78" class="k-lbl">Açık Pozisyon</text>
-<text x="739.6" y="98" class="k-val" fill="#d29922">4 adet</text>
+<text x="739.6" y="98" class="k-val" fill="#d29922">3 adet</text>
 <line x1="76" y1="348.0" x2="884" y2="348.0" stroke="#21262d"/>
-<text x="68" y="352.0" text-anchor="end" class="ax">-$188.00</text>
+<text x="68" y="352.0" text-anchor="end" class="ax">-$210.80</text>
 <line x1="76" y1="290.5" x2="884" y2="290.5" stroke="#21262d"/>
-<text x="68" y="294.5" text-anchor="end" class="ax">-$124.00</text>
+<text x="68" y="294.5" text-anchor="end" class="ax">-$140.40</text>
 <line x1="76" y1="233.0" x2="884" y2="233.0" stroke="#21262d"/>
-<text x="68" y="237.0" text-anchor="end" class="ax">-$60.00</text>
+<text x="68" y="237.0" text-anchor="end" class="ax">-$70.00</text>
 <line x1="76" y1="175.5" x2="884" y2="175.5" stroke="#21262d"/>
-<text x="68" y="179.5" text-anchor="end" class="ax">+$4.00</text>
+<text x="68" y="179.5" text-anchor="end" class="ax">+$0.40</text>
 <line x1="76" y1="118.0" x2="884" y2="118.0" stroke="#21262d"/>
-<text x="68" y="122.0" text-anchor="end" class="ax">+$68.00</text>
-<line x1="76" y1="179.1" x2="884" y2="179.1" stroke="#484f58" stroke-dasharray="5,4"/>
-<polygon points="76.0,179.1 76.0,179.1 133.7,197.1 191.4,215.0 249.1,233.0 306.9,143.2 364.6,161.1 422.3,179.1 480.0,197.1 537.7,215.0 595.4,233.0 653.1,251.0 710.9,268.9 768.6,286.9 826.3,304.9 884.0,322.8 884.0,179.1" fill="#f85149" fill-opacity="0.12"/>
-<polyline fill="none" stroke="#f85149" stroke-width="2.5" points="76.0,179.1 133.7,197.1 191.4,215.0 249.1,233.0 306.9,143.2 364.6,161.1 422.3,179.1 480.0,197.1 537.7,215.0 595.4,233.0 653.1,251.0 710.9,268.9 768.6,286.9 826.3,304.9 884.0,322.8"/>
-<circle cx="133.7" cy="197.1" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="191.4" cy="215.0" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="249.1" cy="233.0" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="306.9" cy="143.2" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="364.6" cy="161.1" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="422.3" cy="179.1" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="480.0" cy="197.1" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="537.7" cy="215.0" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="595.4" cy="233.0" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="653.1" cy="251.0" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="710.9" cy="268.9" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="768.6" cy="286.9" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<circle cx="826.3" cy="304.9" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<text x="68" y="122.0" text-anchor="end" class="ax">+$70.80</text>
+<line x1="76" y1="175.8" x2="884" y2="175.8" stroke="#484f58" stroke-dasharray="5,4"/>
+<polygon points="76.0,175.8 76.0,175.8 129.9,192.2 183.7,208.5 237.6,224.8 291.5,143.2 345.3,159.5 399.2,175.8 453.1,192.2 506.9,208.5 560.8,224.8 614.7,241.2 668.5,257.5 722.4,273.8 776.3,290.2 830.1,306.5 884.0,322.8 884.0,175.8" fill="#f85149" fill-opacity="0.12"/>
+<polyline fill="none" stroke="#f85149" stroke-width="2.5" points="76.0,175.8 129.9,192.2 183.7,208.5 237.6,224.8 291.5,143.2 345.3,159.5 399.2,175.8 453.1,192.2 506.9,208.5 560.8,224.8 614.7,241.2 668.5,257.5 722.4,273.8 776.3,290.2 830.1,306.5 884.0,322.8"/>
+<circle cx="129.9" cy="192.2" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="183.7" cy="208.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="237.6" cy="224.8" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="291.5" cy="143.2" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="345.3" cy="159.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="399.2" cy="175.8" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="453.1" cy="192.2" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="506.9" cy="208.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="560.8" cy="224.8" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="614.7" cy="241.2" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="668.5" cy="257.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="722.4" cy="273.8" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="776.3" cy="290.2" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="830.1" cy="306.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="884.0" cy="322.8" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.2"/>
-<text x="890.0" y="314.8" fill="#f85149" font-size="12" font-weight="700">-$160.00</text>
+<text x="890.0" y="314.8" fill="#f85149" font-size="12" font-weight="700">-$180.00</text>
 <text x="76.0" y="382" text-anchor="middle" class="ax">Başlangıç</text>
-<text x="191.4" y="382" text-anchor="middle" class="ax">12-13 06:58</text>
-<text x="306.9" y="382" text-anchor="middle" class="ax">12-13 09:09</text>
-<text x="422.3" y="382" text-anchor="middle" class="ax">12-13 09:34</text>
-<text x="537.7" y="382" text-anchor="middle" class="ax">12-13 10:33</text>
-<text x="653.1" y="382" text-anchor="middle" class="ax">12-13 12:39</text>
-<text x="768.6" y="382" text-anchor="middle" class="ax">12-13 14:28</text>
-<text x="884.0" y="382" text-anchor="middle" class="ax">12-13 14:35</text>
+<text x="237.6" y="382" text-anchor="middle" class="ax">12-13 07:22</text>
+<text x="399.2" y="382" text-anchor="middle" class="ax">12-13 09:34</text>
+<text x="560.8" y="382" text-anchor="middle" class="ax">12-13 11:31</text>
+<text x="722.4" y="382" text-anchor="middle" class="ax">12-13 14:28</text>
+<text x="884.0" y="382" text-anchor="middle" class="ax">12-13 14:44</text>
 </svg>
