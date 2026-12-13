@@ -52,6 +52,17 @@ Aynı 36 arşiv verisi üzerinde (`1R = $20`, Seçenek B SL `%2.0–%2.5`, `12s 
 
 ---
 
+## 2c. Hacim Filtresi Optimizasyonu (`1.3x` Sabit vs Adaptif MAD vs Çift Çapa)
+
+| Hacim Kuralı | İşlem | TP / SL / BE | Başarı | Net K/Z | Not |
+|---|---:|---|---:|---:|---|
+| Sabit Medyan `>= 1.3x` | 7 | 4 / 3 / 0 | %57.1 | `+$140` | Kısa vade medyan düşükse zayıf sıçramalar geçebilir |
+| Sabit Medyan `>= 2.0x` | 6 | 3 / 3 / 0 | %50.0 | `+$90` | `PROMPT #26` (`1.9x` medyan) TP işlemini kaçırdı |
+| Adaptif `Robust Z (MAD) >= 1.5` | 6 | 3 / 3 / 0 | %50.0 | `+$90` | Oynak hacimli coinlerde (`PROMPT`) fazla sıkı kaldı |
+| **Çift Çapa: Medyan `>= 1.5x` VE `24sOrt >= 1.5x`** | **7** | **4 / 3 / 0** | **%57.1** | **`+$140`** | Hem son 1–2 saati hem 24 saatlik normali aşan gerçek hacmi seçti |
+
+---
+
 ## 3. v2 ile Devreye Alınan Nihai Kurallar
 
 1. **R:R Pozisyon Boyutlandırma (`1R = $20`, `2.5R = +$50`):**

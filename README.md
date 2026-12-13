@@ -13,7 +13,7 @@
 
 ### Neye Bakar?
 - **Fiyat Artışı:** Son 15 dakikada dipten **%5+** yükseliş ve güncel fiyatın son 15 dk zirvesinden **%1.5'ten fazla düşmemiş** olmasına (bayat tepe engeli).
-- **Coine Özgü Medyan Hacim:** Son 15 dakikalık USDT hacminin, o coinin kendi önceki 15 dakikalık blok **medyan hacminin en az `1.3x` katı** olmasına.
+- **Çift Çapalı Dinamik Hacim:** Son 15 dakikalık USDT hacminin hem o coinin kendi kısa vade **medyan hacminin en az `1.5x` katı**, hem de **24 saatlik 15 dk ortalamasının en az `1.5x` katı** olmasına (`vol24h / 96`). Böylece tek bir sabit eşiğe takılmadan hem uyuyan toz tahtalar hem de sahte sıçramalar elenir.
 - **Tahta Sağlığı:** Alış-satış makası (`spread <= %1.0`), minimum 24s hacim (`>=$50K`) ve minimum 15dk hacim (`>=$1K`).
 - **Mum Kalitesi (Fake Pump Filtresi):** Giriş mumunun yeşil (`close >= open`) ve üst fitilinin **`<= %55`** olmasına.
 - **Delist & Kötü Haber:** OKX `instruments` (`expTime` / `state != live`) ve OKX resmi duyurularında delist, durdurma veya hack uyarısı olup olmadığına.
@@ -37,7 +37,7 @@
 | **Coin eklemek / çıkarmak** | [`coins.txt`](coins.txt) dosyasını düzenleyip `main` dalına commit at; workflow otomatik yeniden başlar. |
 | **Artış oranı / pencere / cooldown** | **Settings → Secrets and variables → Actions → Variables**: `THRESHOLD_PCT` (`5`), `WINDOW_MINUTES` (`15`), `COOLDOWN_MINUTES` (`720` = 12 saat). |
 | **R:R ve dinamik stop ayarları** | **Variables**: `SIM_RISK_USD` (`20`), `SIM_RR` (`2.5`), `SIM_SL_MIN` (`2.0`), `SIM_SL_MAX` (`2.5`), `SIM_BE_R` (`1.2`), `SIM_FEE_PCT` (`0`). |
-| **Medyan hacim & fake pump eşikleri** | **Variables**: `MIN_VOL_MEDIAN_MULT` (`1.3`), `MAX_SPREAD_PCT` (`1.0`), `MAX_WICK_PCT` (`55`), `MAX_DROP_PEAK_PCT` (`1.5`), `BTC_MAX_DROP_15M` (`-1.5`). |
+| **Medyan & 24s hacim & fake pump eşikleri** | **Variables**: `MIN_VOL_MEDIAN_MULT` (`1.5`), `MIN_VOL_24H_MULT` (`1.5`), `MAX_SPREAD_PCT` (`1.0`), `MAX_WICK_PCT` (`55`), `MAX_DROP_PEAK_PCT` (`1.5`), `BTC_MAX_DROP_15M` (`-1.5`). |
 | **Sabah raporu saati** *(varsayılan 09:00 TSİ)* | **Variables**: `HEARTBEAT_HOUR` (`9`, kapatmak için `-1`). |
 | **Telegram bot token veya Chat ID** | **Settings → Secrets and variables → Actions → Secrets**: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. |
 | **Alarmı durdurmak / başlatmak** | **Actions → Pump Alarmi → `···` → Disable workflow** (ve çalışan işi **Cancel** et). Başlatmak için **Enable → Run workflow**. |
