@@ -1,4 +1,31 @@
 {
-  "next_id": 1,
-  "items": []
+  "next_id": 2,
+  "items": [
+    {
+      "id": 1,
+      "sym": "PROMPT-USDT",
+      "coin": "PROMPT",
+      "detected_ts": 1797200023639,
+      "detected_at": "2026-12-14 01:13",
+      "signal_price": 0.01154,
+      "rise_pct": 5.17,
+      "reasons": [
+        "HacimMed(0.9x<1.5x)",
+        "Hacim24s(1.1x<1.5x)",
+        "KırmızıMum"
+      ],
+      "vol15": 11436.2,
+      "med15": 12370.6,
+      "vol_med_x": 0.92,
+      "spread_pct": 0.17,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 0.52,
+      "last_price": 0.01154,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-14 01:13"
+    }
+  ]
 }
