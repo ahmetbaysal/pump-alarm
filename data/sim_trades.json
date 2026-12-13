@@ -1,4 +1,41 @@
 {
-  "next_id": 1,
-  "trades": []
+  "next_id": 2,
+  "trades": [
+    {
+      "id": 1,
+      "sym": "VINE-USDT",
+      "coin": "VINE",
+      "category": "MEME",
+      "status": "OPEN",
+      "opened_ts": 1797197933811,
+      "opened_at": "2026-12-14 00:38",
+      "opened_candle_ts": 1797197940000,
+      "last_checked_candle_ts": 1797197940000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 800.0,
+      "risk_usd": 20.0,
+      "sl_pct": 2.5,
+      "tp_pct": 6.25,
+      "entry_price": 0.007888,
+      "tp_price": 0.008381,
+      "sl_price": 0.007690799999999999,
+      "be_trigger_price": 0.008124639999999999,
+      "be_active": false,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.007888,
+      "max_price": 0.007888,
+      "min_price": 0.007888,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 16.59,
+      "vol15": 73050.0,
+      "med15": 199.0,
+      "vol_med_x": 367.08,
+      "spread_pct": 0.522,
+      "wick_pct": 0.0
+    }
+  ]
 }

@@ -1,1 +1,2 @@
 id,coin,sym,category,status,opened_at,closed_at,size_usd,risk_usd,sl_pct,tp_pct,entry_price,tp_price,sl_price,exit_price,last_price,pnl_usd,pnl_pct,unrealized_pnl_usd,be_active,vol15,med15,vol_med_x,spread_pct,wick_pct
+1,VINE,VINE-USDT,MEME,OPEN,2026-12-14 00:38,,800.0,20.0,2.5,6.25,0.007888,0.008381,0.007690799999999999,,0.007888,0.0,0.0,0.0,False,73050.0,199.0,367.08,0.522,0.0
