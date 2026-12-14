@@ -1,2 +1,2 @@
 id,coin,sym,category,status,opened_at,closed_at,size_usd,risk_usd,sl_pct,tp_pct,entry_price,tp_price,sl_price,exit_price,last_price,pnl_usd,pnl_pct,unrealized_pnl_usd,be_active,vol15,med15,vol_med_x,spread_pct,wick_pct,ofi,ask_wall_ratio,taker_buy_pct
-1,KAIA,KAIA-USDT,MAJORS - LAYER 1,OPEN,2026-12-14 03:03,,816.33,20.0,2.45,6.12,0.02734,0.029013208,0.02667017,,0.02734,0.0,0.0,0.0,False,32244.9,3825.4,8.43,0.367,13.3,0.04,0.93,56.9
+1,KAIA,KAIA-USDT,MAJORS - LAYER 1,TP,2026-12-14 03:03,2026-12-14 03:07,816.33,20.0,2.45,6.12,0.02734,0.029013208,0.02667017,0.029013208,0.029013208,49.96,6.12,0.0,True,32244.9,3825.4,8.43,0.367,13.3,0.04,0.93,56.9
