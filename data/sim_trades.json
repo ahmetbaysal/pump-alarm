@@ -1,4 +1,44 @@
 {
-  "next_id": 1,
-  "trades": []
+  "next_id": 2,
+  "trades": [
+    {
+      "id": 1,
+      "sym": "CRO-USDT",
+      "coin": "CRO",
+      "category": "BORSA - GIZLILIK",
+      "status": "OPEN",
+      "opened_ts": 1797234719582,
+      "opened_at": "2026-12-14 10:51",
+      "opened_candle_ts": 1797234720000,
+      "last_checked_candle_ts": 1797234720000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 800.0,
+      "risk_usd": 20.0,
+      "sl_pct": 2.5,
+      "tp_pct": 6.25,
+      "entry_price": 0.0374,
+      "tp_price": 0.0397375,
+      "sl_price": 0.036465000000000004,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.0374,
+      "max_price": 0.0374,
+      "min_price": 0.0374,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 5.89,
+      "vol15": 238237.5,
+      "med15": 45270.5,
+      "vol_med_x": 5.26,
+      "spread_pct": 0.243,
+      "wick_pct": 12.9,
+      "ofi": 0.51,
+      "ask_wall_ratio": 0.32,
+      "taker_buy_pct": 31.7
+    }
+  ]
 }
