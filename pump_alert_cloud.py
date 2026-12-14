@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-OKX Pump Alarmı & v2 Kalite Filtreli Simülasyon Takipçisi — GitHub Actions
+OKX Pump Alarmı & v3 Kalite Filtreli Simülasyon Takipçisi — GitHub Actions
 --------------------------------------------------------------------------
 - coins.txt listesindeki coinlerin son 100 adet 1 dakikalık mumunu OKX'ten çeker.
-- Delist / kötü haber duyurulu, düşük hacimli (<1.3x kendi 15dk medyan hacmi),
-  yüksek spread'li, bayat tepeli veya fitil dump'lı fake pump'ları eler.
+- Delist / kötü haber duyurulu, düşük hacimli (<1.5x medyan ve <1.5x 24s ort.),
+  yüksek spread'li, bayat tepeli, fitil dump'lı ve satıcı baskın (OFI < 0)
+  fake pump'ları eler.
 - Elenen fake pump'ları data/fake_pumps.json'da saklayıp 12 saat takip eder.
 - Temiz sinyallerde Telegram alarmı gönderir, 12 saat cooldown uygular ve
-  Seçenek B (1R=$20, 2.5R=+$50, SL %2.0–%2.5, +1.2R Başabaş) pozisyon açar.
+  Seçenek B (1R=$20, 2.5R=+$50, SL %2.0–%2.5, BE kapalı) pozisyon açar.
 """
 import json
 import os
@@ -68,6 +69,7 @@ REQUIRE_GREEN = env_bool("REQUIRE_GREEN_CANDLE", True) # giriş mumu yeşil olma
 MAX_OPEN_TRADES = env_num("MAX_OPEN_TRADES", 5, int)   # aynı anda maks açık işlem
 DAILY_MAX_LOSS_R = env_num("DAILY_MAX_LOSS_R", -3.0)   # günlük zarar freni (-3R = -$60)
 MAX_ASK_WALL_RATIO = env_num("MAX_ASK_WALL_RATIO", 4.0) # top-20 satış/alış duvarı oranı sınırı
+MIN_OFI = env_num("MIN_OFI", 0.0)                       # top-20 emir defteri alış/satış dengesi alt sınırı (OFI >= 0)
 
 MAX_LOOKBACK = 60
 WARN_EVERY = 3 * 3600
@@ -247,7 +249,7 @@ def max_rise(candles, window, check_from_ms):
 
 
 def analyze_quality(sym, candles, tickers, blocked, btc_chg_15m):
-    """Aday coini hacim (1.3x medyan), spread, fitil, bayat tepe, BTC ve delist açısından ölçer."""
+    """Aday coini hacim (1.5x medyan & 24s ort.), spread, fitil, bayat tepe, BTC ve delist açısından ölçer."""
     last_c = candles[-1]
     _ts, c_open, c_high, c_low, c_close, _v = last_c
     win15 = candles[-WINDOW:]
@@ -519,6 +521,8 @@ def scan(syms, st, trades_store, fake_store):
             cand.update(micro)
             if micro["ask_wall_ratio"] is not None and micro["ask_wall_ratio"] > MAX_ASK_WALL_RATIO:
                 q["reasons"].append(f"SatışDuvarı({micro['ask_wall_ratio']:.1f}x)")
+            if micro["ofi"] is not None and micro["ofi"] < MIN_OFI:
+                q["reasons"].append(f"SatıcıBaskın(OFI:{micro['ofi']:+.2f})")
 
         if q["reasons"]:
             fp = pt.record_fake_pump(fake_store, cand, now_ms)
@@ -616,8 +620,8 @@ def run_loop(minutes, every):
     trades_store = pt.load_trades(TRADES_JSON)
     fake_store = pt.load_fake_pumps(FAKE_JSON)
     gap = (time.time() * 1000 - st["last_run"]) / 60000 if st["last_run"] else None
-    log(f"v2 Döngü başladı: {len(syms)} coin, {minutes} dk boyunca her {every} sn | "
-        f"medyan hacim>={MIN_VOL_MED_X}x | cooldown {COOLDOWN} dk | "
+    log(f"v3 Döngü başladı: {len(syms)} coin, {minutes} dk boyunca her {every} sn | "
+        f"medyan & 24s hacim>={MIN_VOL_MED_X}x | OFI>={MIN_OFI:g} | cooldown {COOLDOWN} dk | "
         f"önceki taramadan beri: {'ilk çalışma' if gap is None else f'{gap:.0f} dk'}")
     deadline = time.time() + minutes * 60
     first = True
@@ -628,17 +632,19 @@ def run_loop(minutes, every):
             syms = load_symbols()
             n_ok, errors, changed, last_blocked = scan(syms, st, trades_store, fake_store)
             if first and (gap is None or gap > 20):
+                p_sim = pt.sim_params()
+                be_info = f"+{p_sim['be_r']:g}R BE" if p_sim["be_r"] > 0 else "BE kapalı"
                 send_telegram(
-                    f"🟢 <b>Pump Alarmı Aktif (Sıfır Başlangıç)</b> — {n_ok}/{len(syms)} coin ({len(last_blocked)} delist engelli), "
-                    f"medyan &amp; 24s ≥{MIN_VOL_MED_X:g}x, OFI/Taker onaylı, max {MAX_OPEN_TRADES} slot, günlük {DAILY_MAX_LOSS_R:g}R fren, "
-                    f"Seçenek B (1R=$20 / 2.5R TP)."
+                    f"🟢 <b>Pump Alarmı v3 Aktif (Sıfır Başlangıç)</b> — {n_ok}/{len(syms)} coin ({len(last_blocked)} delist engelli), "
+                    f"medyan &amp; 24s ≥{MIN_VOL_MED_X:g}x, OFI ≥{MIN_OFI:g}, max {MAX_OPEN_TRADES} slot, günlük {DAILY_MAX_LOSS_R:g}R fren, "
+                    f"Seçenek B (1R=${p_sim['risk_usd']:g} / {p_sim['rr']:g}R TP, {be_info})."
                 )
             warn_if_failing(st, n_ok, len(syms), errors)
             hb_sent = heartbeat(st, len(syms), trades_store, fake_store, last_blocked)
             save_state(st)
             if changed or hb_sent or not os.path.exists(REPORT_MD):
                 write_reports(trades_store, fake_store, last_blocked)
-                sync_github_reports("sabah raporu" if hb_sent else "v2 islem ve fake-pump guncellemesi")
+                sync_github_reports("sabah raporu" if hb_sent else "v3 islem ve fake-pump guncellemesi")
         except Exception as e:
             log(f"Tarama hatası: {e}")
         first = False
@@ -670,7 +676,7 @@ def check():
 def main():
     a = sys.argv[1:]
     if "--test" in a:
-        ok = send_telegram("✅ Pump alarmı v2 (GitHub) test mesajı — bağlantı çalışıyor.")
+        ok = send_telegram("✅ Pump alarmı v3 (GitHub) test mesajı — bağlantı çalışıyor.")
         sys.exit(0 if ok else 1)
     if "--check" in a:
         sys.exit(check())
@@ -680,7 +686,7 @@ def main():
         syms = load_symbols()
         _, blocked = fetch_market_context(syms)
         write_reports(trades_store, fake_store, blocked)
-        log(f"v2 Rapor ve grafik üretildi ({len(blocked)} delist engelli).")
+        log(f"v3 Rapor ve grafik üretildi ({len(blocked)} delist engelli).")
         return
     if "--loop" in a:
         minutes = int(a[a.index("--loop") + 1])
