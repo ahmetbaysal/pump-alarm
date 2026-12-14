@@ -1,5 +1,5 @@
 {
-  "updated_at": "14.12.2026 23:50 TSİ",
+  "updated_at": "14.12.2026 23:55 TSİ",
   "today": "2026-12-14",
   "primary_channel": "B",
   "rules": {
@@ -138,12 +138,12 @@
       "spread_pct": 0.07,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.35,
-      "last_price": 0.04001,
-      "change_pct": -6.34,
+      "last_price": 0.04039,
+      "change_pct": -5.45,
       "max_pct": 0.37,
       "min_pct": -6.34,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 23:50"
+      "updated_at": "2026-12-14 23:55"
     }
   ],
   "blocked": [
