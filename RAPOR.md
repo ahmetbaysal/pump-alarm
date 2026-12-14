@@ -1,6 +1,6 @@
 # v3 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 11:02 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · `OFI ≥ 0` · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 11:07 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · `OFI ≥ 0` · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
 
 ## 1 Bakışta Özet
 
@@ -36,14 +36,14 @@ _Şu anda açık pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01339 | +1.2% | +0.0% / +3.3% | ⏳ İzleniyor |
-| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03677 | +5.6% | -2.2% / +6.5% | ✅ Haklı Eleme |
+| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01326 | +0.2% | +0.0% / +3.3% | ⏳ İzleniyor |
+| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03642 | +4.6% | -2.2% / +6.5% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
-- **NAVX**: OKX Delist planlandı (expTime)
-- **RVN**: OKX Delist planlandı (expTime)
-- **SD**: OKX Delist planlandı (expTime)
+- **NAVX**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
+- **RVN**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
+- **SD**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 - **ZKJ**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 
 ---
