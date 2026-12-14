@@ -1,4 +1,29 @@
 {
-  "next_id": 1,
-  "items": []
+  "next_id": 2,
+  "items": [
+    {
+      "id": 1,
+      "sym": "STRK-USDT",
+      "coin": "STRK",
+      "detected_ts": 1797272101164,
+      "detected_at": "2026-12-14 21:15",
+      "signal_price": 0.04272,
+      "rise_pct": 6.93,
+      "reasons": [
+        "KırmızıMum"
+      ],
+      "vol15": 568324.2,
+      "med15": 45132.7,
+      "vol_med_x": 12.59,
+      "spread_pct": 0.07,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 0.35,
+      "last_price": 0.04272,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-14 21:15"
+    }
+  ]
 }
