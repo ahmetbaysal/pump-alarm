@@ -40,12 +40,16 @@ def sim_params():
         "rr": env_num("SIM_RR", 2.5),
         "sl_min": env_num("SIM_SL_MIN", 2.0),
         "sl_max": env_num("SIM_SL_MAX", 2.5),
-        "be_r": env_num("SIM_BE_R", 0.0),       # 0 = başabaş kapalı (temiz sinyallerde erken çıkışı önler)
+        "be_r": env_num("SIM_BE_R", 0.0),       # 0 = başabaş kapalı (44g 1m testte +%1.0R BE kârlılığı düşürdü)
         "fee_pct": env_num("SIM_FEE_PCT", 0.1),   # tek yön borsa komisyonu (%0.1 -> %0.2 gidiş-dönüş)
+        "enable_market_a": env_bool("ENABLE_MARKET_A", False),
         "pb_enabled": env_bool("ENABLE_PULLBACK_B", True),
         "pb_fib": env_num("PB_FIB_LEVEL", 0.5),
         "pb_sl_max": env_num("PB_SL_MAX", 3.5),
         "pb_expire_min": env_num("PB_EXPIRE_MIN", 60, int),
+        "ml_enabled": env_bool("ENABLE_ML_FILTER", True),
+        "ml_min_prob": env_num("ML_MIN_PROB", 0.28),
+        "min_vol_24h": env_num("MIN_VOL_24H", 300000.0),
     }
 
 
@@ -160,6 +164,11 @@ def _build_trade(store, alert, channel, status, entry, sl_pct, now_ms, candle_ts
         "ofi": alert.get("ofi"),
         "ask_wall_ratio": alert.get("ask_wall_ratio"),
         "taker_buy_pct": alert.get("taker_buy_pct"),
+        "rsi14": alert.get("rsi14"),
+        "pos_24h": alert.get("pos_24h"),
+        "ml_prob": alert.get("ml_prob"),
+        "ml_drivers": alert.get("ml_drivers"),
+        "ml_features": alert.get("ml_features"),
     }
     if extra:
         trade.update(extra)
@@ -477,9 +486,11 @@ def _build_curve(closed, default_risk=20.0):
     return curve
 
 
-def render_svg(svg_path, trades, params=None, macro_info=None):
+def render_svg(svg_path, trades, params=None, macro_info=None, ml_info=None):
     params = params or sim_params()
-    st = compute_stats(trades, default_risk=params["risk_usd"], channel="A")
+    primary_ch = "A" if params.get("enable_market_a") else "B"
+    ch_name = "Kanal A (Momentum)" if primary_ch == "A" else f"Kanal B (ML + Fib {params.get('pb_fib', 0.5):g})"
+    st = compute_stats(trades, default_risk=params["risk_usd"], channel=primary_ch)
     st_all = compute_stats(trades, default_risk=params["risk_usd"])
     closed = st["closed"]
     today_rows = list(reversed(st_all["today_trades"]))[:10]
@@ -522,6 +533,7 @@ def render_svg(svg_path, trades, params=None, macro_info=None):
     be_txt = f"+{params['be_r']:g}R Başabaş" if params["be_r"] > 0 else "BE Kapalı"
     fee_txt = f"%{params['fee_pct']:g} Kom." if params.get("fee_pct", 0) > 0 else "0 Kom."
     mac_txt = f"BTC:{macro_info['regime']}({macro_info['req_vol_med_x']:g}x)" if macro_info else "OFI≥0·Taker≥%50"
+    ml_txt = f"ML≥%{params.get('ml_min_prob', 0.28)*100:g}" if params.get("ml_enabled", True) else "ML Kapalı"
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         '<defs><style>',
@@ -535,8 +547,8 @@ def render_svg(svg_path, trades, params=None, macro_info=None):
         '.td{fill:#e6edf3;font-size:12px}',
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#0d1117" stroke="#30363d"/>',
-        f'<text x="24" y="30" class="title">v3 Kanal A (Momentum) K/Z (1R=${params["risk_usd"]:g} · {params["rr"]:g}R · {fee_txt})</text>',
-        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params["sl_max"]:g} · {be_txt} · OFI ≥0 · Taker ≥%50 · {mac_txt} · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
+        f'<text x="24" y="30" class="title">v4 {ch_name} K/Z (1R=${params["risk_usd"]:g} · {params["rr"]:g}R · {fee_txt})</text>',
+        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params.get("pb_sl_max",3.5):g} · {be_txt} · {ml_txt} · 24s Vol ≥${params.get("min_vol_24h",300000)/1000:.0f}K · {mac_txt} · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
     ]
 
     cards = [
@@ -646,10 +658,12 @@ def render_svg(svg_path, trades, params=None, macro_info=None):
         f.write("\n".join(parts))
 
 
-def render_report(md_path, trades, fake_items=None, blocked_info=None, params=None, macro_info=None):
+def render_report(md_path, trades, fake_items=None, blocked_info=None, params=None, macro_info=None, ml_info=None):
     params = params or sim_params()
+    primary_ch = "A" if params.get("enable_market_a") else "B"
     st_a = compute_stats(trades, default_risk=params["risk_usd"], channel="A")
     st_b = compute_stats(trades, default_risk=params["risk_usd"], channel="B")
+    st_pri = st_a if primary_ch == "A" else st_b
     st_all = compute_stats(trades, default_risk=params["risk_usd"])
     closed_desc = list(reversed(st_all["closed"]))
     today_desc = list(reversed(st_all["today_trades"]))
@@ -661,20 +675,26 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
     fee_md = f"Komisyon `%{params['fee_pct']:g}/yön`" if params.get("fee_pct", 0) > 0 else "Komisyon `0`"
     mac_md = (f"BTC Rejim: **`{macro_info['regime']}`** (`${macro_info['btc_price']:,.0f}` · "
               f"1G EMA200 `${macro_info['ema200_1d']:,.0f}` · Min Hacim `{macro_info['req_vol_med_x']:g}x`)") if macro_info else "Hacim `≥1.5x` Medyan"
+    ml_md = f"ML `P(Win) ≥ %{params.get('ml_min_prob', 0.28)*100:g}`" if params.get("ml_enabled", True) else "ML `Kapalı`"
     lines = [
-        "# v3 Kâr / Zarar Raporu",
+        "# v4 Self-Learning ML Kâr / Zarar Raporu",
         "",
         f"> **Son Güncelleme:** {datetime.now(TR):%d.%m.%Y %H:%M} TSİ · "
         f"**Kurallar:** `1R = ${params['risk_usd']:g}` · `{params['rr']:g}R (+${params['risk_usd']*params['rr']:g})` · "
-        f"SL `%{params['sl_min']:g}–%{params['sl_max']:g}` · {be_md} · {fee_md} · "
-        f"`OFI ≥ 0` · `Taker ≥ %50` · {mac_md}",
+        f"SL `%{params['sl_min']:g}–%{params.get('pb_sl_max',3.5):g}` · {be_md} · {fee_md} · "
+        f"`24s Vol ≥ ${params.get('min_vol_24h',300000)/1000:.0f}K` · {ml_md} · {mac_md}",
         "",
-        "## 1 Bakışta Özet (Kanal A vs Kanal B)",
+        "## 1 Bakışta Özet",
         "",
         "| Kanal / Strateji | İşlem (Kapalı / Açık / Bekleyen) | TP / SL / BE | Başarı | Gerçekleşen (R / $) | Açık (R / $) | **Net Toplam (R / $)** |",
         "|---|---:|---|---:|---:|---:|---:|",
     ]
-    for label, s_ch in [("🚀 **Kanal A** (Momentum Anlık)", st_a), ("🎯 **Kanal B** (Pullback Fib 0.5)", st_b)]:
+    channels_to_show = [(f"🎯 **Kanal B** (ML + Fib {params.get('pb_fib',0.5):g}) ★", st_b)]
+    if params.get("enable_market_a") or st_a["total"]:
+        channels_to_show.append(("🚀 **Kanal A** (Momentum Anlık)", st_a))
+    else:
+        channels_to_show.append(("⏸️ **Kanal A** (Kapalı · 44g test %9.8 WR)", st_a))
+    for label, s_ch in channels_to_show:
         extra_b = f" · {len(s_ch['pending'])} bekler / {len(s_ch['expired'])} iptal" if s_ch is st_b else ""
         lines.append(
             f"| {label} | {s_ch['total']} ({len(s_ch['closed'])} kap., {len(s_ch['opened'])} açık{extra_b}) | "
@@ -683,6 +703,13 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
             f"{_fmt_r(s_ch['unrealized_r'])} / {_fmt_usd(s_ch['unrealized'])} | "
             f"**{_fmt_r(s_ch['net_total_r'])} / {_fmt_usd(s_ch['net_total'])}** |"
         )
+    if ml_info:
+        top_w = ", ".join(f"`{w['label']}` ({w['weight']:+.2f})" for w in ml_info.get("weights", [])[:5])
+        lines += [
+            "",
+            f"> 🤖 **Çevrimiçi ML Motoru:** Mod `{ml_info.get('mode')}` · Canlı eğitim örneği: `{ml_info.get('n_live',0)}` "
+            f"(eşik `{ml_info.get('min_live',15)}`) · Başlıca ağırlıklar: {top_w}",
+        ]
     lines += [
         "",
         "![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)",
@@ -692,7 +719,7 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
     ]
 
     if not today_desc:
-        lines.append("_Bugün henüz açılan v3 işlemi yok._")
+        lines.append("_Bugün henüz açılan v4 ML işlemi yok._")
     else:
         lines += [
             "| # | Kanal | Coin | Durum | Saat (TSİ) | Giriş / Limit | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |",
@@ -711,16 +738,16 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
                 f"**{_fmt_r(r_val)}** | **{_fmt_usd(u_usd)}** |"
             )
 
-    lines += ["", "## Günlük Kâr / Zarar Tablosu (Kanal A)", ""]
+    lines += ["", f"## Günlük Kâr / Zarar Tablosu (Kanal {primary_ch})", ""]
 
-    if not st_a["daily"]:
-        lines.append("_Henüz kaydedilmiş Kanal A işlemi yok._")
+    if not st_pri["daily"]:
+        lines.append(f"_Henüz kaydedilmiş Kanal {primary_ch} işlemi yok._")
     else:
         lines += [
             "| Tarih | Açılan | TP | SL | BE | Günlük Net (R) | Günlük Net ($) |",
             "|---|---:|---:|---:|---:|---:|---:|",
         ]
-        for day, row in st_a["daily"].items():
+        for day, row in st_pri["daily"].items():
             lines.append(
                 f"| {day} | {row['opened']} | {row['tp']} | {row['sl']} | {row['be']} | "
                 f"{_fmt_r(row['pnl_r'])} | {_fmt_usd(row['pnl'])} |"
@@ -801,8 +828,8 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         "---",
         "Ham veri: [`data/sim_trades.json`](data/sim_trades.json) · [`data/sim_trades.csv`](data/sim_trades.csv) · "
         "[`data/fake_pumps.json`](data/fake_pumps.json) | "
-        "Arşiv & Analiz: [v2 Arşivi](archive/v2_2026-12-14/RAPOR.md) · "
-        "[v1 Arşivi](archive/v1_2026-12-13/RAPOR.md) · [Benchmark](benchmarks/v1_vs_v2_benchmark.md)",
+        "Arşiv & Analiz: [v3 Arşivi](archive/v3_2026-12-14/RAPOR.md) · [v2 Arşivi](archive/v2_2026-12-14/RAPOR.md) · "
+        "[v1 Arşivi](archive/v1_2026-12-13/RAPOR.md) · [Benchmark](benchmarks/v1_to_v4_benchmark.md)",
         "",
     ]
     with open(md_path, "w", encoding="utf-8") as f:
@@ -821,11 +848,13 @@ def today_realized_r(trades, now_ms=None, default_risk=20.0, channel="A"):
     return round(total_r, 2)
 
 
-def export_dashboard_json(json_path, trades, fake_items=None, blocked_info=None, params=None, safety_info=None, macro_info=None):
+def export_dashboard_json(json_path, trades, fake_items=None, blocked_info=None, params=None, safety_info=None, macro_info=None, ml_info=None):
     """GitHub Pages canlı web paneli için docs/data.json üretir."""
     params = params or sim_params()
+    primary_ch = "A" if params.get("enable_market_a") else "B"
     st_a = compute_stats(trades, default_risk=params["risk_usd"], channel="A")
     st_b = compute_stats(trades, default_risk=params["risk_usd"], channel="B")
+    st_pri = st_a if primary_ch == "A" else st_b
     st_all = compute_stats(trades, default_risk=params["risk_usd"])
     os.makedirs(os.path.dirname(json_path), exist_ok=True)
 
@@ -847,15 +876,17 @@ def export_dashboard_json(json_path, trades, fake_items=None, blocked_info=None,
     payload = {
         "updated_at": datetime.now(TR).strftime("%d.%m.%Y %H:%M TSİ"),
         "today": st_all["today"],
+        "primary_channel": primary_ch,
         "rules": params,
         "macro": macro_info or {},
+        "ml": ml_info or {},
         "safety": safety_info or {},
         "summary": _summary_dict(st_a),
         "summary_b": _summary_dict(st_b),
         "equity_curve": curve,
         "equity_curve_b": curve_b,
         "today_trades": [norm_trade(t) for t in reversed(st_all["today_trades"])],
-        "daily": [{"date": d, **row} for d, row in st_a["daily"].items()],
+        "daily": [{"date": d, **row} for d, row in st_pri["daily"].items()],
         "trades": [norm_trade(t) for t in reversed(trades)],
         "fake_pumps": list(reversed((fake_items or [])[-100:])),
         "blocked": [{"coin": k.replace("-USDT", ""), "reason": v} for k, v in sorted((blocked_info or {}).items())],

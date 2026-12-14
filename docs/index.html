@@ -48,15 +48,15 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>OKX Pump Alarmı &amp; R:R Simülasyon Paneli</h1>
+      <h1>OKX Pump Alarmı &amp; v4 ML Simülasyon Paneli</h1>
       <div class="sub" id="meta">Yükleniyor...</div>
     </div>
     <div class="actions">
       <button class="btn" onclick="loadData()">Yenile</button>
       <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/RAPOR.md" target="_blank">RAPOR.md</a>
-      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/benchmarks/v1_vs_v2_benchmark.md" target="_blank">Benchmark</a>
+      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/benchmarks/v1_to_v4_benchmark.md" target="_blank">Benchmark</a>
+      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/archive/v3_2026-12-14/RAPOR.md" target="_blank">v3 Arşivi</a>
       <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/archive/v2_2026-12-14/RAPOR.md" target="_blank">v2 Arşivi</a>
-      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/archive/v1_2026-12-13/RAPOR.md" target="_blank">v1 Arşivi</a>
     </div>
   </header>
 
@@ -66,8 +66,8 @@
     <div class="box-head">
       <h2 class="box-title">Kümülatif Kâr / Zarar Eğrisi</h2>
       <div class="actions">
-        <button class="btn active" id="chA" onclick="setChan('A')">Kanal A (Mom)</button>
-        <button class="btn" id="chB" onclick="setChan('B')">Kanal B (Fib 0.5)</button>
+        <button class="btn active" id="chB" onclick="setChan('B')">Kanal B (ML + Fib 0.5)</button>
+        <button class="btn" id="chA" onclick="setChan('A')">Kanal A (Mom)</button>
         <button class="btn active" id="modeR" onclick="setMode('r')">R Cinsinden</button>
         <button class="btn" id="modeUSD" onclick="setMode('usd')">Dolar ($)</button>
       </div>
@@ -94,7 +94,7 @@
 </div>
 
 <script>
-let DATA = null, MODE = 'r', CHAN = 'A', TAB = 'today';
+let DATA = null, MODE = 'r', CHAN = 'B', TAB = 'today';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fmtUSD = v => (v >= 0 ? '+$' : '-$') + Math.abs(Number(v || 0)).toFixed(2);
@@ -124,16 +124,19 @@ function setTab(t, btn) {
 }
 
 function renderKPIs() {
-  const s = DATA.summary || {}, sb = DATA.summary_b || {}, sf = DATA.safety || {}, mc = DATA.macro || {};
+  const s = DATA.summary || {}, sb = DATA.summary_b || {}, sf = DATA.safety || {}, mc = DATA.macro || {}, ml = DATA.ml || {}, rl = DATA.rules || {};
   const tripped = sf.circuit_tripped ? 'FRENLENDİ ⛔' : 'Aktif ✅';
   const macVal = mc.regime ? `${mc.regime} (${mc.req_vol_med_x || 1.5}x)` : '—';
   const macSub = mc.btc_price ? `BTC $${Number(mc.btc_price).toLocaleString()} · 1G EMA200 $${Number(mc.ema200_1d || 0).toLocaleString()}` : 'Makro rejim bekleniyor';
+  const pri = (DATA.primary_channel === 'A') ? s : sb;
+  const mlVal = ml.mode ? `${ml.mode === 'online_adaptive' ? 'Canlı Adaptif' : '44g Prior'} (${ml.n_live || 0})` : 'Aktif';
+  const mlSub = `Eşik P(Win) ≥ %${((rl.ml_min_prob ?? 0.28) * 100).toFixed(0)} · 24s Vol ≥ $${((rl.min_vol_24h ?? 300000)/1000).toFixed(0)}K`;
   const cards = [
-    ['Kanal A Net (Momentum)', `${fmtR(s.net_total_r)}`, `${fmtUSD(s.net_total)} · ${s.tp || 0} TP / ${s.sl || 0} SL`, s.net_total >= 0 ? 'var(--g)' : 'var(--r)'],
-    ['Kanal B Net (Fib 0.5)', `${fmtR(sb.net_total_r || 0)}`, `${fmtUSD(sb.net_total || 0)} · ${sb.tp || 0} TP / ${sb.sl || 0} SL · ${sb.pending || 0} bekler`, (sb.net_total || 0) >= 0 ? 'var(--g)' : 'var(--r)'],
+    ['Kanal B Net (ML + Fib 0.5)', `${fmtR(sb.net_total_r || 0)}`, `${fmtUSD(sb.net_total || 0)} · ${sb.tp || 0} TP / ${sb.sl || 0} SL · ${sb.pending || 0} bekler`, (sb.net_total || 0) >= 0 ? 'var(--g)' : 'var(--r)'],
+    ['Çevrimiçi ML Modeli', mlVal, mlSub, 'var(--b)'],
     ['BTC Makro Rejimi', macVal, macSub, mc.regime === 'AYI' ? 'var(--r)' : (mc.regime === 'BOĞA' ? 'var(--g)' : 'var(--y)')],
-    ['Açık / Fren (Kanal A)', `${s.open || 0} / ${sf.max_open || 5}`, `Bugün: ${fmtR(sf.today_pnl_r || 0)} · ${tripped}`, 'var(--y)'],
-    ['Fake Pump Filtresi', `${(DATA.fake_pumps || []).length} kayıt`, `${(DATA.blocked || []).length} delist/haber engelli`, 'var(--tx)'],
+    ['Aktif / Fren (Ana Kanal)', `${(pri.open || 0) + (pri.pending || 0)} / ${sf.max_open || 5}`, `Bugün: ${fmtR(sf.today_pnl_r || 0)} · ${tripped}`, 'var(--y)'],
+    ['Elenen / Fake Filtresi', `${(DATA.fake_pumps || []).length} kayıt`, `${(DATA.blocked || []).length} delist/haber · Kanal A: ${rl.enable_market_a ? 'Açık' : 'Kapalı'}`, 'var(--tx)'],
   ];
   document.getElementById('kpis').innerHTML = cards.map(([l,v,sub,c]) =>
     `<div class="kpi"><div class="lbl">${l}</div><div class="val" style="color:${c}">${v}</div><div class="subv">${sub}</div></div>`

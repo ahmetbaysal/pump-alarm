@@ -1,0 +1,2 @@
+id,channel,coin,sym,category,status,opened_at,closed_at,size_usd,risk_usd,sl_pct,tp_pct,limit_price,entry_price,tp_price,sl_price,exit_price,last_price,pnl_usd,pnl_pct,unrealized_pnl_usd,be_active,fee_pct,vol15,med15,vol_med_x,spread_pct,wick_pct,ofi,ask_wall_ratio,taker_buy_pct
+1,,CRO,CRO-USDT,BORSA - GIZLILIK,SL,2026-12-14 10:51,2026-12-14 10:54,800.0,20.0,2.5,6.25,,0.0374,0.0397375,0.036465000000000004,0.036465000000000004,0.036465000000000004,-20.0,-2.5,0.0,False,0.0,238237.5,45270.5,5.26,0.243,12.9,0.51,0.32,31.7

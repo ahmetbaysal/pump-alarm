@@ -6,6 +6,7 @@ on:
     paths:
       - "pump_alert_cloud.py"
       - "paper_trader.py"
+      - "ml_scorer.py"
       - "coins.txt"
       - ".github/workflows/pump-alarm.yml"
   schedule:
@@ -41,8 +42,8 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: state.json
-          key: pump-v3-opt-state-${{ github.run_id }}
-          restore-keys: pump-v3-opt-state-
+          key: pump-v4-ml-state-${{ github.run_id }}
+          restore-keys: pump-v4-ml-state-
 
       - name: Test bildirimi
         if: inputs.test == true
@@ -89,10 +90,13 @@ jobs:
           MIN_TAKER_BUY_PCT: ${{ vars.MIN_TAKER_BUY_PCT }}
           BTC_MACRO_FILTER: ${{ vars.BTC_MACRO_FILTER }}
           BEAR_VOL_MULT: ${{ vars.BEAR_VOL_MULT }}
+          ENABLE_MARKET_A: ${{ vars.ENABLE_MARKET_A }}
           ENABLE_PULLBACK_B: ${{ vars.ENABLE_PULLBACK_B }}
           PB_FIB_LEVEL: ${{ vars.PB_FIB_LEVEL }}
           PB_SL_MAX: ${{ vars.PB_SL_MAX }}
           PB_EXPIRE_MIN: ${{ vars.PB_EXPIRE_MIN }}
+          ENABLE_ML_FILTER: ${{ vars.ENABLE_ML_FILTER }}
+          ML_MIN_PROB: ${{ vars.ML_MIN_PROB }}
         run: python3 pump_alert_cloud.py
 
       - name: Sürekli tarama döngüsü (5.5 saat)
@@ -126,10 +130,13 @@ jobs:
           MIN_TAKER_BUY_PCT: ${{ vars.MIN_TAKER_BUY_PCT }}
           BTC_MACRO_FILTER: ${{ vars.BTC_MACRO_FILTER }}
           BEAR_VOL_MULT: ${{ vars.BEAR_VOL_MULT }}
+          ENABLE_MARKET_A: ${{ vars.ENABLE_MARKET_A }}
           ENABLE_PULLBACK_B: ${{ vars.ENABLE_PULLBACK_B }}
           PB_FIB_LEVEL: ${{ vars.PB_FIB_LEVEL }}
           PB_SL_MAX: ${{ vars.PB_SL_MAX }}
           PB_EXPIRE_MIN: ${{ vars.PB_EXPIRE_MIN }}
+          ENABLE_ML_FILTER: ${{ vars.ENABLE_ML_FILTER }}
+          ML_MIN_PROB: ${{ vars.ML_MIN_PROB }}
         run: python3 pump_alert_cloud.py --loop 340 --every 300
 
       - name: Durumu kaydet
@@ -137,7 +144,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: state.json
-          key: pump-v3-opt-state-${{ github.run_id }}
+          key: pump-v4-ml-state-${{ github.run_id }}
 
       - name: Sonraki döngüyü başlat (devir)
         if: always() && !cancelled() && inputs.test != true && inputs.once != true
