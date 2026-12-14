@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 15.12.2026 02:10 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$45,242` · 1G EMA200 `$70,507` · Min Hacim `3x`)
+> **Son Güncelleme:** 15.12.2026 02:15 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$45,242` · 1G EMA200 `$70,507` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet
 
@@ -33,10 +33,10 @@ _Henüz kapanan işlem yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 4 | **LRC** | 12-15 01:55 | Düşük24sVol(<$300K), HacimMed(1.0x<3x[AYI]), BayatTepe(-%2.6) | 1.0x | 0.005426 → 0.005428 | +0.0% | -1.2% / +0.0% | ⏳ İzleniyor |
-| 3 | **LRC** | 12-15 00:55 | Düşük24sVol(<$300K), KırmızıMum | 191.1x | 0.005818 → 0.005428 | -6.7% | -9.1% / +5.7% | ⚠️ Kaçan Fırsat |
+| 4 | **LRC** | 12-15 01:55 | Düşük24sVol(<$300K), HacimMed(1.0x<3x[AYI]), BayatTepe(-%2.6) | 1.0x | 0.005426 → 0.00545 | +0.4% | -1.2% / +0.4% | ⏳ İzleniyor |
+| 3 | **LRC** | 12-15 00:55 | Düşük24sVol(<$300K), KırmızıMum | 191.1x | 0.005818 → 0.00545 | -6.3% | -9.1% / +5.7% | ⚠️ Kaçan Fırsat |
 | 2 | **ARG** | 12-15 00:30 | Spread(%1.0), Düşük24sVol(<$300K) | 9.0x | 0.07261 → 0.06984 | -3.8% | -3.8% / +0.1% | ✅ Haklı Eleme |
-| 1 | **STRK** | 12-14 21:15 | KırmızıMum | 12.6x | 0.04272 → 0.04117 | -3.6% | -6.3% / +0.4% | ✅ Haklı Eleme |
+| 1 | **STRK** | 12-14 21:15 | KırmızıMum | 12.6x | 0.04272 → 0.04092 | -4.2% | -6.3% / +0.4% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
