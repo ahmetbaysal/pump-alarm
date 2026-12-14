@@ -1,6 +1,6 @@
 # v3 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 16:53 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,975` · 1G EMA200 `$70,661` · Min Hacim `3x`)
+> **Son Güncelleme:** 14.12.2026 16:58 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,975` · 1G EMA200 `$70,661` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet (Kanal A vs Kanal B)
 
@@ -37,12 +37,12 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 6 | **WET** | 12-14 16:38 | BayatTepe(-%2.1), KırmızıMum | 68.6x | 0.03451 → 0.03409 | -1.2% | -1.7% / +0.2% | ⏳ İzleniyor |
-| 5 | **PROMPT** | 12-14 15:38 | Hacim24s(0.9x<1.5x) | 4.6x | 0.00888 → 0.00866 | -2.5% | -3.8% / +2.4% | ✅ Haklı Eleme |
-| 4 | **VINE** | 12-14 15:13 | Fitil(%61) | 15.3x | 0.007328 → 0.006789 | -7.4% | -8.2% / +0.0% | ✅ Haklı Eleme |
+| 6 | **WET** | 12-14 16:38 | BayatTepe(-%2.1), KırmızıMum | 68.6x | 0.03451 → 0.03392 | -1.7% | -1.7% / +0.2% | ⏳ İzleniyor |
+| 5 | **PROMPT** | 12-14 15:38 | Hacim24s(0.9x<1.5x) | 4.6x | 0.00888 → 0.00873 | -1.7% | -3.8% / +2.4% | ✅ Haklı Eleme |
+| 4 | **VINE** | 12-14 15:13 | Fitil(%61) | 15.3x | 0.007328 → 0.006799 | -7.2% | -8.2% / +0.0% | ✅ Haklı Eleme |
 | 3 | **CITY** | 12-14 14:43 | Düşük24sVol, BoşTahta | 12.3x | 0.1991 → 0.1897 | -4.7% | -5.9% / +0.0% | ✅ Haklı Eleme |
-| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01305 | -1.4% | -3.2% / +10.1% | ⚠️ Kaçan Fırsat |
-| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.0351 | +0.8% | -2.2% / +6.5% | ✅ Haklı Eleme |
+| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01293 | -2.3% | -3.2% / +10.1% | ⚠️ Kaçan Fırsat |
+| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03521 | +1.1% | -2.2% / +6.5% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
