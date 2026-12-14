@@ -1,5 +1,5 @@
 {
-  "next_id": 2,
+  "next_id": 3,
   "trades": [
     {
       "id": 1,
@@ -39,6 +39,45 @@
       "ofi": 0.04,
       "ask_wall_ratio": 0.93,
       "taker_buy_pct": 56.9
+    },
+    {
+      "id": 2,
+      "sym": "DATA-USDT",
+      "coin": "DATA",
+      "category": "LAYER 2 - ALTYAPI - ORACLE",
+      "status": "OPEN",
+      "opened_ts": 1797207523641,
+      "opened_at": "2026-12-14 03:18",
+      "opened_candle_ts": 1797207480000,
+      "last_checked_candle_ts": 1797207480000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 800.0,
+      "risk_usd": 20.0,
+      "sl_pct": 2.5,
+      "tp_pct": 6.25,
+      "entry_price": 0.06865,
+      "tp_price": 0.07294062500000001,
+      "sl_price": 0.06693375,
+      "be_trigger_price": 0.07070950000000001,
+      "be_active": false,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.06865,
+      "max_price": 0.06865,
+      "min_price": 0.06865,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 7.1,
+      "vol15": 160327.6,
+      "med15": 77220.5,
+      "vol_med_x": 2.08,
+      "spread_pct": 0.131,
+      "wick_pct": 40.5,
+      "ofi": -0.22,
+      "ask_wall_ratio": 1.56,
+      "taker_buy_pct": 56.2
     }
   ]
 }
