@@ -1,5 +1,5 @@
 {
-  "next_id": 2,
+  "next_id": 3,
   "items": [
     {
       "id": 1,
@@ -18,12 +18,37 @@
       "spread_pct": 0.07,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.35,
-      "last_price": 0.04045,
-      "change_pct": -5.31,
+      "last_price": 0.04074,
+      "change_pct": -4.63,
       "max_pct": 0.37,
       "min_pct": -6.34,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 00:25"
+      "updated_at": "2026-12-15 00:30"
+    },
+    {
+      "id": 2,
+      "sym": "ARG-USDT",
+      "coin": "ARG",
+      "detected_ts": 1797283801168,
+      "detected_at": "2026-12-15 00:30",
+      "signal_price": 0.07261,
+      "rise_pct": 6.28,
+      "reasons": [
+        "Spread(%1.0)",
+        "Düşük24sVol(<$300K)"
+      ],
+      "vol15": 1753.5,
+      "med15": 194.4,
+      "vol_med_x": 9.02,
+      "spread_pct": 1.03,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 0.62,
+      "last_price": 0.07261,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-15 00:30"
     }
   ]
 }
