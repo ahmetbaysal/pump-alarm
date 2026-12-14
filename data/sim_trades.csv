@@ -1,3 +1,4 @@
 id,coin,sym,category,status,opened_at,closed_at,size_usd,risk_usd,sl_pct,tp_pct,entry_price,tp_price,sl_price,exit_price,last_price,pnl_usd,pnl_pct,unrealized_pnl_usd,be_active,vol15,med15,vol_med_x,spread_pct,wick_pct,ofi,ask_wall_ratio,taker_buy_pct
 1,KAIA,KAIA-USDT,MAJORS - LAYER 1,TP,2026-12-14 03:03,2026-12-14 03:07,816.33,20.0,2.45,6.12,0.02734,0.029013208,0.02667017,0.029013208,0.029013208,49.96,6.12,0.0,True,32244.9,3825.4,8.43,0.367,13.3,0.04,0.93,56.9
 2,DATA,DATA-USDT,LAYER 2 - ALTYAPI - ORACLE,SL,2026-12-14 03:18,2026-12-14 03:20,800.0,20.0,2.5,6.25,0.06865,0.07294062500000001,0.06693375,0.06693375,0.06693375,-20.0,-2.5,0.0,False,160327.6,77220.5,2.08,0.131,40.5,-0.22,1.56,56.2
+3,GMT,GMT-USDT,GAMING - METAVERSE - NFT,OPEN,2026-12-14 04:23,,813.01,20.0,2.46,6.15,0.004684,0.004972066000000001,0.0045687736,,0.004684,0.0,0.0,0.0,False,10417.7,4262.7,2.44,0.449,0.0,0.62,0.23,67.9
