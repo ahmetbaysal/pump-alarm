@@ -1,5 +1,5 @@
 {
-  "updated_at": "14.12.2026 21:15 TSİ",
+  "updated_at": "14.12.2026 21:20 TSİ",
   "today": "2026-12-14",
   "primary_channel": "B",
   "rules": {
@@ -20,9 +20,9 @@
   },
   "macro": {
     "regime": "AYI",
-    "btc_price": 46483.4,
-    "ema50_4h": 48300.3,
-    "ema200_1d": 70519.3,
+    "btc_price": 46583.4,
+    "ema50_4h": 48304.6,
+    "ema200_1d": 70520.3,
     "req_vol_med_x": 3.0
   },
   "ml": {
@@ -138,12 +138,12 @@
       "spread_pct": 0.07,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.35,
-      "last_price": 0.04272,
-      "change_pct": 0.0,
+      "last_price": 0.04257,
+      "change_pct": -0.35,
       "max_pct": 0.0,
-      "min_pct": 0.0,
+      "min_pct": -0.35,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-14 21:15"
+      "updated_at": "2026-12-14 21:20"
     }
   ],
   "blocked": [
