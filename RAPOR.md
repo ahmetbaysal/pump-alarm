@@ -1,6 +1,6 @@
 # v3 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 11:48 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,936` · 1G EMA200 `$70,660` · Min Hacim `3x`)
+> **Son Güncelleme:** 14.12.2026 11:48 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,983` · 1G EMA200 `$70,661` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet (Kanal A vs Kanal B)
 
@@ -37,16 +37,14 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01355 | +2.4% | +0.0% / +3.5% | ⏳ İzleniyor |
-| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03593 | +3.2% | -2.2% / +6.5% | ✅ Haklı Eleme |
+| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01366 | +3.2% | +0.0% / +3.5% | ⏳ İzleniyor |
+| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03581 | +2.8% | -2.2% / +6.5% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
 - **NAVX**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
-- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 - **SD**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
-- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZKJ**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 
 ---
