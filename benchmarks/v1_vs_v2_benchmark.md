@@ -79,3 +79,20 @@ Aynı 36 arşiv verisi üzerinde (`1R = $20`, Seçenek B SL `%2.0–%2.5`, `12s 
 5. **Otomatik Delist & Kötü Haber Blokajı:**
    - OKX `instruments` (`state != live` veya `expTime != ""`) ve `support/announcements` delist/trading-updates duyurularındaki pariteler otomatik engellenir.
 
+---
+
+## 4. v2 → v3 Optimizasyonu (14 Aralık 2026 Canlı Verisi)
+
+**Arşivlenen v2 Veri:** [`archive/v2_2026-12-14/`](../archive/v2_2026-12-14/RAPOR.md) (`4` işlem · `1 TP / 2 SL / 1 BE` · `+%33.3` · **`+0.50R / +$9.96`** · Fake Pump: `5` haklı / `2` kaçan)
+
+| Senaryo (14 Aralık 4 Canlı İşlem) | KAIA | DATA | GMT | ACT | Net (R / $) |
+|---|---|---|---|---|---:|
+| **v2 Canlı (`+1.2R BE`, OFI sınırı yok)** | TP (`+2.50R`) | SL (`-1R`) | SL (`-1R`) | BE (`0R`) | **`+0.50R` (`+$10.00`)** |
+| **Sadece `OFI >= 0` eklense (`+1.2R BE`)** | TP (`+2.50R`) | *Elendi (`OFI:-0.22`)* | SL (`-1R`) | BE (`0R`) | **`+1.50R` (`+$30.00`)** |
+| **v3 Nihai (`OFI >= 0` + `BE Kapalı`)** | TP (`+2.50R`) | *Elendi (`OFI:-0.22`)* | SL (`-1R`) | TP (`+2.50R`) | **`+4.00R` (`+$80.00`)** |
+
+**v3 ile yapılan iki net revizyon:**
+1. **`MIN_OFI = 0.0` (Satıcı Baskın Tahta Engeli):** `DATA #2` `4.0x` satış duvarı sınırını geçmesine rağmen `OFI = -0.22` ile satıcı baskın tahtada açılıp 2 dakikada `-%12.38` düştü. Artık top-20 emir defterinde `OFI < 0` ise işlem açılmaz.
+2. **`SIM_BE_R = 0.0` (Erken Başabaş Kaldırıldı):** Önceki `v1` temiz sinyallerinde (`N=7`) `BE` hiçbir ekstra fayda sağlamamıştı (`+$140` vs `+$140`); canlı `v2` verisinde ise `ACT` (`13.8x` hacim, `OFI +0.22`) `+%5.02` sonrası tek geri çekilmeyle `0R` çıkıp ardından `+%14.63` ralli yaptı. `N=7` eski temiz + `N=3` (`OFI>=0`) yeni temiz sinyalde `BE=0` toplam kârı **`+$220`** seviyesine çıkardığı için varsayılan olarak kapatıldı.
+
+

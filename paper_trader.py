@@ -33,7 +33,7 @@ def sim_params():
         "rr": env_num("SIM_RR", 2.5),
         "sl_min": env_num("SIM_SL_MIN", 2.0),
         "sl_max": env_num("SIM_SL_MAX", 2.5),
-        "be_r": env_num("SIM_BE_R", 1.2),       # 0 = başabaş kapalı
+        "be_r": env_num("SIM_BE_R", 0.0),       # 0 = başabaş kapalı (temiz sinyallerde erken çıkışı önler)
         "fee_pct": env_num("SIM_FEE_PCT", 0.0),
     }
 
@@ -403,6 +403,7 @@ def render_svg(svg_path, trades, params=None):
     realized_col = "#3fb950" if st["realized"] >= 0 else "#f85149"
     net_col = "#3fb950" if st["net_total"] >= 0 else "#f85149"
 
+    be_txt = f"+{params['be_r']:g}R Başabaş" if params["be_r"] > 0 else "BE Kapalı"
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         '<defs><style>',
@@ -416,8 +417,8 @@ def render_svg(svg_path, trades, params=None):
         '.td{fill:#e6edf3;font-size:12px}',
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#0d1117" stroke="#30363d"/>',
-        f'<text x="24" y="30" class="title">v2 Kâr / Zarar Durumu (1R = ${params["risk_usd"]:g} · {params["rr"]:g}R = +${params["risk_usd"]*params["rr"]:g})</text>',
-        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params["sl_max"]:g} · +{params["be_r"]:g}R Başabaş · Medyan &amp; 24s Ort. Hacim ≥1.5x · 12s Cooldown · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
+        f'<text x="24" y="30" class="title">v3 Kâr / Zarar Durumu (1R = ${params["risk_usd"]:g} · {params["rr"]:g}R = +${params["risk_usd"]*params["rr"]:g})</text>',
+        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params["sl_max"]:g} · {be_txt} · OFI ≥0 · Medyan &amp; 24s Hacim ≥1.5x · 12s CD · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
     ]
 
     cards = [
@@ -534,13 +535,14 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
     fake_items = list(reversed(fake_items or []))
     blocked_info = blocked_info or {}
 
+    be_md = f"`+{params['be_r']:g}R` Başabaş" if params["be_r"] > 0 else "BE `Kapalı`"
     lines = [
-        "# v2 Kâr / Zarar Raporu",
+        "# v3 Kâr / Zarar Raporu",
         "",
         f"> **Son Güncelleme:** {datetime.now(TR):%d.%m.%Y %H:%M} TSİ · "
         f"**Kurallar:** `1R = ${params['risk_usd']:g}` · `{params['rr']:g}R (+${params['risk_usd']*params['rr']:g})` · "
-        f"SL `%{params['sl_min']:g}–%{params['sl_max']:g}` · `+{params['be_r']:g}R` Başabaş · "
-        f"Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown",
+        f"SL `%{params['sl_min']:g}–%{params['sl_max']:g}` · {be_md} · "
+        f"`OFI ≥ 0` · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown",
         "",
         "## 1 Bakışta Özet",
         "",
@@ -559,7 +561,7 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
     ]
 
     if not today_desc:
-        lines.append("_Bugün henüz açılan v2 işlemi yok._")
+        lines.append("_Bugün henüz açılan v3 işlemi yok._")
     else:
         lines += [
             "| # | Coin | Durum | Açılış (TSİ) | Giriş | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |",
@@ -580,7 +582,7 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
     lines += ["", "## Günlük Kâr / Zarar Tablosu", ""]
 
     if not st["daily"]:
-        lines.append("_Henüz kaydedilmiş v2 işlemi yok._")
+        lines.append("_Henüz kaydedilmiş v3 işlemi yok._")
     else:
         lines += [
             "| Tarih | Açılan | TP | SL | BE | Günlük Net (R) | Günlük Net ($) |",
@@ -664,7 +666,8 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         "---",
         "Ham veri: [`data/sim_trades.json`](data/sim_trades.json) · [`data/sim_trades.csv`](data/sim_trades.csv) · "
         "[`data/fake_pumps.json`](data/fake_pumps.json) | "
-        "Arşiv & Analiz: [v1 Arşivi](archive/v1_2026-12-13/RAPOR.md) · [v1 vs v2 Benchmark](benchmarks/v1_vs_v2_benchmark.md)",
+        "Arşiv & Analiz: [v2 Arşivi](archive/v2_2026-12-14/RAPOR.md) · "
+        "[v1 Arşivi](archive/v1_2026-12-13/RAPOR.md) · [Benchmark](benchmarks/v1_vs_v2_benchmark.md)",
         "",
     ]
     with open(md_path, "w", encoding="utf-8") as f:

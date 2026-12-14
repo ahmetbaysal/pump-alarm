@@ -53,6 +53,7 @@
       <button class="btn" onclick="loadData()">Yenile</button>
       <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/RAPOR.md" target="_blank">RAPOR.md</a>
       <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/benchmarks/v1_vs_v2_benchmark.md" target="_blank">Benchmark</a>
+      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/archive/v2_2026-12-14/RAPOR.md" target="_blank">v2 Arşivi</a>
       <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/archive/v1_2026-12-13/RAPOR.md" target="_blank">v1 Arşivi</a>
     </div>
   </header>
@@ -108,7 +109,7 @@ function setTab(t, btn) {
 
 function renderKPIs() {
   const s = DATA.summary || {}, sf = DATA.safety || {}, r = DATA.rules || {};
-  const tripped = sf.circuit_tripped ? 'FREMLENDİ ⛔' : 'Aktif ✅';
+  const tripped = sf.circuit_tripped ? 'FRENLENDİ ⛔' : 'Aktif ✅';
   const cards = [
     ['Toplam Net (R / $)', `${fmtR(s.net_total_r)}`, `${fmtUSD(s.net_total)} · Gerçekleşen ${fmtR(s.realized_r)}`, s.net_total >= 0 ? 'var(--g)' : 'var(--r)'],
     ['Kazanma Oranı', (s.tp + s.sl) ? `%${s.win_rate}` : '—', `${s.tp || 0} TP / ${s.sl || 0} SL / ${s.be || 0} BE`, 'var(--b)'],
@@ -216,8 +217,9 @@ async function loadData() {
     const res = await fetch('./data.json?t=' + Date.now());
     DATA = await res.json();
     const r = DATA.rules || {};
+    const beTxt = Number(r.be_r || 0) > 0 ? `+${r.be_r}R BE` : 'BE Kapalı';
     document.getElementById('meta').textContent =
-      `Son güncelleme: ${DATA.updated_at} · 1R = $${r.risk_usd} · ${r.rr}R TP · SL %${r.sl_min}–%${r.sl_max} · +${r.be_r}R BE`;
+      `v3 Canlı · Son güncelleme: ${DATA.updated_at} · 1R = $${r.risk_usd} · ${r.rr}R TP · SL %${r.sl_min}–%${r.sl_max} · ${beTxt}`;
     renderKPIs();
     renderChart();
     renderTable();
@@ -231,3 +233,4 @@ setInterval(loadData, 60000);
 </script>
 </body>
 </html>
+
