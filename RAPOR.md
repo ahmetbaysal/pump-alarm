@@ -1,6 +1,6 @@
 # v3 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 17:24 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,879` · 1G EMA200 `$70,660` · Min Hacim `3x`)
+> **Son Güncelleme:** 14.12.2026 17:29 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,879` · 1G EMA200 `$70,660` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet (Kanal A vs Kanal B)
 
@@ -37,12 +37,13 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 6 | **WET** | 12-14 16:38 | BayatTepe(-%2.1), KırmızıMum | 68.6x | 0.03451 → 0.03606 | +4.5% | -1.7% / +4.9% | ⏳ İzleniyor |
-| 5 | **PROMPT** | 12-14 15:38 | Hacim24s(0.9x<1.5x) | 4.6x | 0.00888 → 0.00881 | -0.8% | -3.8% / +2.4% | ✅ Haklı Eleme |
-| 4 | **VINE** | 12-14 15:13 | Fitil(%61) | 15.3x | 0.007328 → 0.006831 | -6.8% | -8.2% / +0.0% | ✅ Haklı Eleme |
-| 3 | **CITY** | 12-14 14:43 | Düşük24sVol, BoşTahta | 12.3x | 0.1991 → 0.1924 | -3.4% | -5.9% / +0.0% | ✅ Haklı Eleme |
-| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01273 | -3.8% | -4.2% / +10.1% | ⚠️ Kaçan Fırsat |
-| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03599 | +3.4% | -2.2% / +6.5% | ✅ Haklı Eleme |
+| 7 | **ACT** | 12-14 17:29 | BayatTepe(-%3.6) | 19.7x | 0.010383 → 0.010383 | +0.0% | +0.0% / +0.0% | ⏳ İzleniyor |
+| 6 | **WET** | 12-14 16:38 | BayatTepe(-%2.1), KırmızıMum | 68.6x | 0.03451 → 0.036 | +4.3% | -1.7% / +4.9% | ⏳ İzleniyor |
+| 5 | **PROMPT** | 12-14 15:38 | Hacim24s(0.9x<1.5x) | 4.6x | 0.00888 → 0.00891 | +0.3% | -3.8% / +2.4% | ✅ Haklı Eleme |
+| 4 | **VINE** | 12-14 15:13 | Fitil(%61) | 15.3x | 0.007328 → 0.006805 | -7.1% | -8.2% / +0.0% | ✅ Haklı Eleme |
+| 3 | **CITY** | 12-14 14:43 | Düşük24sVol, BoşTahta | 12.3x | 0.1991 → 0.1923 | -3.4% | -5.9% / +0.0% | ✅ Haklı Eleme |
+| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01269 | -4.1% | -4.2% / +10.1% | ⚠️ Kaçan Fırsat |
+| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03615 | +3.8% | -2.2% / +6.5% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
