@@ -1,5 +1,5 @@
 {
-  "updated_at": "14.12.2026 03:03 TSİ",
+  "updated_at": "14.12.2026 03:08 TSİ",
   "today": "2026-12-14",
   "rules": {
     "risk_usd": 20.0,
@@ -10,41 +10,52 @@
     "fee_pct": 0.0
   },
   "safety": {
-    "open_count": 1,
+    "open_count": 0,
     "max_open": 5,
-    "today_pnl_r": 0.0,
+    "today_pnl_r": 2.5,
     "daily_max_loss_r": -3.0,
     "circuit_tripped": false
   },
   "summary": {
     "total": 1,
-    "closed": 0,
-    "open": 1,
-    "tp": 0,
+    "closed": 1,
+    "open": 0,
+    "tp": 1,
     "sl": 0,
     "be": 0,
-    "win_rate": 0.0,
-    "realized": 0,
-    "realized_r": 0,
-    "unrealized": 0.0,
-    "unrealized_r": 0.0,
-    "net_total": 0.0,
-    "net_total_r": 0.0
+    "win_rate": 100.0,
+    "realized": 49.96,
+    "realized_r": 2.5,
+    "unrealized": 0,
+    "unrealized_r": 0,
+    "net_total": 49.96,
+    "net_total_r": 2.5
   },
-  "equity_curve": [],
+  "equity_curve": [
+    {
+      "id": 1,
+      "coin": "KAIA",
+      "status": "TP",
+      "closed_at": "2026-12-14 03:07",
+      "pnl_usd": 49.96,
+      "pnl_r": 2.5,
+      "cum_usd": 49.96,
+      "cum_r": 2.5
+    }
+  ],
   "today_trades": [
     {
       "id": 1,
       "sym": "KAIA-USDT",
       "coin": "KAIA",
       "category": "MAJORS - LAYER 1",
-      "status": "OPEN",
+      "status": "TP",
       "opened_ts": 1797206623641,
       "opened_at": "2026-12-14 03:03",
       "opened_candle_ts": 1797206580000,
       "last_checked_candle_ts": 1797206580000,
-      "closed_ts": null,
-      "closed_at": "",
+      "closed_ts": 1797206820000,
+      "closed_at": "2026-12-14 03:07",
       "size_usd": 816.33,
       "risk_usd": 20.0,
       "sl_pct": 2.45,
@@ -53,14 +64,14 @@
       "tp_price": 0.029013208,
       "sl_price": 0.02667017,
       "be_trigger_price": 0.028143796000000002,
-      "be_active": false,
+      "be_active": true,
       "fee_pct": 0.0,
-      "exit_price": null,
-      "last_price": 0.02734,
-      "max_price": 0.02734,
+      "exit_price": 0.029013208,
+      "last_price": 0.029013208,
+      "max_price": 0.0292,
       "min_price": 0.02734,
-      "pnl_usd": 0.0,
-      "pnl_pct": 0.0,
+      "pnl_usd": 49.96,
+      "pnl_pct": 6.12,
       "unrealized_pnl_usd": 0.0,
       "alert_rise_pct": 5.85,
       "vol15": 32244.9,
@@ -71,20 +82,20 @@
       "ofi": 0.04,
       "ask_wall_ratio": 0.93,
       "taker_buy_pct": 56.9,
-      "last_or_exit": 0.02734,
-      "calc_usd": 0.0,
-      "calc_r": 0.0
+      "last_or_exit": 0.029013208,
+      "calc_usd": 49.96,
+      "calc_r": 2.5
     }
   ],
   "daily": [
     {
       "date": "2026-12-14",
       "opened": 1,
-      "tp": 0,
+      "tp": 1,
       "sl": 0,
       "be": 0,
-      "pnl": 0.0,
-      "pnl_r": 0.0
+      "pnl": 49.96,
+      "pnl_r": 2.5
     }
   ],
   "trades": [
@@ -93,13 +104,13 @@
       "sym": "KAIA-USDT",
       "coin": "KAIA",
       "category": "MAJORS - LAYER 1",
-      "status": "OPEN",
+      "status": "TP",
       "opened_ts": 1797206623641,
       "opened_at": "2026-12-14 03:03",
       "opened_candle_ts": 1797206580000,
       "last_checked_candle_ts": 1797206580000,
-      "closed_ts": null,
-      "closed_at": "",
+      "closed_ts": 1797206820000,
+      "closed_at": "2026-12-14 03:07",
       "size_usd": 816.33,
       "risk_usd": 20.0,
       "sl_pct": 2.45,
@@ -108,14 +119,14 @@
       "tp_price": 0.029013208,
       "sl_price": 0.02667017,
       "be_trigger_price": 0.028143796000000002,
-      "be_active": false,
+      "be_active": true,
       "fee_pct": 0.0,
-      "exit_price": null,
-      "last_price": 0.02734,
-      "max_price": 0.02734,
+      "exit_price": 0.029013208,
+      "last_price": 0.029013208,
+      "max_price": 0.0292,
       "min_price": 0.02734,
-      "pnl_usd": 0.0,
-      "pnl_pct": 0.0,
+      "pnl_usd": 49.96,
+      "pnl_pct": 6.12,
       "unrealized_pnl_usd": 0.0,
       "alert_rise_pct": 5.85,
       "vol15": 32244.9,
@@ -126,9 +137,9 @@
       "ofi": 0.04,
       "ask_wall_ratio": 0.93,
       "taker_buy_pct": 56.9,
-      "last_or_exit": 0.02734,
-      "calc_usd": 0.0,
-      "calc_r": 0.0
+      "last_or_exit": 0.029013208,
+      "calc_usd": 49.96,
+      "calc_r": 2.5
     }
   ],
   "fake_pumps": [
@@ -151,12 +162,12 @@
       "spread_pct": 0.17,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.52,
-      "last_price": 0.01039,
-      "change_pct": -9.97,
+      "last_price": 0.00969,
+      "change_pct": -16.03,
       "max_pct": 0.52,
-      "min_pct": -9.97,
+      "min_pct": -16.03,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 03:03"
+      "updated_at": "2026-12-14 03:08"
     }
   ],
   "blocked": [
