@@ -1,6 +1,6 @@
 # v2 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 08:09 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 08:14 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
 
 ## 1 Bakışta Özet
 
@@ -42,12 +42,12 @@ _Şu anda açık pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 6 | **PROMPT** | 12-14 06:23 | HacimMed(1.3x<1.5x), Hacim24s(0.9x<1.5x) | 1.3x | 0.01066 → 0.00936 | -12.2% | -13.7% / +0.0% | ✅ Haklı Eleme |
-| 5 | **PROMPT** | 12-14 04:58 | HacimMed(1.0x<1.5x), Hacim24s(1.2x<1.5x), BayatTepe(-%6.5), KırmızıMum | 1.0x | 0.01059 → 0.00936 | -11.6% | -13.1% / +4.4% | ✅ Haklı Eleme |
+| 6 | **PROMPT** | 12-14 06:23 | HacimMed(1.3x<1.5x), Hacim24s(0.9x<1.5x) | 1.3x | 0.01066 → 0.00937 | -12.1% | -13.7% / +0.0% | ✅ Haklı Eleme |
+| 5 | **PROMPT** | 12-14 04:58 | HacimMed(1.0x<1.5x), Hacim24s(1.2x<1.5x), BayatTepe(-%6.5), KırmızıMum | 1.0x | 0.01059 → 0.00937 | -11.5% | -13.1% / +4.4% | ✅ Haklı Eleme |
 | 4 | **GMT** | 12-14 04:03 | BayatTepe(-%4.1), KırmızıMum | 32.7x | 0.004482 → 0.00446 | -0.5% | -1.9% / +5.0% | ⚠️ Kaçan Fırsat |
-| 3 | **PROMPT** | 12-14 03:58 | HacimMed(0.8x<1.5x), Hacim24s(0.6x<1.5x) | 0.8x | 0.01002 → 0.00936 | -6.6% | -8.2% / +12.0% | ⚠️ Kaçan Fırsat |
-| 2 | **DATA** | 12-14 03:13 | SatışDuvarı(4.7x) | 2.2x | 0.06742 → 0.06117 | -9.3% | -10.4% / +2.8% | ✅ Haklı Eleme |
-| 1 | **PROMPT** | 12-14 01:13 | HacimMed(0.9x<1.5x), Hacim24s(1.1x<1.5x), KırmızıMum | 0.9x | 0.01154 → 0.00936 | -18.9% | -20.3% / +0.5% | ✅ Haklı Eleme |
+| 3 | **PROMPT** | 12-14 03:58 | HacimMed(0.8x<1.5x), Hacim24s(0.6x<1.5x) | 0.8x | 0.01002 → 0.00937 | -6.5% | -8.2% / +12.0% | ⚠️ Kaçan Fırsat |
+| 2 | **DATA** | 12-14 03:13 | SatışDuvarı(4.7x) | 2.2x | 0.06742 → 0.06149 | -8.8% | -10.4% / +2.8% | ✅ Haklı Eleme |
+| 1 | **PROMPT** | 12-14 01:13 | HacimMed(0.9x<1.5x), Hacim24s(1.1x<1.5x), KırmızıMum | 0.9x | 0.01154 → 0.00937 | -18.8% | -20.3% / +0.5% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
