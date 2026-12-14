@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 23:50 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$46,622` · 1G EMA200 `$70,521` · Min Hacim `3x`)
+> **Son Güncelleme:** 14.12.2026 23:55 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$46,622` · 1G EMA200 `$70,521` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet
 
@@ -33,7 +33,7 @@ _Henüz kapanan işlem yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 1 | **STRK** | 12-14 21:15 | KırmızıMum | 12.6x | 0.04272 → 0.04001 | -6.3% | -6.3% / +0.4% | ✅ Haklı Eleme |
+| 1 | **STRK** | 12-14 21:15 | KırmızıMum | 12.6x | 0.04272 → 0.04039 | -5.5% | -6.3% / +0.4% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
