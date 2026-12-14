@@ -1,4 +1,44 @@
 {
-  "next_id": 1,
-  "trades": []
+  "next_id": 2,
+  "trades": [
+    {
+      "id": 1,
+      "sym": "KAIA-USDT",
+      "coin": "KAIA",
+      "category": "MAJORS - LAYER 1",
+      "status": "OPEN",
+      "opened_ts": 1797206623641,
+      "opened_at": "2026-12-14 03:03",
+      "opened_candle_ts": 1797206580000,
+      "last_checked_candle_ts": 1797206580000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 816.33,
+      "risk_usd": 20.0,
+      "sl_pct": 2.45,
+      "tp_pct": 6.12,
+      "entry_price": 0.02734,
+      "tp_price": 0.029013208,
+      "sl_price": 0.02667017,
+      "be_trigger_price": 0.028143796000000002,
+      "be_active": false,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.02734,
+      "max_price": 0.02734,
+      "min_price": 0.02734,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 5.85,
+      "vol15": 32244.9,
+      "med15": 3825.4,
+      "vol_med_x": 8.43,
+      "spread_pct": 0.367,
+      "wick_pct": 13.3,
+      "ofi": 0.04,
+      "ask_wall_ratio": 0.93,
+      "taker_buy_pct": 56.9
+    }
+  ]
 }
