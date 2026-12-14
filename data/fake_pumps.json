@@ -19,12 +19,12 @@
       "spread_pct": 0.11,
       "wick_pct": 22.2,
       "drop_from_peak_pct": 2.03,
-      "last_price": 0.03561,
-      "change_pct": 2.27,
+      "last_price": 0.03539,
+      "change_pct": 1.64,
       "max_pct": 6.52,
       "min_pct": -2.21,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 16:08"
+      "updated_at": "2026-12-14 16:13"
     },
     {
       "id": 2,
@@ -44,12 +44,12 @@
       "spread_pct": 0.15,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.0,
-      "last_price": 0.01349,
-      "change_pct": 1.97,
+      "last_price": 0.01342,
+      "change_pct": 1.44,
       "max_pct": 10.13,
       "min_pct": -3.25,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-14 16:08"
+      "updated_at": "2026-12-14 16:13"
     },
     {
       "id": 3,
@@ -69,12 +69,12 @@
       "spread_pct": 0.5,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.1919,
-      "change_pct": -3.62,
+      "last_price": 0.1897,
+      "change_pct": -4.72,
       "max_pct": 0.0,
       "min_pct": -5.93,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 16:08"
+      "updated_at": "2026-12-14 16:13"
     },
     {
       "id": 4,
@@ -93,12 +93,12 @@
       "spread_pct": 0.51,
       "wick_pct": 60.9,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.006806,
-      "change_pct": -7.12,
+      "last_price": 0.006833,
+      "change_pct": -6.75,
       "max_pct": 0.0,
       "min_pct": -7.12,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 16:08"
+      "updated_at": "2026-12-14 16:13"
     },
     {
       "id": 5,
@@ -117,12 +117,12 @@
       "spread_pct": 0.68,
       "wick_pct": 33.3,
       "drop_from_peak_pct": 1.0,
-      "last_price": 0.00868,
-      "change_pct": -2.25,
+      "last_price": 0.00879,
+      "change_pct": -1.01,
       "max_pct": 0.0,
       "min_pct": -3.83,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 16:08"
+      "updated_at": "2026-12-14 16:13"
     }
   ]
 }
