@@ -1,5 +1,5 @@
 {
-  "updated_at": "14.12.2026 12:03 TSİ",
+  "updated_at": "14.12.2026 12:08 TSİ",
   "today": "2026-12-14",
   "rules": {
     "risk_usd": 20.0,
@@ -195,12 +195,12 @@
       "spread_pct": 0.15,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.0,
-      "last_price": 0.01385,
-      "change_pct": 4.69,
-      "max_pct": 4.69,
+      "last_price": 0.01404,
+      "change_pct": 6.12,
+      "max_pct": 6.12,
       "min_pct": 0.0,
-      "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-14 12:03"
+      "verdict": "⚠️ Kaçan Fırsat",
+      "updated_at": "2026-12-14 12:08"
     },
     {
       "id": 1,
@@ -220,12 +220,12 @@
       "spread_pct": 0.11,
       "wick_pct": 22.2,
       "drop_from_peak_pct": 2.03,
-      "last_price": 0.03548,
-      "change_pct": 1.9,
+      "last_price": 0.03539,
+      "change_pct": 1.64,
       "max_pct": 6.52,
       "min_pct": -2.21,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 12:03"
+      "updated_at": "2026-12-14 12:08"
     }
   ],
   "blocked": [
