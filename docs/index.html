@@ -37,6 +37,8 @@
   .b-SL{background:rgba(248,81,73,.15);color:var(--r)}
   .b-BE{background:rgba(88,166,255,.15);color:var(--b)}
   .b-OPEN{background:rgba(210,153,34,.15);color:var(--y)}
+  .b-PENDING{background:rgba(163,113,247,.16);color:#a371f7}
+  .b-EXPIRED{background:rgba(139,148,158,.15);color:var(--mut)}
   .pos{color:var(--g);font-weight:700}.neg{color:var(--r);font-weight:700}.neu{color:var(--mut)}
   .empty{text-align:center;color:var(--mut);padding:24px 10px;font-size:13px}
   svg{width:100%;height:auto;display:block}
@@ -64,6 +66,8 @@
     <div class="box-head">
       <h2 class="box-title">Kümülatif Kâr / Zarar Eğrisi</h2>
       <div class="actions">
+        <button class="btn active" id="chA" onclick="setChan('A')">Kanal A (Mom)</button>
+        <button class="btn" id="chB" onclick="setChan('B')">Kanal B (Fib 0.5)</button>
         <button class="btn active" id="modeR" onclick="setMode('r')">R Cinsinden</button>
         <button class="btn" id="modeUSD" onclick="setMode('usd')">Dolar ($)</button>
       </div>
@@ -78,6 +82,11 @@
       <button class="btn" data-tab="daily" onclick="setTab('daily',this)">Günlük Özet</button>
       <button class="btn" data-tab="fake" onclick="setTab('fake',this)">Fake Pump Takibi</button>
       <button class="btn" data-tab="blocked" onclick="setTab('blocked',this)">Delist / Engelli</button>
+      <select class="btn" id="chanFilter" onchange="renderTable()">
+        <option value="ALL">Kanal: Tümü</option>
+        <option value="A">Kanal A (Momentum)</option>
+        <option value="B">Kanal B (Pullback Fib)</option>
+      </select>
       <input class="search" id="q" placeholder="Coin ara (örn. VINE, JOE)..." oninput="renderTable()">
     </div>
     <div class="tbl-wrap" id="tbl"></div>
@@ -85,7 +94,7 @@
 </div>
 
 <script>
-let DATA = null, MODE = 'r', TAB = 'today';
+let DATA = null, MODE = 'r', CHAN = 'A', TAB = 'today';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fmtUSD = v => (v >= 0 ? '+$' : '-$') + Math.abs(Number(v || 0)).toFixed(2);
@@ -100,6 +109,13 @@ function setMode(m) {
   renderChart();
 }
 
+function setChan(c) {
+  CHAN = c;
+  document.getElementById('chA').classList.toggle('active', c === 'A');
+  document.getElementById('chB').classList.toggle('active', c === 'B');
+  renderChart();
+}
+
 function setTab(t, btn) {
   TAB = t;
   document.querySelectorAll('.tabs .btn').forEach(b => b.classList.remove('active'));
@@ -108,13 +124,15 @@ function setTab(t, btn) {
 }
 
 function renderKPIs() {
-  const s = DATA.summary || {}, sf = DATA.safety || {}, r = DATA.rules || {};
+  const s = DATA.summary || {}, sb = DATA.summary_b || {}, sf = DATA.safety || {}, mc = DATA.macro || {};
   const tripped = sf.circuit_tripped ? 'FRENLENDİ ⛔' : 'Aktif ✅';
+  const macVal = mc.regime ? `${mc.regime} (${mc.req_vol_med_x || 1.5}x)` : '—';
+  const macSub = mc.btc_price ? `BTC $${Number(mc.btc_price).toLocaleString()} · 1G EMA200 $${Number(mc.ema200_1d || 0).toLocaleString()}` : 'Makro rejim bekleniyor';
   const cards = [
-    ['Toplam Net (R / $)', `${fmtR(s.net_total_r)}`, `${fmtUSD(s.net_total)} · Gerçekleşen ${fmtR(s.realized_r)}`, s.net_total >= 0 ? 'var(--g)' : 'var(--r)'],
-    ['Kazanma Oranı', (s.tp + s.sl) ? `%${s.win_rate}` : '—', `${s.tp || 0} TP / ${s.sl || 0} SL / ${s.be || 0} BE`, 'var(--b)'],
-    ['Açık Pozisyon', `${s.open || 0} / ${sf.max_open || 5}`, `Anlık: ${fmtR(s.unrealized_r)} (${fmtUSD(s.unrealized)})`, 'var(--y)'],
-    ['Bugün Gerçekleşen', `${fmtR(sf.today_pnl_r || 0)}`, `Günlük Fren: ${sf.daily_max_loss_r ?? -3}R (${tripped})`, (sf.today_pnl_r || 0) >= 0 ? 'var(--g)' : 'var(--r)'],
+    ['Kanal A Net (Momentum)', `${fmtR(s.net_total_r)}`, `${fmtUSD(s.net_total)} · ${s.tp || 0} TP / ${s.sl || 0} SL`, s.net_total >= 0 ? 'var(--g)' : 'var(--r)'],
+    ['Kanal B Net (Fib 0.5)', `${fmtR(sb.net_total_r || 0)}`, `${fmtUSD(sb.net_total || 0)} · ${sb.tp || 0} TP / ${sb.sl || 0} SL · ${sb.pending || 0} bekler`, (sb.net_total || 0) >= 0 ? 'var(--g)' : 'var(--r)'],
+    ['BTC Makro Rejimi', macVal, macSub, mc.regime === 'AYI' ? 'var(--r)' : (mc.regime === 'BOĞA' ? 'var(--g)' : 'var(--y)')],
+    ['Açık / Fren (Kanal A)', `${s.open || 0} / ${sf.max_open || 5}`, `Bugün: ${fmtR(sf.today_pnl_r || 0)} · ${tripped}`, 'var(--y)'],
     ['Fake Pump Filtresi', `${(DATA.fake_pumps || []).length} kayıt`, `${(DATA.blocked || []).length} delist/haber engelli`, 'var(--tx)'],
   ];
   document.getElementById('kpis').innerHTML = cards.map(([l,v,sub,c]) =>
@@ -123,10 +141,10 @@ function renderKPIs() {
 }
 
 function renderChart() {
-  const curve = DATA.equity_curve || [];
+  const curve = (CHAN === 'B' ? DATA.equity_curve_b : DATA.equity_curve) || [];
   const el = document.getElementById('chart');
   if (!curve.length) {
-    el.innerHTML = `<div class="empty">Henüz kapanan işlem yok — ilk işlem kapandığında kümülatif ${MODE === 'r' ? 'R' : '$'} eğrisi burada çizilecek.</div>`;
+    el.innerHTML = `<div class="empty">Kanal ${CHAN} için henüz kapanan işlem yok — ilk işlem kapandığında kümülatif ${MODE === 'r' ? 'R' : '$'} eğrisi burada çizilecek.</div>`;
     return;
   }
   const W = 900, H = 250, pl = 64, pr = 26, pt = 22, pb = 34, pw = W - pl - pr, ph = H - pt - pb;
@@ -167,21 +185,24 @@ function renderChart() {
 
 function renderTable() {
   const q = (document.getElementById('q').value || '').trim().toUpperCase();
+  const chF = (document.getElementById('chanFilter') || {}).value || 'ALL';
   const el = document.getElementById('tbl');
   const match = x => !q || (x.coin || '').toUpperCase().includes(q) || (x.sym || '').toUpperCase().includes(q);
+  const matchCh = x => chF === 'ALL' || (x.channel || 'A') === chF;
 
   if (TAB === 'today' || TAB === 'all') {
-    const rows = (TAB === 'today' ? (DATA.today_trades || []) : (DATA.trades || [])).filter(match);
+    const rows = (TAB === 'today' ? (DATA.today_trades || []) : (DATA.trades || [])).filter(x => match(x) && matchCh(x));
     if (!rows.length) { el.innerHTML = '<div class="empty">Kayıtlı işlem bulunamadı.</div>'; return; }
     el.innerHTML = `<table><thead><tr>
-      <th>#</th><th>Coin</th><th>Durum</th><th>Açılış</th><th class="num">Pozisyon</th>
-      <th class="num">Giriş</th><th class="num">TP Hedef</th><th class="num">SL Stop</th><th class="num">Son / Çıkış</th>
-      <th class="num">Hacim / OFI</th><th class="num">K/Z (R)</th><th class="num">K/Z ($)</th>
+      <th>#</th><th>Kanal</th><th>Coin</th><th>Durum</th><th>Saat</th><th class="num">Pozisyon</th>
+      <th class="num">Giriş / Limit</th><th class="num">TP Hedef</th><th class="num">SL Stop</th><th class="num">Son / Çıkış</th>
+      <th class="num">Hacim / OFI / Taker</th><th class="num">K/Z (R)</th><th class="num">K/Z ($)</th>
     </tr></thead><tbody>${rows.map(t => {
       const slTxt = t.be_active ? `${fmtPx(t.entry_price)} (BE)` : fmtPx(t.sl_price);
+      const chTxt = (t.channel || 'A') === 'B' ? 'B · Fib0.5' : 'A · Mom';
       const micro = [t.vol_med_x ? `${t.vol_med_x}x` : '', t.ofi != null ? `OFI:${t.ofi}` : '', t.taker_buy_pct != null ? `T:%${t.taker_buy_pct}` : ''].filter(Boolean).join(' · ');
       return `<tr>
-        <td>${t.id}</td><td><strong>${esc(t.coin)}</strong></td>
+        <td>${t.id}</td><td>${chTxt}</td><td><strong>${esc(t.coin)}</strong></td>
         <td><span class="badge b-${esc(t.status)}">${esc(t.status)}</span></td>
         <td>${esc(TAB==='today' ? (t.opened_at||'').slice(11) : t.opened_at)}</td>
         <td class="num">$${Number(t.size_usd||0).toFixed(0)}</td>
@@ -218,8 +239,9 @@ async function loadData() {
     DATA = await res.json();
     const r = DATA.rules || {};
     const beTxt = Number(r.be_r || 0) > 0 ? `+${r.be_r}R BE` : 'BE Kapalı';
+    const feeTxt = Number(r.fee_pct || 0) > 0 ? ` · Kom. %${r.fee_pct}/yön` : '';
     document.getElementById('meta').textContent =
-      `v3 Canlı · Son güncelleme: ${DATA.updated_at} · 1R = $${r.risk_usd} · ${r.rr}R TP · SL %${r.sl_min}–%${r.sl_max} · ${beTxt}`;
+      `v3 Canlı · Son güncelleme: ${DATA.updated_at} · 1R = $${r.risk_usd} · ${r.rr}R TP · SL %${r.sl_min}–%${r.sl_max} · ${beTxt}${feeTxt}`;
     renderKPIs();
     renderChart();
     renderTable();

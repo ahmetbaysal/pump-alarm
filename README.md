@@ -18,11 +18,13 @@
 - **Tahta Sağlığı:** Alış-satış makası (`spread <= %1.0`), minimum 24s hacim (`>=$50K`) ve minimum 15dk hacim (`>=$1K`).
 - **Mum Kalitesi (Fake Pump Filtresi):** Giriş mumunun yeşil (`close >= open`) ve üst fitilinin **`<= %55`** olmasına.
 - **Delist & Kötü Haber:** OKX `instruments` (`expTime` / `state != live`) ve OKX resmi duyurularında delist, durdurma veya hack uyarısı olup olmadığına.
-- **BTC Piyasa Rejimi:** Bitcoin son 15 dakikada **`-%1.5`** veya daha fazla düşüyorsa altcoin long sinyallerini bekletir.
+- **BTC Piyasa & Makro Rejimi:** Bitcoin son 15 dakikada **`-%1.5`** düşerse altcoin sinyallerini durdurur. Ayrıca **BTC `1G EMA200` ve `4S EMA50`** makro trendine bakar: BTC ayı trendindeyken (`AYI`) minimum medyan hacim şartını otomatik **`3.0x`** (`TOPARLANMA`'da `2.25x`, `BOĞA`'da `1.5x`) seviyesine çıkarır.
 - **12 Saat Cooldown:** Bir coin sisteme takıldığı andan itibaren **12 saat (`720 dk`)** boyunca aynı pariteye tekrar işlem açmaz.
-- **OKX Emir Defteri & Taker Akışı:** Sadece aday çıkan coinlerde top-20 emir defterine bakar: **`OFI >= 0.0`** (alış baskısı en az satış kadar güçlü olmalı) şartını arar ve **`4x`** üzeri satış duvarı varsa satıcı baskın fake pump olarak eler; **OFI** ve **Taker Alış %** bilgisini mesaja ve web paneline ekler.
-- **Portföy Güvenlik Frenleri:** Aynı anda en fazla **5 açık işlem** (`MAX_OPEN_TRADES=5`) ve günde **`-3R` (`-$60`) kayıp freni** (`DAILY_MAX_LOSS_R=-3`).
-- **Dinamik R:R Yönetimi (Seçenek B):** Risk sabit **`1R = $20`**, hedef **`2.5R (+$50)`**. Stop son 15 dk dibine göre **`%2.0–%2.5`** arasında belirlenir (`$800–$1,000` pozisyon). **Başabaş (`BE`) varsayılan kapalıdır (`SIM_BE_R=0`)** — temiz filtreli sinyallerde erken BE kârlı rallileri kestiği için devre dışı bırakılmıştır.
+- **OKX Emir Defteri & Taker Akışı:** Aday coinlerde top-20 emir defterinde **`OFI >= 0.0`**, satış duvarı **`<= 4x`** ve gerçekleşen 5m **Taker Alış `>= %50`** şartlarını birlikte arar (pasif alış duvarına satış boşaltılan tuzakları eler).
+- **Portföy Güvenlik Frenleri:** Kanal başına en fazla **5 açık/bekleyen işlem** (`MAX_OPEN_TRADES=5`) ve Kanal A için günde **`-3R` (`-$60`) kayıp freni** (`DAILY_MAX_LOSS_R=-3`).
+- **Paralel A/B Simülasyon Kanalları & Gerçekçi Komisyon (`%0.1/yön`):** Her kaliteli sinyalde **`%0.1` alış + `%0.1` satış komisyonuyla** (`SIM_FEE_PCT=0.1`) iki strateji paralel yarışır:
+  - **Kanal A (Momentum):** Anlık fiyattan girer, `%2.0–%2.5` dinamik SL / `2.5R` TP (`BE kapalı`).
+  - **Kanal B (Pullback Fib 0.5):** Son 15 dk bacağının **`0.5` Fibonacci geri çekilmesine** 60 dk geçerli limit alış koyar, çekilmede dolarsa `%2.0–%3.5` swing low stoplu `2.5R` TP kovalar.
 
 ### Neye Bakmaz?
 - **Gerçek Emir Atmaz:** Borsa API anahtarı istemez, yalnızca simülasyon ve Telegram alarmı üretir.
@@ -39,9 +41,9 @@
 |---|---|
 | **Coin eklemek / çıkarmak** | [`coins.txt`](coins.txt) dosyasını düzenleyip `main` dalına commit at; workflow otomatik yeniden başlar. |
 | **Artış oranı / pencere / cooldown** | **Settings → Secrets and variables → Actions → Variables**: `THRESHOLD_PCT` (`5`), `WINDOW_MINUTES` (`15`), `COOLDOWN_MINUTES` (`720` = 12 saat). |
-| **R:R ve dinamik stop ayarları** | **Variables**: `SIM_RISK_USD` (`20`), `SIM_RR` (`2.5`), `SIM_SL_MIN` (`2.0`), `SIM_SL_MAX` (`2.5`), `SIM_BE_R` (`0` = kapalı; açmak için örn. `1.2`), `SIM_FEE_PCT` (`0`). |
-| **Medyan & 24s hacim & fake pump eşikleri** | **Variables**: `MIN_VOL_MEDIAN_MULT` (`1.5`), `MIN_VOL_24H_MULT` (`1.5`), `MAX_SPREAD_PCT` (`1.0`), `MAX_WICK_PCT` (`55`), `MAX_DROP_PEAK_PCT` (`1.5`), `BTC_MAX_DROP_15M` (`-1.5`). |
-| **Portföy frenleri & emir defteri** | **Variables**: `MAX_OPEN_TRADES` (`5`), `DAILY_MAX_LOSS_R` (`-3.0`), `MAX_ASK_WALL_RATIO` (`4.0`), `MIN_OFI` (`0.0`). |
+| **R:R, komisyon ve Kanal B ayarları** | **Variables**: `SIM_RISK_USD` (`20`), `SIM_RR` (`2.5`), `SIM_SL_MIN` (`2.0`), `SIM_SL_MAX` (`2.5`), `SIM_BE_R` (`0`), `SIM_FEE_PCT` (`0.1`), `ENABLE_PULLBACK_B` (`1`), `PB_FIB_LEVEL` (`0.5`), `PB_SL_MAX` (`3.5`), `PB_EXPIRE_MIN` (`60`). |
+| **Hacim, makro rejim & fake pump eşikleri** | **Variables**: `MIN_VOL_MEDIAN_MULT` (`1.5`), `BEAR_VOL_MULT` (`3.0`), `BTC_MACRO_FILTER` (`1`), `MIN_VOL_24H_MULT` (`1.5`), `MAX_SPREAD_PCT` (`1.0`), `MAX_WICK_PCT` (`55`), `MAX_DROP_PEAK_PCT` (`1.5`), `BTC_MAX_DROP_15M` (`-1.5`). |
+| **Portföy frenleri & emir defteri/taker** | **Variables**: `MAX_OPEN_TRADES` (`5`), `DAILY_MAX_LOSS_R` (`-3.0`), `MAX_ASK_WALL_RATIO` (`4.0`), `MIN_OFI` (`0.0`), `MIN_TAKER_BUY_PCT` (`50.0`). |
 | **Sabah raporu saati** *(varsayılan 09:00 TSİ)* | **Variables**: `HEARTBEAT_HOUR` (`9`, kapatmak için `-1`). |
 | **Telegram bot token veya Chat ID** | **Secrets**: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. |
 | **Alarmı durdurmak / başlatmak** | **Actions → Pump Alarmi → `···` → Disable workflow** (ve çalışan işi **Cancel** et). Başlatmak için **Enable → Run workflow**. |
