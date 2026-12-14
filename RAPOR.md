@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 15.12.2026 00:30 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$46,432` · 1G EMA200 `$70,519` · Min Hacim `3x`)
+> **Son Güncelleme:** 15.12.2026 00:35 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$46,441` · 1G EMA200 `$70,519` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet
 
@@ -33,8 +33,8 @@ _Henüz kapanan işlem yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 2 | **ARG** | 12-15 00:30 | Spread(%1.0), Düşük24sVol(<$300K) | 9.0x | 0.07261 → 0.07261 | +0.0% | +0.0% / +0.0% | ⏳ İzleniyor |
-| 1 | **STRK** | 12-14 21:15 | KırmızıMum | 12.6x | 0.04272 → 0.04074 | -4.6% | -6.3% / +0.4% | ✅ Haklı Eleme |
+| 2 | **ARG** | 12-15 00:30 | Spread(%1.0), Düşük24sVol(<$300K) | 9.0x | 0.07261 → 0.07268 | +0.1% | +0.0% / +0.1% | ⏳ İzleniyor |
+| 1 | **STRK** | 12-14 21:15 | KırmızıMum | 12.6x | 0.04272 → 0.04109 | -3.8% | -6.3% / +0.4% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
