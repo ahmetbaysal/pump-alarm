@@ -1,6 +1,6 @@
 # v2 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 04:08 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 04:13 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
 
 ## 1 Bakışta Özet
 
@@ -34,14 +34,14 @@ _Şu anda açık pozisyon yok._
 | 2 | **DATA** | 🔴 SL | 2.1x | 12-14 03:18 → 12-14 03:20 | 1 dk | 0.06865 → 0.0669338 | 0.0729406 / 0.0669338 | -1.00R | **-$20.00** |
 | 1 | **KAIA** | 🟢 TP | 8.4x | 12-14 03:03 → 12-14 03:07 | 3 dk | 0.02734 → 0.0290132 | 0.0290132 / 0.0266702 | +2.50R | **+$49.96** |
 
-## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: 2 · Kaçan: 0
+## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: 2 · Kaçan: 1
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 4 | **GMT** | 12-14 04:03 | BayatTepe(-%4.1), KırmızıMum | 32.7x | 0.004482 → 0.004509 | +0.6% | +0.0% / +0.6% | ⏳ İzleniyor |
-| 3 | **PROMPT** | 12-14 03:58 | HacimMed(0.8x<1.5x), Hacim24s(0.6x<1.5x) | 0.8x | 0.01002 → 0.01019 | +1.7% | +0.0% / +1.7% | ⏳ İzleniyor |
-| 2 | **DATA** | 12-14 03:13 | SatışDuvarı(4.7x) | 2.2x | 0.06742 → 0.06744 | +0.0% | -2.5% / +2.8% | ✅ Haklı Eleme |
-| 1 | **PROMPT** | 12-14 01:13 | HacimMed(0.9x<1.5x), Hacim24s(1.1x<1.5x), KırmızıMum | 0.9x | 0.01154 → 0.01019 | -11.7% | -17.2% / +0.5% | ✅ Haklı Eleme |
+| 4 | **GMT** | 12-14 04:03 | BayatTepe(-%4.1), KırmızıMum | 32.7x | 0.004482 → 0.004522 | +0.9% | +0.0% / +0.9% | ⏳ İzleniyor |
+| 3 | **PROMPT** | 12-14 03:58 | HacimMed(0.8x<1.5x), Hacim24s(0.6x<1.5x) | 0.8x | 0.01002 → 0.0106 | +5.8% | +0.0% / +5.8% | ⚠️ Kaçan Fırsat |
+| 2 | **DATA** | 12-14 03:13 | SatışDuvarı(4.7x) | 2.2x | 0.06742 → 0.06667 | -1.1% | -2.5% / +2.8% | ✅ Haklı Eleme |
+| 1 | **PROMPT** | 12-14 01:13 | HacimMed(0.9x<1.5x), Hacim24s(1.1x<1.5x), KırmızıMum | 0.9x | 0.01154 → 0.0106 | -8.2% | -17.2% / +0.5% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
