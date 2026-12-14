@@ -1,6 +1,6 @@
 # v3 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 14:23 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,863` · 1G EMA200 `$70,660` · Min Hacim `3x`)
+> **Son Güncelleme:** 14.12.2026 14:28 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,863` · 1G EMA200 `$70,660` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet (Kanal A vs Kanal B)
 
@@ -37,8 +37,8 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01299 | -1.8% | -3.2% / +10.1% | ⚠️ Kaçan Fırsat |
-| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03505 | +0.7% | -2.2% / +6.5% | ✅ Haklı Eleme |
+| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01307 | -1.2% | -3.2% / +10.1% | ⚠️ Kaçan Fırsat |
+| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03489 | +0.2% | -2.2% / +6.5% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
