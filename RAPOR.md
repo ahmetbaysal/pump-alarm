@@ -1,6 +1,6 @@
 # v3 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 16:28 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,724` · 1G EMA200 `$70,658` · Min Hacim `3x`)
+> **Son Güncelleme:** 14.12.2026 16:33 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,940` · 1G EMA200 `$70,661` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet (Kanal A vs Kanal B)
 
@@ -37,11 +37,11 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 5 | **PROMPT** | 12-14 15:38 | Hacim24s(0.9x<1.5x) | 4.6x | 0.00888 → 0.00899 | +1.2% | -3.8% / +2.4% | ✅ Haklı Eleme |
-| 4 | **VINE** | 12-14 15:13 | Fitil(%61) | 15.3x | 0.007328 → 0.006899 | -5.8% | -7.1% / +0.0% | ✅ Haklı Eleme |
+| 5 | **PROMPT** | 12-14 15:38 | Hacim24s(0.9x<1.5x) | 4.6x | 0.00888 → 0.00892 | +0.5% | -3.8% / +2.4% | ✅ Haklı Eleme |
+| 4 | **VINE** | 12-14 15:13 | Fitil(%61) | 15.3x | 0.007328 → 0.006894 | -5.9% | -7.1% / +0.0% | ✅ Haklı Eleme |
 | 3 | **CITY** | 12-14 14:43 | Düşük24sVol, BoşTahta | 12.3x | 0.1991 → 0.1897 | -4.7% | -5.9% / +0.0% | ✅ Haklı Eleme |
-| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01362 | +3.0% | -3.2% / +10.1% | ⚠️ Kaçan Fırsat |
-| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03501 | +0.6% | -2.2% / +6.5% | ✅ Haklı Eleme |
+| 2 | **WOO** | 12-14 10:06 | BayatTepe(-%2.0), KırmızıMum | 2.2x | 0.01323 → 0.01352 | +2.2% | -3.2% / +10.1% | ⚠️ Kaçan Fırsat |
+| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03498 | +0.5% | -2.2% / +6.5% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
