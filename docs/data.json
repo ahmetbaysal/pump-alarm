@@ -1,5 +1,5 @@
 {
-  "updated_at": "14.12.2026 10:02 TSİ",
+  "updated_at": "14.12.2026 10:07 TSİ",
   "today": "2026-12-14",
   "rules": {
     "risk_usd": 20.0,
@@ -37,6 +37,31 @@
   "trades": [],
   "fake_pumps": [
     {
+      "id": 2,
+      "sym": "WOO-USDT",
+      "coin": "WOO",
+      "detected_ts": 1797232019582,
+      "detected_at": "2026-12-14 10:06",
+      "signal_price": 0.01323,
+      "rise_pct": 5.14,
+      "reasons": [
+        "BayatTepe(-%2.0)",
+        "KırmızıMum"
+      ],
+      "vol15": 10085.1,
+      "med15": 4665.4,
+      "vol_med_x": 2.16,
+      "spread_pct": 0.15,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 2.0,
+      "last_price": 0.01323,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-14 10:06"
+    },
+    {
       "id": 1,
       "sym": "CRO-USDT",
       "coin": "CRO",
@@ -54,12 +79,12 @@
       "spread_pct": 0.11,
       "wick_pct": 22.2,
       "drop_from_peak_pct": 2.03,
-      "last_price": 0.03443,
-      "change_pct": -1.12,
+      "last_price": 0.0345,
+      "change_pct": -0.92,
       "max_pct": 0.0,
       "min_pct": -2.21,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 10:01"
+      "updated_at": "2026-12-14 10:06"
     }
   ],
   "blocked": [
