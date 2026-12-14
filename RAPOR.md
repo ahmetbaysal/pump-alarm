@@ -1,6 +1,6 @@
 # v3 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 09:36 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · `OFI ≥ 0` · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 09:42 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · `OFI ≥ 0` · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
 
 ## 1 Bakışta Özet
 
@@ -28,15 +28,15 @@ _Henüz kapanan işlem yok._
 
 ## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: 0 · Kaçan: 0
 
-_Henüz fake pump filtresine takılan aday yok._
+| # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
+|---:|---|---|---|---:|---|---:|---:|---|
+| 1 | **CRO** | 12-14 09:41 | BayatTepe(-%2.0), KırmızıMum | 94.7x | 0.03482 → 0.03482 | +0.0% | +0.0% / +0.0% | ⏳ İzleniyor |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
 - **NAVX**: OKX Delist planlandı (expTime)
-- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Delist planlandı (expTime)
 - **SD**: OKX Delist planlandı (expTime)
-- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZKJ**: OKX Delist planlandı (expTime)
 
 ---
