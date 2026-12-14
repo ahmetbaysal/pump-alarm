@@ -1,5 +1,5 @@
 {
-  "updated_at": "14.12.2026 04:19 TSİ",
+  "updated_at": "14.12.2026 04:24 TSİ",
   "today": "2026-12-14",
   "rules": {
     "risk_usd": 20.0,
@@ -10,24 +10,24 @@
     "fee_pct": 0.0
   },
   "safety": {
-    "open_count": 0,
+    "open_count": 1,
     "max_open": 5,
     "today_pnl_r": 1.5,
     "daily_max_loss_r": -3.0,
     "circuit_tripped": false
   },
   "summary": {
-    "total": 2,
+    "total": 3,
     "closed": 2,
-    "open": 0,
+    "open": 1,
     "tp": 1,
     "sl": 1,
     "be": 0,
     "win_rate": 50.0,
     "realized": 29.96,
     "realized_r": 1.5,
-    "unrealized": 0,
-    "unrealized_r": 0,
+    "unrealized": 0.0,
+    "unrealized_r": 0.0,
     "net_total": 29.96,
     "net_total_r": 1.5
   },
@@ -54,6 +54,48 @@
     }
   ],
   "today_trades": [
+    {
+      "id": 3,
+      "sym": "GMT-USDT",
+      "coin": "GMT",
+      "category": "GAMING - METAVERSE - NFT",
+      "status": "OPEN",
+      "opened_ts": 1797211423643,
+      "opened_at": "2026-12-14 04:23",
+      "opened_candle_ts": 1797211380000,
+      "last_checked_candle_ts": 1797211380000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 813.01,
+      "risk_usd": 20.0,
+      "sl_pct": 2.46,
+      "tp_pct": 6.15,
+      "entry_price": 0.004684,
+      "tp_price": 0.004972066000000001,
+      "sl_price": 0.0045687736,
+      "be_trigger_price": 0.004822271679999999,
+      "be_active": false,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.004684,
+      "max_price": 0.004684,
+      "min_price": 0.004684,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 5.16,
+      "vol15": 10417.7,
+      "med15": 4262.7,
+      "vol_med_x": 2.44,
+      "spread_pct": 0.449,
+      "wick_pct": 0.0,
+      "ofi": 0.62,
+      "ask_wall_ratio": 0.23,
+      "taker_buy_pct": 67.9,
+      "last_or_exit": 0.004684,
+      "calc_usd": 0.0,
+      "calc_r": 0.0
+    },
     {
       "id": 2,
       "sym": "DATA-USDT",
@@ -142,7 +184,7 @@
   "daily": [
     {
       "date": "2026-12-14",
-      "opened": 2,
+      "opened": 3,
       "tp": 1,
       "sl": 1,
       "be": 0,
@@ -151,6 +193,48 @@
     }
   ],
   "trades": [
+    {
+      "id": 3,
+      "sym": "GMT-USDT",
+      "coin": "GMT",
+      "category": "GAMING - METAVERSE - NFT",
+      "status": "OPEN",
+      "opened_ts": 1797211423643,
+      "opened_at": "2026-12-14 04:23",
+      "opened_candle_ts": 1797211380000,
+      "last_checked_candle_ts": 1797211380000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 813.01,
+      "risk_usd": 20.0,
+      "sl_pct": 2.46,
+      "tp_pct": 6.15,
+      "entry_price": 0.004684,
+      "tp_price": 0.004972066000000001,
+      "sl_price": 0.0045687736,
+      "be_trigger_price": 0.004822271679999999,
+      "be_active": false,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.004684,
+      "max_price": 0.004684,
+      "min_price": 0.004684,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 5.16,
+      "vol15": 10417.7,
+      "med15": 4262.7,
+      "vol_med_x": 2.44,
+      "spread_pct": 0.449,
+      "wick_pct": 0.0,
+      "ofi": 0.62,
+      "ask_wall_ratio": 0.23,
+      "taker_buy_pct": 67.9,
+      "last_or_exit": 0.004684,
+      "calc_usd": 0.0,
+      "calc_r": 0.0
+    },
     {
       "id": 2,
       "sym": "DATA-USDT",
@@ -255,12 +339,12 @@
       "spread_pct": 0.47,
       "wick_pct": 12.4,
       "drop_from_peak_pct": 4.09,
-      "last_price": 0.004489,
-      "change_pct": 0.16,
-      "max_pct": 0.89,
+      "last_price": 0.004684,
+      "change_pct": 4.51,
+      "max_pct": 4.51,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-14 04:18"
+      "updated_at": "2026-12-14 04:23"
     },
     {
       "id": 3,
@@ -280,12 +364,12 @@
       "spread_pct": 0.7,
       "wick_pct": 40.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.01014,
-      "change_pct": 1.2,
+      "last_price": 0.01042,
+      "change_pct": 3.99,
       "max_pct": 5.79,
       "min_pct": 0.0,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-14 04:18"
+      "updated_at": "2026-12-14 04:23"
     },
     {
       "id": 2,
@@ -304,12 +388,12 @@
       "spread_pct": 0.25,
       "wick_pct": 4.1,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.0658,
-      "change_pct": -2.4,
+      "last_price": 0.06649,
+      "change_pct": -1.38,
       "max_pct": 2.77,
       "min_pct": -2.48,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 04:18"
+      "updated_at": "2026-12-14 04:23"
     },
     {
       "id": 1,
@@ -330,12 +414,12 @@
       "spread_pct": 0.17,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.52,
-      "last_price": 0.01014,
-      "change_pct": -12.13,
+      "last_price": 0.01042,
+      "change_pct": -9.71,
       "max_pct": 0.52,
       "min_pct": -17.24,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 04:18"
+      "updated_at": "2026-12-14 04:23"
     }
   ],
   "blocked": [

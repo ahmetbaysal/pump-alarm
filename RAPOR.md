@@ -1,12 +1,12 @@
 # v2 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 04:19 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 04:24 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · `+1.2R` Başabaş · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
 
 ## 1 Bakışta Özet
 
 | Toplam İşlem | TP / SL / BE | Başarı | Gerçekleşen (R / $) | Açık Pozisyon (R / $) | **Net Toplam (R / $)** |
 |---:|---|---:|---:|---:|---:|
-| 2 (2 kapalı, 0 açık) | 1 TP / 1 SL / 0 BE | **%50** | +1.50R / **+$29.96** | +0.00R / +$0.00 | **+1.50R / +$29.96** |
+| 3 (2 kapalı, 1 açık) | 1 TP / 1 SL / 0 BE | **%50** | +1.50R / **+$29.96** | +0.00R / +$0.00 | **+1.50R / +$29.96** |
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
 
@@ -14,6 +14,7 @@
 
 | # | Coin | Durum | Açılış (TSİ) | Giriş | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |
 |---:|---|---|---|---|---|---|---|---|---:|
+| 3 | **GMT** | 🟡 Açık | 04:23 | 0.004684 | 0.00497207 | 0.00456877 | 0.004684 | **+0.00R** | **+$0.00** |
 | 2 | **DATA** | 🔴 SL | 03:18 | 0.06865 | 0.0729406 | 0.0669338 | 0.0669338 | **-1.00R** | **-$20.00** |
 | 1 | **KAIA** | 🟢 TP | 03:03 | 0.02734 | 0.0290132 | 0.02734 (BE) | 0.0290132 | **+2.50R** | **+$49.96** |
 
@@ -21,11 +22,13 @@
 
 | Tarih | Açılan | TP | SL | BE | Günlük Net (R) | Günlük Net ($) |
 |---|---:|---:|---:|---:|---:|---:|
-| 2026-12-14 | 2 | 1 | 1 | 0 | +1.50R | +$29.96 |
+| 2026-12-14 | 3 | 1 | 1 | 0 | +1.50R | +$29.96 |
 
 ## Açık Pozisyonlar
 
-_Şu anda açık pozisyon yok._
+| # | Coin | Açılış (TSİ) | Pozisyon | SL% | Giriş | Güncel | K/Z (R) | K/Z ($) | TP Hedefi | Stop (BE) |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 3 | **GMT** | 2026-12-14 04:23 | $813 | %2.46 | 0.004684 | 0.004684 | +0.00R | +$0.00 | 0.00497207 | 0.00456877 |
 
 ## Kapanan İşlemler (Son 100)
 
@@ -38,10 +41,10 @@ _Şu anda açık pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 4 | **GMT** | 12-14 04:03 | BayatTepe(-%4.1), KırmızıMum | 32.7x | 0.004482 → 0.004489 | +0.2% | +0.0% / +0.9% | ⏳ İzleniyor |
-| 3 | **PROMPT** | 12-14 03:58 | HacimMed(0.8x<1.5x), Hacim24s(0.6x<1.5x) | 0.8x | 0.01002 → 0.01014 | +1.2% | +0.0% / +5.8% | ⚠️ Kaçan Fırsat |
-| 2 | **DATA** | 12-14 03:13 | SatışDuvarı(4.7x) | 2.2x | 0.06742 → 0.0658 | -2.4% | -2.5% / +2.8% | ✅ Haklı Eleme |
-| 1 | **PROMPT** | 12-14 01:13 | HacimMed(0.9x<1.5x), Hacim24s(1.1x<1.5x), KırmızıMum | 0.9x | 0.01154 → 0.01014 | -12.1% | -17.2% / +0.5% | ✅ Haklı Eleme |
+| 4 | **GMT** | 12-14 04:03 | BayatTepe(-%4.1), KırmızıMum | 32.7x | 0.004482 → 0.004684 | +4.5% | +0.0% / +4.5% | ⏳ İzleniyor |
+| 3 | **PROMPT** | 12-14 03:58 | HacimMed(0.8x<1.5x), Hacim24s(0.6x<1.5x) | 0.8x | 0.01002 → 0.01042 | +4.0% | +0.0% / +5.8% | ⚠️ Kaçan Fırsat |
+| 2 | **DATA** | 12-14 03:13 | SatışDuvarı(4.7x) | 2.2x | 0.06742 → 0.06649 | -1.4% | -2.5% / +2.8% | ✅ Haklı Eleme |
+| 1 | **PROMPT** | 12-14 01:13 | HacimMed(0.9x<1.5x), Hacim24s(1.1x<1.5x), KırmızıMum | 0.9x | 0.01154 → 0.01042 | -9.7% | -17.2% / +0.5% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
