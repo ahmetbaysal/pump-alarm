@@ -1,5 +1,5 @@
 {
-  "updated_at": "14.12.2026 11:47 TSİ",
+  "updated_at": "14.12.2026 11:48 TSİ",
   "today": "2026-12-14",
   "rules": {
     "risk_usd": 20.0,
@@ -7,7 +7,18 @@
     "sl_min": 2.0,
     "sl_max": 2.5,
     "be_r": 0.0,
-    "fee_pct": 0.0
+    "fee_pct": 0.1,
+    "pb_enabled": true,
+    "pb_fib": 0.5,
+    "pb_sl_max": 3.5,
+    "pb_expire_min": 60
+  },
+  "macro": {
+    "regime": "AYI",
+    "btc_price": 46936.4,
+    "ema50_4h": 48432.6,
+    "ema200_1d": 70660.5,
+    "req_vol_med_x": 3.0
   },
   "safety": {
     "open_count": 0,
@@ -20,6 +31,8 @@
     "total": 1,
     "closed": 1,
     "open": 0,
+    "pending": 0,
+    "expired": 0,
     "tp": 0,
     "sl": 1,
     "be": 0,
@@ -31,9 +44,27 @@
     "net_total": -20.0,
     "net_total_r": -1.0
   },
+  "summary_b": {
+    "total": 0,
+    "closed": 0,
+    "open": 0,
+    "pending": 0,
+    "expired": 0,
+    "tp": 0,
+    "sl": 0,
+    "be": 0,
+    "win_rate": 0.0,
+    "realized": 0,
+    "realized_r": 0,
+    "unrealized": 0,
+    "unrealized_r": 0,
+    "net_total": 0,
+    "net_total_r": 0
+  },
   "equity_curve": [
     {
       "id": 1,
+      "channel": "A",
       "coin": "CRO",
       "status": "SL",
       "closed_at": "2026-12-14 10:54",
@@ -43,6 +74,7 @@
       "cum_r": -1.0
     }
   ],
+  "equity_curve_b": [],
   "today_trades": [
     {
       "id": 1,
@@ -82,6 +114,7 @@
       "ofi": 0.51,
       "ask_wall_ratio": 0.32,
       "taker_buy_pct": 31.7,
+      "channel": "A",
       "last_or_exit": 0.036465000000000004,
       "calc_usd": -20.0,
       "calc_r": -1.0
@@ -137,6 +170,7 @@
       "ofi": 0.51,
       "ask_wall_ratio": 0.32,
       "taker_buy_pct": 31.7,
+      "channel": "A",
       "last_or_exit": 0.036465000000000004,
       "calc_usd": -20.0,
       "calc_r": -1.0
@@ -200,12 +234,20 @@
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
     },
     {
+      "coin": "PNUT",
+      "reason": "OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT"
+    },
+    {
       "coin": "RVN",
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
     },
     {
       "coin": "SD",
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
+    },
+    {
+      "coin": "SOPH",
+      "reason": "OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU"
     },
     {
       "coin": "ZKJ",

@@ -86,6 +86,13 @@ jobs:
           DAILY_MAX_LOSS_R: ${{ vars.DAILY_MAX_LOSS_R }}
           MAX_ASK_WALL_RATIO: ${{ vars.MAX_ASK_WALL_RATIO }}
           MIN_OFI: ${{ vars.MIN_OFI }}
+          MIN_TAKER_BUY_PCT: ${{ vars.MIN_TAKER_BUY_PCT }}
+          BTC_MACRO_FILTER: ${{ vars.BTC_MACRO_FILTER }}
+          BEAR_VOL_MULT: ${{ vars.BEAR_VOL_MULT }}
+          ENABLE_PULLBACK_B: ${{ vars.ENABLE_PULLBACK_B }}
+          PB_FIB_LEVEL: ${{ vars.PB_FIB_LEVEL }}
+          PB_SL_MAX: ${{ vars.PB_SL_MAX }}
+          PB_EXPIRE_MIN: ${{ vars.PB_EXPIRE_MIN }}
         run: python3 pump_alert_cloud.py
 
       - name: Sürekli tarama döngüsü (5.5 saat)
@@ -116,6 +123,13 @@ jobs:
           DAILY_MAX_LOSS_R: ${{ vars.DAILY_MAX_LOSS_R }}
           MAX_ASK_WALL_RATIO: ${{ vars.MAX_ASK_WALL_RATIO }}
           MIN_OFI: ${{ vars.MIN_OFI }}
+          MIN_TAKER_BUY_PCT: ${{ vars.MIN_TAKER_BUY_PCT }}
+          BTC_MACRO_FILTER: ${{ vars.BTC_MACRO_FILTER }}
+          BEAR_VOL_MULT: ${{ vars.BEAR_VOL_MULT }}
+          ENABLE_PULLBACK_B: ${{ vars.ENABLE_PULLBACK_B }}
+          PB_FIB_LEVEL: ${{ vars.PB_FIB_LEVEL }}
+          PB_SL_MAX: ${{ vars.PB_SL_MAX }}
+          PB_EXPIRE_MIN: ${{ vars.PB_EXPIRE_MIN }}
         run: python3 pump_alert_cloud.py --loop 340 --every 300
 
       - name: Durumu kaydet

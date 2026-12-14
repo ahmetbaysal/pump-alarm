@@ -1,36 +1,37 @@
 # v3 Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 14.12.2026 11:47 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · `OFI ≥ 0` · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown
+> **Son Güncelleme:** 14.12.2026 11:48 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%2.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `OFI ≥ 0` · `Taker ≥ %50` · BTC Rejim: **`AYI`** (`$46,936` · 1G EMA200 `$70,660` · Min Hacim `3x`)
 
-## 1 Bakışta Özet
+## 1 Bakışta Özet (Kanal A vs Kanal B)
 
-| Toplam İşlem | TP / SL / BE | Başarı | Gerçekleşen (R / $) | Açık Pozisyon (R / $) | **Net Toplam (R / $)** |
-|---:|---|---:|---:|---:|---:|
-| 1 (1 kapalı, 0 açık) | 0 TP / 1 SL / 0 BE | **%0** | -1.00R / **-$20.00** | +0.00R / +$0.00 | **-1.00R / -$20.00** |
+| Kanal / Strateji | İşlem (Kapalı / Açık / Bekleyen) | TP / SL / BE | Başarı | Gerçekleşen (R / $) | Açık (R / $) | **Net Toplam (R / $)** |
+|---|---:|---|---:|---:|---:|---:|
+| 🚀 **Kanal A** (Momentum Anlık) | 1 (1 kap., 0 açık) | 0 TP / 1 SL / 0 BE | **%0** | -1.00R / **-$20.00** | +0.00R / +$0.00 | **-1.00R / -$20.00** |
+| 🎯 **Kanal B** (Pullback Fib 0.5) | 0 (0 kap., 0 açık · 0 bekler / 0 iptal) | 0 TP / 0 SL / 0 BE | **%0** | +0.00R / **+$0.00** | +0.00R / +$0.00 | **+0.00R / +$0.00** |
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
 
-## Bugün Açılan İşlemler (2026-12-14)
+## Bugün Açılan & Bekleyen İşlemler (2026-12-14)
 
-| # | Coin | Durum | Açılış (TSİ) | Giriş | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |
-|---:|---|---|---|---|---|---|---|---|---:|
-| 1 | **CRO** | 🔴 SL | 10:51 | 0.0374 | 0.0397375 | 0.036465 | 0.036465 | **-1.00R** | **-$20.00** |
+| # | Kanal | Coin | Durum | Saat (TSİ) | Giriş / Limit | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |
+|---:|---|---|---|---|---|---|---|---|---:|---:|
+| 1 | A · Mom | **CRO** | 🔴 SL | 10:51 | 0.0374 | 0.0397375 | 0.036465 | 0.036465 | **-1.00R** | **-$20.00** |
 
-## Günlük Kâr / Zarar Tablosu
+## Günlük Kâr / Zarar Tablosu (Kanal A)
 
 | Tarih | Açılan | TP | SL | BE | Günlük Net (R) | Günlük Net ($) |
 |---|---:|---:|---:|---:|---:|---:|
 | 2026-12-14 | 1 | 0 | 1 | 0 | -1.00R | -$20.00 |
 
-## Açık Pozisyonlar
+## Açık & Bekleyen Pozisyonlar
 
-_Şu anda açık pozisyon yok._
+_Şu anda açık veya bekleyen pozisyon yok._
 
 ## Kapanan İşlemler (Son 100)
 
-| # | Coin | Sonuç | Hacim | Açılış → Kapanış | Süre | Giriş → Çıkış | TP / SL | K/Z (R) | K/Z ($) |
-|---:|---|---|---:|---|---|---|---|---:|---:|
-| 1 | **CRO** | 🔴 SL | 5.3x | 12-14 10:51 → 12-14 10:54 | 2 dk | 0.0374 → 0.036465 | 0.0397375 / 0.036465 | -1.00R | **-$20.00** |
+| # | Kanal | Coin | Sonuç | Hacim | Açılış → Kapanış | Süre | Giriş → Çıkış | TP / SL | K/Z (R) | K/Z ($) |
+|---:|---|---|---|---:|---|---|---|---|---:|---:|
+| 1 | A · Mom | **CRO** | 🔴 SL | 5.3x | 12-14 10:51 → 12-14 10:54 | 2 dk | 0.0374 → 0.036465 | 0.0397375 / 0.036465 | -1.00R | **-$20.00** |
 
 ## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: 1 · Kaçan: 0
 
@@ -42,8 +43,10 @@ _Şu anda açık pozisyon yok._
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
 - **NAVX**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
+- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 - **SD**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
+- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZKJ**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 
 ---

@@ -27,6 +27,13 @@ def env_num(name, default, cast=float):
         return default
 
 
+def env_bool(name, default=True):
+    v = os.environ.get(name)
+    if v in (None, ""):
+        return default
+    return v.strip().lower() in ("1", "true", "yes", "on")
+
+
 def sim_params():
     return {
         "risk_usd": env_num("SIM_RISK_USD", 20.0),
@@ -34,7 +41,11 @@ def sim_params():
         "sl_min": env_num("SIM_SL_MIN", 2.0),
         "sl_max": env_num("SIM_SL_MAX", 2.5),
         "be_r": env_num("SIM_BE_R", 0.0),       # 0 = başabaş kapalı (temiz sinyallerde erken çıkışı önler)
-        "fee_pct": env_num("SIM_FEE_PCT", 0.0),
+        "fee_pct": env_num("SIM_FEE_PCT", 0.1),   # tek yön borsa komisyonu (%0.1 -> %0.2 gidiş-dönüş)
+        "pb_enabled": env_bool("ENABLE_PULLBACK_B", True),
+        "pb_fib": env_num("PB_FIB_LEVEL", 0.5),
+        "pb_sl_max": env_num("PB_SL_MAX", 3.5),
+        "pb_expire_min": env_num("PB_EXPIRE_MIN", 60, int),
     }
 
 
@@ -62,6 +73,8 @@ def _fmt_r(r):
 
 def _trade_pnl(t, default_risk=20.0):
     risk = float(t.get("risk_usd") or default_risk) or 20.0
+    if t["status"] in ("PENDING", "EXPIRED"):
+        return 0.0, 0.0
     usd = float(t.get("pnl_usd", 0.0) if t["status"] != "OPEN" else t.get("unrealized_pnl_usd", 0.0))
     return round(usd, 2), round(usd / risk, 2)
 
@@ -87,10 +100,10 @@ def save_trades(path, store):
 def export_csv(path, trades):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     cols = [
-        "id", "coin", "sym", "category", "status",
+        "id", "channel", "coin", "sym", "category", "status",
         "opened_at", "closed_at", "size_usd", "risk_usd", "sl_pct", "tp_pct",
-        "entry_price", "tp_price", "sl_price", "exit_price", "last_price",
-        "pnl_usd", "pnl_pct", "unrealized_pnl_usd", "be_active",
+        "limit_price", "entry_price", "tp_price", "sl_price", "exit_price", "last_price",
+        "pnl_usd", "pnl_pct", "unrealized_pnl_usd", "be_active", "fee_pct",
         "vol15", "med15", "vol_med_x", "spread_pct", "wick_pct",
         "ofi", "ask_wall_ratio", "taker_buy_pct",
     ]
@@ -101,34 +114,24 @@ def export_csv(path, trades):
             w.writerow(t)
 
 
-def open_trade(store, alert, now_ms, opened_candle_ts, params=None):
-    """Aynı coin için açık pozisyon yoksa Seçenek B dinamik R:R işlemi açar."""
-    params = params or sim_params()
-    sym = alert["sym"]
-    if any(t["sym"] == sym and t["status"] == "OPEN" for t in store["trades"]):
-        return None
-    entry = float(alert["last"])
-    if entry <= 0:
-        return None
-
-    swing_sl = float(alert.get("swing_sl_pct", params["sl_min"]))
-    sl_pct = round(min(max(swing_sl * 0.5, params["sl_min"]), params["sl_max"]), 2)
+def _build_trade(store, alert, channel, status, entry, sl_pct, now_ms, candle_ts, params, extra=None):
     tp_pct = round(sl_pct * params["rr"], 2)
     size_usd = round(params["risk_usd"] / (sl_pct / 100.0), 2)
     be_trigger = entry * (1 + (sl_pct * params["be_r"]) / 100.0) if params["be_r"] > 0 else None
-
     tid = store["next_id"]
     store["next_id"] += 1
+    sym = alert["sym"]
     trade = {
         "id": tid,
+        "channel": channel,
         "sym": sym,
         "coin": sym.replace("-USDT", ""),
         "category": alert.get("cat", ""),
-        "status": "OPEN",
+        "status": status,
         "opened_ts": int(now_ms),
         "opened_at": _fmt_dt(now_ms),
-        "opened_candle_ts": int(opened_candle_ts),
-        "last_checked_candle_ts": int(opened_candle_ts),
+        "opened_candle_ts": int(candle_ts),
+        "last_checked_candle_ts": int(candle_ts),
         "closed_ts": None,
         "closed_at": "",
         "size_usd": size_usd,
@@ -142,7 +145,7 @@ def open_trade(store, alert, now_ms, opened_candle_ts, params=None):
         "be_active": False,
         "fee_pct": params["fee_pct"],
         "exit_price": None,
-        "last_price": entry,
+        "last_price": float(alert["last"]),
         "max_price": entry,
         "min_price": entry,
         "pnl_usd": 0.0,
@@ -158,8 +161,49 @@ def open_trade(store, alert, now_ms, opened_candle_ts, params=None):
         "ask_wall_ratio": alert.get("ask_wall_ratio"),
         "taker_buy_pct": alert.get("taker_buy_pct"),
     }
+    if extra:
+        trade.update(extra)
     store["trades"].append(trade)
     return trade
+
+
+def open_trade(store, alert, now_ms, opened_candle_ts, params=None):
+    """Kanal A: Aynı coin için açık momentum pozisyonu yoksa Seçenek B dinamik R:R işlemi açar."""
+    params = params or sim_params()
+    sym = alert["sym"]
+    if any(t["sym"] == sym and t.get("channel", "A") == "A" and t["status"] == "OPEN" for t in store["trades"]):
+        return None
+    entry = float(alert["last"])
+    if entry <= 0:
+        return None
+    swing_sl = float(alert.get("swing_sl_pct", params["sl_min"]))
+    sl_pct = round(min(max(swing_sl * 0.5, params["sl_min"]), params["sl_max"]), 2)
+    return _build_trade(store, alert, "A", "OPEN", entry, sl_pct, now_ms, opened_candle_ts, params)
+
+
+def open_pullback_order(store, alert, now_ms, signal_candle_ts, params=None):
+    """Kanal B: Pump sonrası Fib 0.5 geri çekilme bölgesine bekleyen limit alım emri koyar."""
+    params = params or sim_params()
+    if not params.get("pb_enabled", True):
+        return None
+    sym = alert["sym"]
+    if any(t["sym"] == sym and t.get("channel", "A") == "B" and t["status"] in ("OPEN", "PENDING") for t in store["trades"]):
+        return None
+    entry_now = float(alert["last"])
+    lo15 = float(alert.get("swing_low") or 0.0)
+    pk15 = float(alert.get("peak15") or entry_now)
+    if entry_now <= 0 or lo15 <= 0 or pk15 <= lo15:
+        return None
+    fib_px = pk15 - params.get("pb_fib", 0.5) * (pk15 - lo15)
+    if fib_px <= lo15 or fib_px >= entry_now * 0.995:
+        return None
+    raw_sl = (1.0 - lo15 / fib_px) * 100.0
+    sl_pct = round(min(max(raw_sl, params["sl_min"]), params.get("pb_sl_max", 3.5)), 2)
+    exp_ms = int(now_ms + params.get("pb_expire_min", 60) * 60000)
+    return _build_trade(
+        store, alert, "B", "PENDING", fib_px, sl_pct, now_ms, signal_candle_ts, params,
+        extra={"limit_price": fib_px, "expires_ts": exp_ms, "signal_price": entry_now},
+    )
 
 
 def _calc_pnl(size_usd, entry, exit_price, fee_pct):
@@ -170,20 +214,40 @@ def _calc_pnl(size_usd, entry, exit_price, fee_pct):
     return round(pnl_usd, 2), round(pnl_pct, 2)
 
 
-def update_open_trades(store, candles_by_sym):
-    """Açık işlemleri 1m mumlarla günceller; +1.2R BE, TP veya SL tetikler."""
+def update_open_trades(store, candles_by_sym, now_ms=None):
+    """Bekleyen limit (Kanal B) ve açık işlemleri 1m mumlarla günceller; TP, SL veya BE tetikler."""
     closed_now = []
     for t in store["trades"]:
-        if t["status"] != "OPEN":
+        if t["status"] not in ("OPEN", "PENDING"):
             continue
         candles = candles_by_sym.get(t["sym"])
         if not candles:
+            if t["status"] == "PENDING" and now_ms and t.get("expires_ts") and now_ms >= t["expires_ts"]:
+                t["status"] = "EXPIRED"
+                t["closed_ts"] = int(now_ms)
+                t["closed_at"] = _fmt_dt(now_ms)
             continue
         last_chk = t.get("last_checked_candle_ts", t["opened_candle_ts"])
         hit = None
         for ts, high, low, close in candles:
             if ts <= last_chk:
                 continue
+            if t["status"] == "PENDING":
+                if t.get("expires_ts") and ts > t["expires_ts"]:
+                    t["status"] = "EXPIRED"
+                    t["closed_ts"] = int(t["expires_ts"])
+                    t["closed_at"] = _fmt_dt(t["expires_ts"])
+                    break
+                if low <= t["limit_price"]:
+                    t["status"] = "OPEN"
+                    t["opened_ts"] = int(ts)
+                    t["opened_at"] = _fmt_dt(ts)
+                    t["opened_candle_ts"] = int(ts)
+                    t["last_checked_candle_ts"] = int(ts)
+                    t["max_price"] = max(t["limit_price"], close)
+                    t["min_price"] = min(t["limit_price"], low)
+                continue
+
             t["max_price"] = max(t.get("max_price", t["entry_price"]), high)
             t["min_price"] = min(t.get("min_price", t["entry_price"]), low)
 
@@ -209,13 +273,23 @@ def update_open_trades(store, candles_by_sym):
             t["pnl_pct"] = pnl_pct
             t["unrealized_pnl_usd"] = 0.0
             closed_now.append(t)
-        else:
+        elif t["status"] == "PENDING":
+            t["last_price"] = candles[-1][3]
+            if now_ms and t.get("expires_ts") and now_ms >= t["expires_ts"]:
+                t["status"] = "EXPIRED"
+                t["closed_ts"] = int(now_ms)
+                t["closed_at"] = _fmt_dt(now_ms)
+            elif len(candles) >= 2 and candles[-2][0] > last_chk:
+                t["last_checked_candle_ts"] = int(candles[-2][0])
+        elif t["status"] == "OPEN":
             last_p = candles[-1][3]
             t["last_price"] = last_p
             u_usd, _ = _calc_pnl(t["size_usd"], t["entry_price"], last_p, t.get("fee_pct", 0.0))
             t["unrealized_pnl_usd"] = u_usd
-            if len(candles) >= 2 and candles[-2][0] > last_chk:
-                t["last_checked_candle_ts"] = int(candles[-2][0])
+            if len(candles) >= 2:
+                nxt_chk = max(int(candles[-2][0]), int(t.get("opened_candle_ts", 0)))
+                if nxt_chk > last_chk:
+                    t["last_checked_candle_ts"] = nxt_chk
     return closed_now
 
 
@@ -301,10 +375,15 @@ def update_fake_pumps(store, tickers, now_ms):
 
 
 # ---------------- İstatistik, SVG & Markdown Rapor ----------------
-def compute_stats(trades, now_ms=None, default_risk=20.0):
+def compute_stats(trades, now_ms=None, default_risk=20.0, channel=None):
+    if channel is not None:
+        trades = [t for t in trades if t.get("channel", "A") == channel]
     closed = sorted([t for t in trades if t["status"] in ("TP", "SL", "BE")],
                     key=lambda x: x.get("closed_ts") or 0)
     opened = [t for t in trades if t["status"] == "OPEN"]
+    pending = [t for t in trades if t["status"] == "PENDING"]
+    expired = [t for t in trades if t["status"] == "EXPIRED"]
+    filled_trades = [t for t in trades if t["status"] not in ("PENDING", "EXPIRED")]
     tp_n = sum(1 for t in closed if t["status"] == "TP")
     sl_n = sum(1 for t in closed if t["status"] == "SL")
     be_n = sum(1 for t in closed if t["status"] == "BE")
@@ -316,7 +395,7 @@ def compute_stats(trades, now_ms=None, default_risk=20.0):
     win_rate = round((tp_n / decided * 100.0), 1) if decided else 0.0
 
     daily = defaultdict(lambda: {"opened": 0, "tp": 0, "sl": 0, "be": 0, "pnl": 0.0, "pnl_r": 0.0})
-    for t in trades:
+    for t in filled_trades:
         daily[t["opened_at"][:10]]["opened"] += 1
     for t in closed:
         d = t["closed_at"][:10]
@@ -332,15 +411,17 @@ def compute_stats(trades, now_ms=None, default_risk=20.0):
 
     now_dt = datetime.fromtimestamp(now_ms / 1000, TR) if now_ms else datetime.now(TR)
     today = now_dt.strftime("%Y-%m-%d")
-    today_trades = [t for t in trades if t["opened_at"].startswith(today)]
+    today_trades = [t for t in trades if t["opened_at"].startswith(today) and t["status"] != "EXPIRED"]
     cutoff_24h = (now_dt.timestamp() - 86400) * 1000
     closed_24h = [t for t in closed if (t.get("closed_ts") or 0) >= cutoff_24h]
-    opened_24h = [t for t in trades if (t.get("opened_ts") or 0) >= cutoff_24h]
+    opened_24h = [t for t in filled_trades if (t.get("opened_ts") or 0) >= cutoff_24h]
 
     return {
-        "total": len(trades),
+        "total": len(filled_trades),
         "closed": closed,
         "opened": opened,
+        "pending": pending,
+        "expired": expired,
         "tp": tp_n,
         "sl": sl_n,
         "be": be_n,
@@ -362,11 +443,46 @@ def compute_stats(trades, now_ms=None, default_risk=20.0):
     }
 
 
-def render_svg(svg_path, trades, params=None):
+def _summary_dict(st):
+    return {
+        "total": st["total"],
+        "closed": len(st["closed"]),
+        "open": len(st["opened"]),
+        "pending": len(st["pending"]),
+        "expired": len(st["expired"]),
+        "tp": st["tp"],
+        "sl": st["sl"],
+        "be": st["be"],
+        "win_rate": st["win_rate"],
+        "realized": st["realized"],
+        "realized_r": st["realized_r"],
+        "unrealized": st["unrealized"],
+        "unrealized_r": st["unrealized_r"],
+        "net_total": st["net_total"],
+        "net_total_r": st["net_total_r"],
+    }
+
+
+def _build_curve(closed, default_risk=20.0):
+    curve, cum_usd, cum_r = [], 0.0, 0.0
+    for t in closed:
+        u_usd, r_val = _trade_pnl(t, default_risk)
+        cum_usd = round(cum_usd + u_usd, 2)
+        cum_r = round(cum_r + r_val, 2)
+        curve.append({
+            "id": t["id"], "channel": t.get("channel", "A"), "coin": t["coin"], "status": t["status"],
+            "closed_at": t["closed_at"], "pnl_usd": u_usd, "pnl_r": r_val,
+            "cum_usd": cum_usd, "cum_r": cum_r,
+        })
+    return curve
+
+
+def render_svg(svg_path, trades, params=None, macro_info=None):
     params = params or sim_params()
-    st = compute_stats(trades, default_risk=params["risk_usd"])
+    st = compute_stats(trades, default_risk=params["risk_usd"], channel="A")
+    st_all = compute_stats(trades, default_risk=params["risk_usd"])
     closed = st["closed"]
-    today_rows = list(reversed(st["today_trades"]))[:10]
+    today_rows = list(reversed(st_all["today_trades"]))[:10]
     os.makedirs(os.path.dirname(svg_path), exist_ok=True)
 
     W, chart_H = 900, 385
@@ -404,6 +520,8 @@ def render_svg(svg_path, trades, params=None):
     net_col = "#3fb950" if st["net_total"] >= 0 else "#f85149"
 
     be_txt = f"+{params['be_r']:g}R Başabaş" if params["be_r"] > 0 else "BE Kapalı"
+    fee_txt = f"%{params['fee_pct']:g} Kom." if params.get("fee_pct", 0) > 0 else "0 Kom."
+    mac_txt = f"BTC:{macro_info['regime']}({macro_info['req_vol_med_x']:g}x)" if macro_info else "OFI≥0·Taker≥%50"
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         '<defs><style>',
@@ -417,8 +535,8 @@ def render_svg(svg_path, trades, params=None):
         '.td{fill:#e6edf3;font-size:12px}',
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#0d1117" stroke="#30363d"/>',
-        f'<text x="24" y="30" class="title">v3 Kâr / Zarar Durumu (1R = ${params["risk_usd"]:g} · {params["rr"]:g}R = +${params["risk_usd"]*params["rr"]:g})</text>',
-        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params["sl_max"]:g} · {be_txt} · OFI ≥0 · Medyan &amp; 24s Hacim ≥1.5x · 12s CD · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
+        f'<text x="24" y="30" class="title">v3 Kanal A (Momentum) K/Z (1R=${params["risk_usd"]:g} · {params["rr"]:g}R · {fee_txt})</text>',
+        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params["sl_max"]:g} · {be_txt} · OFI ≥0 · Taker ≥%50 · {mac_txt} · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
     ]
 
     cards = [
@@ -502,14 +620,15 @@ def render_svg(svg_path, trades, params=None):
             ry = hy + 25 + idx * row_h
             u_usd, r_val = _trade_pnl(t, params["risk_usd"])
             stt = t["status"]
-            st_col = "#3fb950" if stt == "TP" else ("#f85149" if stt == "SL" else ("#58a6ff" if stt == "BE" else "#d29922"))
-            st_lbl = "TP" if stt == "TP" else ("SL" if stt == "SL" else ("BE" if stt == "BE" else "AÇIK"))
+            ch = t.get("channel", "A")
+            st_col = "#3fb950" if stt == "TP" else ("#f85149" if stt == "SL" else ("#58a6ff" if stt == "BE" else ("#a371f7" if stt == "PENDING" else "#d29922")))
+            st_lbl = "TP" if stt == "TP" else ("SL" if stt == "SL" else ("BE" if stt == "BE" else ("BEKLER" if stt == "PENDING" else "AÇIK")))
             p_col = "#3fb950" if u_usd > 0 else ("#f85149" if u_usd < 0 else "#8b949e")
-            last_p = t["exit_price"] if (stt != "OPEN" and t.get("exit_price") is not None) else t["last_price"]
+            last_p = t["exit_price"] if (stt not in ("OPEN", "PENDING") and t.get("exit_price") is not None) else t["last_price"]
             sl_show = t["entry_price"] if t.get("be_active") else t["sl_price"]
             sl_col = "#58a6ff" if t.get("be_active") else "#f85149"
             row_vals = [
-                (f"#{t['id']} {t['coin']}", "start", "#f0f6fc", "700"),
+                (f"#{t['id']} [{ch}] {t['coin']}", "start", "#f0f6fc", "700"),
                 (st_lbl, "start", st_col, "700"),
                 (t["opened_at"][11:], "start", "#8b949e", "400"),
                 (f"{t['entry_price']:.6g}", "end", "#e6edf3", "400"),
@@ -527,36 +646,48 @@ def render_svg(svg_path, trades, params=None):
         f.write("\n".join(parts))
 
 
-def render_report(md_path, trades, fake_items=None, blocked_info=None, params=None):
+def render_report(md_path, trades, fake_items=None, blocked_info=None, params=None, macro_info=None):
     params = params or sim_params()
-    st = compute_stats(trades, default_risk=params["risk_usd"])
-    closed_desc = list(reversed(st["closed"]))
-    today_desc = list(reversed(st["today_trades"]))
+    st_a = compute_stats(trades, default_risk=params["risk_usd"], channel="A")
+    st_b = compute_stats(trades, default_risk=params["risk_usd"], channel="B")
+    st_all = compute_stats(trades, default_risk=params["risk_usd"])
+    closed_desc = list(reversed(st_all["closed"]))
+    today_desc = list(reversed(st_all["today_trades"]))
+    active_all = list(reversed(st_all["opened"] + st_all["pending"]))
     fake_items = list(reversed(fake_items or []))
     blocked_info = blocked_info or {}
 
     be_md = f"`+{params['be_r']:g}R` Başabaş" if params["be_r"] > 0 else "BE `Kapalı`"
+    fee_md = f"Komisyon `%{params['fee_pct']:g}/yön`" if params.get("fee_pct", 0) > 0 else "Komisyon `0`"
+    mac_md = (f"BTC Rejim: **`{macro_info['regime']}`** (`${macro_info['btc_price']:,.0f}` · "
+              f"1G EMA200 `${macro_info['ema200_1d']:,.0f}` · Min Hacim `{macro_info['req_vol_med_x']:g}x`)") if macro_info else "Hacim `≥1.5x` Medyan"
     lines = [
         "# v3 Kâr / Zarar Raporu",
         "",
         f"> **Son Güncelleme:** {datetime.now(TR):%d.%m.%Y %H:%M} TSİ · "
         f"**Kurallar:** `1R = ${params['risk_usd']:g}` · `{params['rr']:g}R (+${params['risk_usd']*params['rr']:g})` · "
-        f"SL `%{params['sl_min']:g}–%{params['sl_max']:g}` · {be_md} · "
-        f"`OFI ≥ 0` · Hacim `≥1.5x` Medyan &amp; 24s Ort. · `12s` Cooldown",
+        f"SL `%{params['sl_min']:g}–%{params['sl_max']:g}` · {be_md} · {fee_md} · "
+        f"`OFI ≥ 0` · `Taker ≥ %50` · {mac_md}",
         "",
-        "## 1 Bakışta Özet",
+        "## 1 Bakışta Özet (Kanal A vs Kanal B)",
         "",
-        "| Toplam İşlem | TP / SL / BE | Başarı | Gerçekleşen (R / $) | Açık Pozisyon (R / $) | **Net Toplam (R / $)** |",
-        "|---:|---|---:|---:|---:|---:|",
-        f"| {st['total']} ({len(st['closed'])} kapalı, {len(st['opened'])} açık) | "
-        f"{st['tp']} TP / {st['sl']} SL / {st['be']} BE | **%{st['win_rate']:g}** | "
-        f"{_fmt_r(st['realized_r'])} / **{_fmt_usd(st['realized'])}** | "
-        f"{_fmt_r(st['unrealized_r'])} / {_fmt_usd(st['unrealized'])} | "
-        f"**{_fmt_r(st['net_total_r'])} / {_fmt_usd(st['net_total'])}** |",
+        "| Kanal / Strateji | İşlem (Kapalı / Açık / Bekleyen) | TP / SL / BE | Başarı | Gerçekleşen (R / $) | Açık (R / $) | **Net Toplam (R / $)** |",
+        "|---|---:|---|---:|---:|---:|---:|",
+    ]
+    for label, s_ch in [("🚀 **Kanal A** (Momentum Anlık)", st_a), ("🎯 **Kanal B** (Pullback Fib 0.5)", st_b)]:
+        extra_b = f" · {len(s_ch['pending'])} bekler / {len(s_ch['expired'])} iptal" if s_ch is st_b else ""
+        lines.append(
+            f"| {label} | {s_ch['total']} ({len(s_ch['closed'])} kap., {len(s_ch['opened'])} açık{extra_b}) | "
+            f"{s_ch['tp']} TP / {s_ch['sl']} SL / {s_ch['be']} BE | **%{s_ch['win_rate']:g}** | "
+            f"{_fmt_r(s_ch['realized_r'])} / **{_fmt_usd(s_ch['realized'])}** | "
+            f"{_fmt_r(s_ch['unrealized_r'])} / {_fmt_usd(s_ch['unrealized'])} | "
+            f"**{_fmt_r(s_ch['net_total_r'])} / {_fmt_usd(s_ch['net_total'])}** |"
+        )
+    lines += [
         "",
         "![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)",
         "",
-        f"## Bugün Açılan İşlemler ({st['today']})",
+        f"## Bugün Açılan & Bekleyen İşlemler ({st_all['today']})",
         "",
     ]
 
@@ -564,49 +695,52 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         lines.append("_Bugün henüz açılan v3 işlemi yok._")
     else:
         lines += [
-            "| # | Coin | Durum | Açılış (TSİ) | Giriş | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |",
-            "|---:|---|---|---|---|---|---|---|---|---:|",
+            "| # | Kanal | Coin | Durum | Saat (TSİ) | Giriş / Limit | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |",
+            "|---:|---|---|---|---|---|---|---|---|---:|---:|",
         ]
         for t in today_desc:
             u_usd, r_val = _trade_pnl(t, params["risk_usd"])
             stt = t["status"]
-            badge = "🟢 TP" if stt == "TP" else ("🔴 SL" if stt == "SL" else ("🔵 BE" if stt == "BE" else "🟡 Açık"))
-            last_p = t["exit_price"] if (stt != "OPEN" and t.get("exit_price") is not None) else t["last_price"]
+            ch_lbl = "A · Mom" if t.get("channel", "A") == "A" else f"B · Fib{params.get('pb_fib', 0.5):g}"
+            badge = "🟢 TP" if stt == "TP" else ("🔴 SL" if stt == "SL" else ("🔵 BE" if stt == "BE" else ("🟣 Bekliyor" if stt == "PENDING" else "🟡 Açık")))
+            last_p = t["exit_price"] if (stt not in ("OPEN", "PENDING") and t.get("exit_price") is not None) else t["last_price"]
             sl_txt = f"{t['entry_price']:.6g} (BE)" if t.get("be_active") else f"{t['sl_price']:.6g}"
             lines.append(
-                f"| {t['id']} | **{t['coin']}** | {badge} | {t['opened_at'][11:]} | "
+                f"| {t['id']} | {ch_lbl} | **{t['coin']}** | {badge} | {t['opened_at'][11:]} | "
                 f"{t['entry_price']:.6g} | {t['tp_price']:.6g} | {sl_txt} | {last_p:.6g} | "
                 f"**{_fmt_r(r_val)}** | **{_fmt_usd(u_usd)}** |"
             )
 
-    lines += ["", "## Günlük Kâr / Zarar Tablosu", ""]
+    lines += ["", "## Günlük Kâr / Zarar Tablosu (Kanal A)", ""]
 
-    if not st["daily"]:
-        lines.append("_Henüz kaydedilmiş v3 işlemi yok._")
+    if not st_a["daily"]:
+        lines.append("_Henüz kaydedilmiş Kanal A işlemi yok._")
     else:
         lines += [
             "| Tarih | Açılan | TP | SL | BE | Günlük Net (R) | Günlük Net ($) |",
             "|---|---:|---:|---:|---:|---:|---:|",
         ]
-        for day, row in st["daily"].items():
+        for day, row in st_a["daily"].items():
             lines.append(
                 f"| {day} | {row['opened']} | {row['tp']} | {row['sl']} | {row['be']} | "
                 f"{_fmt_r(row['pnl_r'])} | {_fmt_usd(row['pnl'])} |"
             )
 
-    lines += ["", "## Açık Pozisyonlar", ""]
-    if not st["opened"]:
-        lines.append("_Şu anda açık pozisyon yok._")
+    lines += ["", "## Açık & Bekleyen Pozisyonlar", ""]
+    if not active_all:
+        lines.append("_Şu anda açık veya bekleyen pozisyon yok._")
     else:
         lines += [
-            "| # | Coin | Açılış (TSİ) | Pozisyon | SL% | Giriş | Güncel | K/Z (R) | K/Z ($) | TP Hedefi | Stop (BE) |",
-            "|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+            "| # | Kanal | Durum | Coin | Saat (TSİ) | Pozisyon | SL% | Giriş / Limit | Güncel | K/Z (R) | K/Z ($) | TP | Stop (BE) |",
+            "|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
         ]
-        for t in reversed(st["opened"]):
+        for t in active_all:
             u_usd, r_val = _trade_pnl(t, params["risk_usd"])
+            ch_lbl = "A · Mom" if t.get("channel", "A") == "A" else f"B · Fib{params.get('pb_fib', 0.5):g}"
+            stt_lbl = "🟣 Bekliyor" if t["status"] == "PENDING" else "🟡 Açık"
             sl_txt = f"{t['entry_price']:.6g} (BE)" if t.get("be_active") else f"{t['sl_price']:.6g}"
             lines.append(
-                f"| {t['id']} | **{t['coin']}** | {t['opened_at']} | ${t['size_usd']:,.0f} | %{t.get('sl_pct', 2):g} | "
+                f"| {t['id']} | {ch_lbl} | {stt_lbl} | **{t['coin']}** | {t['opened_at']} | ${t['size_usd']:,.0f} | %{t.get('sl_pct', 2):g} | "
                 f"{t['entry_price']:.6g} | {t['last_price']:.6g} | {_fmt_r(r_val)} | {_fmt_usd(u_usd)} | {t['tp_price']:.6g} | {sl_txt} |"
             )
 
@@ -615,16 +749,17 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         lines.append("_Henüz kapanan işlem yok._")
     else:
         lines += [
-            "| # | Coin | Sonuç | Hacim | Açılış → Kapanış | Süre | Giriş → Çıkış | TP / SL | K/Z (R) | K/Z ($) |",
-            "|---:|---|---|---:|---|---|---|---|---:|---:|",
+            "| # | Kanal | Coin | Sonuç | Hacim | Açılış → Kapanış | Süre | Giriş → Çıkış | TP / SL | K/Z (R) | K/Z ($) |",
+            "|---:|---|---|---|---:|---|---|---|---|---:|---:|",
         ]
         for t in closed_desc[:100]:
             u_usd, r_val = _trade_pnl(t, params["risk_usd"])
+            ch_lbl = "A · Mom" if t.get("channel", "A") == "A" else f"B · Fib{params.get('pb_fib', 0.5):g}"
             badge = "🟢 TP" if t["status"] == "TP" else ("🔵 BE" if t["status"] == "BE" else "🔴 SL")
             dur = _fmt_dur((t["closed_ts"] or t["opened_ts"]) - t["opened_ts"])
             vx = f"{t.get('vol_med_x', 0):.1f}x"
             lines.append(
-                f"| {t['id']} | **{t['coin']}** | {badge} | {vx} | {t['opened_at'][5:]} → {t['closed_at'][5:]} | "
+                f"| {t['id']} | {ch_lbl} | **{t['coin']}** | {badge} | {vx} | {t['opened_at'][5:]} → {t['closed_at'][5:]} | "
                 f"{dur} | {t['entry_price']:.6g} → {t['exit_price']:.6g} | {t['tp_price']:.6g} / {t['sl_price']:.6g} | "
                 f"{_fmt_r(r_val)} | **{_fmt_usd(u_usd)}** |"
             )
@@ -674,40 +809,36 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         f.write("\n".join(lines))
 
 
-def today_realized_r(trades, now_ms=None, default_risk=20.0):
+def today_realized_r(trades, now_ms=None, default_risk=20.0, channel="A"):
     now_dt = datetime.fromtimestamp(now_ms / 1000, TR) if now_ms else datetime.now(TR)
     today = now_dt.strftime("%Y-%m-%d")
     total_r = 0.0
     for t in trades:
+        if channel is not None and t.get("channel", "A") != channel:
+            continue
         if t["status"] in ("TP", "SL", "BE") and (t.get("closed_at") or "").startswith(today):
             total_r += _trade_pnl(t, default_risk)[1]
     return round(total_r, 2)
 
 
-def export_dashboard_json(json_path, trades, fake_items=None, blocked_info=None, params=None, safety_info=None):
+def export_dashboard_json(json_path, trades, fake_items=None, blocked_info=None, params=None, safety_info=None, macro_info=None):
     """GitHub Pages canlı web paneli için docs/data.json üretir."""
     params = params or sim_params()
-    st = compute_stats(trades, default_risk=params["risk_usd"])
+    st_a = compute_stats(trades, default_risk=params["risk_usd"], channel="A")
+    st_b = compute_stats(trades, default_risk=params["risk_usd"], channel="B")
+    st_all = compute_stats(trades, default_risk=params["risk_usd"])
     os.makedirs(os.path.dirname(json_path), exist_ok=True)
 
-    curve = []
-    cum_usd, cum_r = 0.0, 0.0
-    for t in st["closed"]:
-        u_usd, r_val = _trade_pnl(t, params["risk_usd"])
-        cum_usd = round(cum_usd + u_usd, 2)
-        cum_r = round(cum_r + r_val, 2)
-        curve.append({
-            "id": t["id"], "coin": t["coin"], "status": t["status"],
-            "closed_at": t["closed_at"], "pnl_usd": u_usd, "pnl_r": r_val,
-            "cum_usd": cum_usd, "cum_r": cum_r,
-        })
+    curve = _build_curve(st_a["closed"], params["risk_usd"])
+    curve_b = _build_curve(st_b["closed"], params["risk_usd"])
 
     def norm_trade(t):
         u_usd, r_val = _trade_pnl(t, params["risk_usd"])
         stt = t["status"]
-        last_p = t["exit_price"] if (stt != "OPEN" and t.get("exit_price") is not None) else t["last_price"]
+        last_p = t["exit_price"] if (stt not in ("OPEN", "PENDING") and t.get("exit_price") is not None) else t["last_price"]
         return {
             **t,
+            "channel": t.get("channel", "A"),
             "last_or_exit": last_p,
             "calc_usd": u_usd,
             "calc_r": r_val,
@@ -715,27 +846,16 @@ def export_dashboard_json(json_path, trades, fake_items=None, blocked_info=None,
 
     payload = {
         "updated_at": datetime.now(TR).strftime("%d.%m.%Y %H:%M TSİ"),
-        "today": st["today"],
+        "today": st_all["today"],
         "rules": params,
+        "macro": macro_info or {},
         "safety": safety_info or {},
-        "summary": {
-            "total": st["total"],
-            "closed": len(st["closed"]),
-            "open": len(st["opened"]),
-            "tp": st["tp"],
-            "sl": st["sl"],
-            "be": st["be"],
-            "win_rate": st["win_rate"],
-            "realized": st["realized"],
-            "realized_r": st["realized_r"],
-            "unrealized": st["unrealized"],
-            "unrealized_r": st["unrealized_r"],
-            "net_total": st["net_total"],
-            "net_total_r": st["net_total_r"],
-        },
+        "summary": _summary_dict(st_a),
+        "summary_b": _summary_dict(st_b),
         "equity_curve": curve,
-        "today_trades": [norm_trade(t) for t in reversed(st["today_trades"])],
-        "daily": [{"date": d, **row} for d, row in st["daily"].items()],
+        "equity_curve_b": curve_b,
+        "today_trades": [norm_trade(t) for t in reversed(st_all["today_trades"])],
+        "daily": [{"date": d, **row} for d, row in st_a["daily"].items()],
         "trades": [norm_trade(t) for t in reversed(trades)],
         "fake_pumps": list(reversed((fake_items or [])[-100:])),
         "blocked": [{"coin": k.replace("-USDT", ""), "reason": v} for k, v in sorted((blocked_info or {}).items())],
