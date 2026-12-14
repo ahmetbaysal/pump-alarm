@@ -1,5 +1,5 @@
 {
-  "next_id": 4,
+  "next_id": 5,
   "trades": [
     {
       "id": 1,
@@ -117,6 +117,45 @@
       "ofi": 0.62,
       "ask_wall_ratio": 0.23,
       "taker_buy_pct": 67.9
+    },
+    {
+      "id": 4,
+      "sym": "ACT-USDT",
+      "coin": "ACT",
+      "category": "MEME",
+      "status": "OPEN",
+      "opened_ts": 1797216523645,
+      "opened_at": "2026-12-14 05:48",
+      "opened_candle_ts": 1797216480000,
+      "last_checked_candle_ts": 1797216480000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 800.0,
+      "risk_usd": 20.0,
+      "sl_pct": 2.5,
+      "tp_pct": 6.25,
+      "entry_price": 0.009966,
+      "tp_price": 0.010588875,
+      "sl_price": 0.009716849999999999,
+      "be_trigger_price": 0.01026498,
+      "be_active": false,
+      "fee_pct": 0.0,
+      "exit_price": null,
+      "last_price": 0.009966,
+      "max_price": 0.009966,
+      "min_price": 0.009966,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 8.64,
+      "vol15": 39971.3,
+      "med15": 2892.2,
+      "vol_med_x": 13.82,
+      "spread_pct": 0.22,
+      "wick_pct": 13.8,
+      "ofi": 0.22,
+      "ask_wall_ratio": 0.63,
+      "taker_buy_pct": 51.3
     }
   ]
 }
