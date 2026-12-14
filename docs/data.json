@@ -1,5 +1,5 @@
 {
-  "updated_at": "14.12.2026 15:08 TSİ",
+  "updated_at": "14.12.2026 15:13 TSİ",
   "today": "2026-12-14",
   "rules": {
     "risk_usd": 20.0,
@@ -178,6 +178,30 @@
   ],
   "fake_pumps": [
     {
+      "id": 4,
+      "sym": "VINE-USDT",
+      "coin": "VINE",
+      "detected_ts": 1797250413664,
+      "detected_at": "2026-12-14 15:13",
+      "signal_price": 0.007328,
+      "rise_pct": 8.07,
+      "reasons": [
+        "Fitil(%61)"
+      ],
+      "vol15": 10028.0,
+      "med15": 654.0,
+      "vol_med_x": 15.33,
+      "spread_pct": 0.51,
+      "wick_pct": 60.9,
+      "drop_from_peak_pct": 0.0,
+      "last_price": 0.007328,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-14 15:13"
+    },
+    {
       "id": 3,
       "sym": "CITY-USDT",
       "coin": "CITY",
@@ -195,12 +219,12 @@
       "spread_pct": 0.5,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.1898,
-      "change_pct": -4.67,
+      "last_price": 0.1883,
+      "change_pct": -5.42,
       "max_pct": 0.0,
       "min_pct": -5.93,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 15:08"
+      "updated_at": "2026-12-14 15:13"
     },
     {
       "id": 2,
@@ -220,12 +244,12 @@
       "spread_pct": 0.15,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.0,
-      "last_price": 0.01308,
-      "change_pct": -1.13,
+      "last_price": 0.01311,
+      "change_pct": -0.91,
       "max_pct": 10.13,
       "min_pct": -3.25,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-14 15:08"
+      "updated_at": "2026-12-14 15:13"
     },
     {
       "id": 1,
@@ -245,12 +269,12 @@
       "spread_pct": 0.11,
       "wick_pct": 22.2,
       "drop_from_peak_pct": 2.03,
-      "last_price": 0.0351,
-      "change_pct": 0.8,
+      "last_price": 0.03506,
+      "change_pct": 0.69,
       "max_pct": 6.52,
       "min_pct": -2.21,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-14 15:08"
+      "updated_at": "2026-12-14 15:13"
     }
   ],
   "blocked": [
