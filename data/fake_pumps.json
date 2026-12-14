@@ -1,5 +1,5 @@
 {
-  "next_id": 4,
+  "next_id": 5,
   "items": [
     {
       "id": 1,
@@ -18,12 +18,12 @@
       "spread_pct": 0.07,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.35,
-      "last_price": 0.04135,
-      "change_pct": -3.21,
+      "last_price": 0.04138,
+      "change_pct": -3.14,
       "max_pct": 0.37,
       "min_pct": -6.34,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 01:50"
+      "updated_at": "2026-12-15 01:55"
     },
     {
       "id": 2,
@@ -48,7 +48,7 @@
       "max_pct": 0.1,
       "min_pct": -3.64,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 01:50"
+      "updated_at": "2026-12-15 01:55"
     },
     {
       "id": 3,
@@ -68,12 +68,38 @@
       "spread_pct": 0.89,
       "wick_pct": 54.2,
       "drop_from_peak_pct": 0.65,
-      "last_price": 0.005469,
-      "change_pct": -6.0,
+      "last_price": 0.005426,
+      "change_pct": -6.74,
       "max_pct": 5.74,
       "min_pct": -9.08,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-15 01:50"
+      "updated_at": "2026-12-15 01:55"
+    },
+    {
+      "id": 4,
+      "sym": "LRC-USDT",
+      "coin": "LRC",
+      "detected_ts": 1797288901170,
+      "detected_at": "2026-12-15 01:55",
+      "signal_price": 0.005426,
+      "rise_pct": 5.02,
+      "reasons": [
+        "Düşük24sVol(<$300K)",
+        "HacimMed(1.0x<3x[AYI])",
+        "BayatTepe(-%2.6)"
+      ],
+      "vol15": 12058.0,
+      "med15": 12286.6,
+      "vol_med_x": 0.98,
+      "spread_pct": 0.17,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 2.55,
+      "last_price": 0.005426,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-15 01:55"
     }
   ]
 }
