@@ -1,5 +1,5 @@
 {
-  "updated_at": "15.12.2026 04:15 TSİ",
+  "updated_at": "15.12.2026 04:20 TSİ",
   "today": "2026-12-15",
   "primary_channel": "B",
   "rules": {
@@ -139,12 +139,12 @@
       "spread_pct": 0.21,
       "wick_pct": 72.5,
       "drop_from_peak_pct": 0.44,
-      "last_price": 0.06664,
-      "change_pct": -2.13,
-      "max_pct": 0.0,
+      "last_price": 0.06905,
+      "change_pct": 1.41,
+      "max_pct": 1.41,
       "min_pct": -2.13,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 04:15"
+      "updated_at": "2026-12-15 04:20"
     },
     {
       "id": 9,
@@ -164,12 +164,12 @@
       "spread_pct": 0.21,
       "wick_pct": 31.2,
       "drop_from_peak_pct": 0.26,
-      "last_price": 0.05835,
-      "change_pct": -3.76,
+      "last_price": 0.05819,
+      "change_pct": -4.02,
       "max_pct": 0.0,
-      "min_pct": -3.76,
+      "min_pct": -4.02,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 04:15"
+      "updated_at": "2026-12-15 04:20"
     },
     {
       "id": 8,
@@ -188,12 +188,12 @@
       "spread_pct": 0.1,
       "wick_pct": 28.6,
       "drop_from_peak_pct": 0.25,
-      "last_price": 0.004126,
-      "change_pct": 3.05,
+      "last_price": 0.00411,
+      "change_pct": 2.65,
       "max_pct": 5.19,
       "min_pct": 0.0,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-15 04:15"
+      "updated_at": "2026-12-15 04:20"
     },
     {
       "id": 7,
@@ -214,12 +214,12 @@
       "spread_pct": 0.29,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.03,
-      "last_price": 0.06811,
-      "change_pct": -0.45,
+      "last_price": 0.06834,
+      "change_pct": -0.12,
       "max_pct": 1.83,
       "min_pct": -1.59,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-15 04:15"
+      "updated_at": "2026-12-15 04:20"
     },
     {
       "id": 6,
@@ -238,12 +238,12 @@
       "spread_pct": 0.4,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.03139,
-      "change_pct": -10.57,
+      "last_price": 0.03145,
+      "change_pct": -10.4,
       "max_pct": 0.0,
       "min_pct": -10.83,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 04:15"
+      "updated_at": "2026-12-15 04:20"
     },
     {
       "id": 5,
@@ -262,12 +262,12 @@
       "spread_pct": 0.83,
       "wick_pct": 4.2,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.05835,
-      "change_pct": -8.7,
+      "last_price": 0.05819,
+      "change_pct": -8.95,
       "max_pct": 4.68,
       "min_pct": -9.4,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 04:15"
+      "updated_at": "2026-12-15 04:20"
     },
     {
       "id": 4,
@@ -288,12 +288,12 @@
       "spread_pct": 0.17,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.55,
-      "last_price": 0.005439,
-      "change_pct": 0.24,
+      "last_price": 0.005467,
+      "change_pct": 0.76,
       "max_pct": 2.25,
       "min_pct": -1.16,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-15 04:15"
+      "updated_at": "2026-12-15 04:20"
     },
     {
       "id": 3,
@@ -313,12 +313,12 @@
       "spread_pct": 0.89,
       "wick_pct": 54.2,
       "drop_from_peak_pct": 0.65,
-      "last_price": 0.005439,
-      "change_pct": -6.51,
+      "last_price": 0.005467,
+      "change_pct": -6.03,
       "max_pct": 5.74,
       "min_pct": -9.08,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-15 04:15"
+      "updated_at": "2026-12-15 04:20"
     },
     {
       "id": 2,
@@ -343,7 +343,7 @@
       "max_pct": 0.1,
       "min_pct": -3.99,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 04:15"
+      "updated_at": "2026-12-15 04:20"
     },
     {
       "id": 1,
@@ -362,12 +362,12 @@
       "spread_pct": 0.07,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.35,
-      "last_price": 0.04177,
-      "change_pct": -2.22,
+      "last_price": 0.04148,
+      "change_pct": -2.9,
       "max_pct": 0.56,
       "min_pct": -6.34,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 04:15"
+      "updated_at": "2026-12-15 04:20"
     }
   ],
   "blocked": [
