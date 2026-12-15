@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 15.12.2026 03:55 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$45,652` · 1G EMA200 `$70,511` · Min Hacim `3x`)
+> **Son Güncelleme:** 15.12.2026 04:00 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$45,652` · 1G EMA200 `$70,511` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet
 
@@ -33,14 +33,14 @@ _Henüz kapanan işlem yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 8 | **BIGTIME** | 12-15 03:20 | KırmızıMum | 8.7x | 0.004004 → 0.004161 | +3.9% | +0.0% / +5.2% | ⚠️ Kaçan Fırsat |
-| 7 | **BARD** | 12-15 03:15 | Düşük24sVol(<$300K), BayatTepe(-%2.0), KırmızıMum | 6.3x | 0.06842 → 0.0692 | +1.1% | -1.6% / +1.1% | ⏳ İzleniyor |
-| 6 | **WET** | 12-15 03:10 | SatıcıBaskın(OFI:-0.13) | 46.4x | 0.0351 → 0.03133 | -10.7% | -10.7% / +0.0% | ✅ Haklı Eleme |
-| 5 | **CFG** | 12-15 03:00 | Düşük24sVol(<$300K) | 292.3x | 0.06391 → 0.05809 | -9.1% | -9.4% / +4.7% | ✅ Haklı Eleme |
-| 4 | **LRC** | 12-15 01:55 | Düşük24sVol(<$300K), HacimMed(1.0x<3x[AYI]), BayatTepe(-%2.6) | 1.0x | 0.005426 → 0.005401 | -0.5% | -1.2% / +2.2% | ⏳ İzleniyor |
-| 3 | **LRC** | 12-15 00:55 | Düşük24sVol(<$300K), KırmızıMum | 191.1x | 0.005818 → 0.005401 | -7.2% | -9.1% / +5.7% | ⚠️ Kaçan Fırsat |
+| 8 | **BIGTIME** | 12-15 03:20 | KırmızıMum | 8.7x | 0.004004 → 0.004149 | +3.6% | +0.0% / +5.2% | ⚠️ Kaçan Fırsat |
+| 7 | **BARD** | 12-15 03:15 | Düşük24sVol(<$300K), BayatTepe(-%2.0), KırmızıMum | 6.3x | 0.06842 → 0.06967 | +1.8% | -1.6% / +1.8% | ⏳ İzleniyor |
+| 6 | **WET** | 12-15 03:10 | SatıcıBaskın(OFI:-0.13) | 46.4x | 0.0351 → 0.03148 | -10.3% | -10.7% / +0.0% | ✅ Haklı Eleme |
+| 5 | **CFG** | 12-15 03:00 | Düşük24sVol(<$300K) | 292.3x | 0.06391 → 0.05915 | -7.5% | -9.4% / +4.7% | ✅ Haklı Eleme |
+| 4 | **LRC** | 12-15 01:55 | Düşük24sVol(<$300K), HacimMed(1.0x<3x[AYI]), BayatTepe(-%2.6) | 1.0x | 0.005426 → 0.00541 | -0.3% | -1.2% / +2.2% | ⏳ İzleniyor |
+| 3 | **LRC** | 12-15 00:55 | Düşük24sVol(<$300K), KırmızıMum | 191.1x | 0.005818 → 0.00541 | -7.0% | -9.1% / +5.7% | ⚠️ Kaçan Fırsat |
 | 2 | **ARG** | 12-15 00:30 | Spread(%1.0), Düşük24sVol(<$300K) | 9.0x | 0.07261 → 0.07041 | -3.0% | -4.0% / +0.1% | ✅ Haklı Eleme |
-| 1 | **STRK** | 12-14 21:15 | KırmızıMum | 12.6x | 0.04272 → 0.0429 | +0.4% | -6.3% / +0.6% | ✅ Haklı Eleme |
+| 1 | **STRK** | 12-14 21:15 | KırmızıMum | 12.6x | 0.04272 → 0.04287 | +0.3% | -6.3% / +0.6% | ✅ Haklı Eleme |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
