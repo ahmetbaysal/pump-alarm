@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 15.12.2026 19:11 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$45,026` · 1G EMA200 `$70,256` · Min Hacim `3x`)
+> **Son Güncelleme:** 15.12.2026 19:12 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$45,006` · 1G EMA200 `$70,256` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet
 
@@ -34,22 +34,22 @@ _Henüz kapanan işlem yok._
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
 | 32 | **AEON** | 12-15 18:06 | Düşük24sVol(<$300K), BayatTepe(-%2.7), KırmızıMum | 39.6x | 0.01226 → 0.01199 | -2.2% | -3.5% / +0.0% | ✅ Haklı Eleme |
-| 31 | **PROMPT** | 12-15 18:01 | Düşük24sVol(<$300K), Fitil(%79) | 10.5x | 0.00842 → 0.00798 | -5.2% | -5.2% / +0.0% | ✅ Haklı Eleme |
+| 31 | **PROMPT** | 12-15 18:01 | Düşük24sVol(<$300K), Fitil(%79) | 10.5x | 0.00842 → 0.00802 | -4.8% | -5.2% / +0.0% | ✅ Haklı Eleme |
 | 30 | **VELO** | 12-15 17:36 | Düşük24sVol(<$300K) | 171.6x | 0.002006 → 0.001994 | -0.6% | -4.3% / +0.1% | ✅ Haklı Eleme |
-| 29 | **LSK** | 12-15 17:11 | Düşük24sVol(<$300K) | 311.3x | 0.11775 → 0.12035 | +2.2% | -0.3% / +3.7% | ⏳ İzleniyor |
+| 29 | **LSK** | 12-15 17:11 | Düşük24sVol(<$300K) | 311.3x | 0.11775 → 0.12002 | +1.9% | -0.3% / +3.7% | ⏳ İzleniyor |
 | 28 | **SCR** | 12-15 16:31 | Düşük24sVol(<$300K) | 160.2x | 0.0164 → 0.01549 | -5.5% | -9.9% / +1.2% | ✅ Haklı Eleme |
-| 27 | **MAGIC** | 12-15 15:16 | HacimMed(1.2x<3x[AYI]) | 1.2x | 0.0723 → 0.07062 | -2.3% | -2.8% / +1.4% | ✅ Haklı Eleme |
-| 26 | **STRK** | 12-15 15:06 | BayatTepe(-%1.8), KırmızıMum | 4.0x | 0.04438 → 0.04385 | -1.2% | -4.0% / +9.8% | ⚠️ Kaçan Fırsat |
-| 25 | **PNUT** | 12-15 14:41 | SatıcıBaskın(OFI:-0.03), TakerSatış(%29<%50) | 7.6x | 0.01996 → 0.0189 | -5.3% | -8.5% / +0.0% | ✅ Haklı Eleme |
+| 27 | **MAGIC** | 12-15 15:16 | HacimMed(1.2x<3x[AYI]) | 1.2x | 0.0723 → 0.07059 | -2.4% | -2.8% / +1.4% | ✅ Haklı Eleme |
+| 26 | **STRK** | 12-15 15:06 | BayatTepe(-%1.8), KırmızıMum | 4.0x | 0.04438 → 0.04389 | -1.1% | -4.0% / +9.8% | ⚠️ Kaçan Fırsat |
+| 25 | **PNUT** | 12-15 14:41 | SatıcıBaskın(OFI:-0.03), TakerSatış(%29<%50) | 7.6x | 0.01996 → 0.019 | -4.8% | -8.5% / +0.0% | ✅ Haklı Eleme |
 | 24 | **MERL** | 12-15 14:21 | Düşük24sVol(<$300K), KırmızıMum | 6.2x | 0.02561 → 0.0248 | -3.2% | -3.4% / +0.0% | ✅ Haklı Eleme |
-| 23 | **MEME** | 12-15 13:46 | HacimMed(0.8x<3x[AYI]), KırmızıMum | 0.8x | 0.0004 → 0.000357 | -10.8% | -11.4% / +1.3% | ✅ Haklı Eleme |
+| 23 | **MEME** | 12-15 13:46 | HacimMed(0.8x<3x[AYI]), KırmızıMum | 0.8x | 0.0004 → 0.000358 | -10.5% | -11.4% / +1.3% | ✅ Haklı Eleme |
 | 22 | **JOE** | 12-15 13:16 | Düşük24sVol(<$300K), Hacim24s(0.9x<1.5x), BayatTepe(-%2.5) | 5.9x | 0.02348 → 0.02196 | -6.5% | -7.7% / +0.5% | ✅ Haklı Eleme |
-| 21 | **MEME** | 12-15 12:46 | BayatTepe(-%1.8) | 5.2x | 0.0003743 → 0.000357 | -4.6% | -5.3% / +15.3% | ⚠️ Kaçan Fırsat |
+| 21 | **MEME** | 12-15 12:46 | BayatTepe(-%1.8) | 5.2x | 0.0003743 → 0.000358 | -4.3% | -5.3% / +15.3% | ⚠️ Kaçan Fırsat |
 | 20 | **YB** | 12-15 11:56 | Düşük24sVol(<$300K), BayatTepe(-%1.9) | 18.2x | 0.05966 → 0.06025 | +1.0% | -0.6% / +2.4% | ⏳ İzleniyor |
 | 19 | **SPACE** | 12-15 11:36 | Düşük24sVol(<$300K) | 8.8x | 0.003265 → 0.003275 | +0.3% | -3.2% / +1.0% | ✅ Haklı Eleme |
-| 18 | **PROMPT** | 12-15 10:16 | TakerSatış(%27.6<%50) | 13.6x | 0.0085 → 0.00798 | -6.1% | -6.1% / +0.1% | ✅ Haklı Eleme |
+| 18 | **PROMPT** | 12-15 10:16 | TakerSatış(%27.6<%50) | 13.6x | 0.0085 → 0.00802 | -5.7% | -6.1% / +0.1% | ✅ Haklı Eleme |
 | 17 | **CFG** | 12-15 08:56 | HacimMed(1.9x<3x[AYI]), BayatTepe(-%1.5) | 1.9x | 0.05482 → 0.051 | -7.0% | -8.5% / +1.8% | ✅ Haklı Eleme |
-| 16 | **MEME** | 12-15 08:36 | HacimMed(1.9x<3x[AYI]), KırmızıMum | 1.9x | 0.0003995 → 0.000357 | -10.6% | -12.4% / +8.0% | ✅ Haklı Eleme |
+| 16 | **MEME** | 12-15 08:36 | HacimMed(1.9x<3x[AYI]), KırmızıMum | 1.9x | 0.0003995 → 0.000358 | -10.4% | -12.4% / +8.0% | ✅ Haklı Eleme |
 | 15 | **YB** | 12-15 08:36 | Düşük24sVol(<$300K), HacimMed(1.6x<3x[AYI]) | 1.6x | 0.06174 → 0.06025 | -2.4% | -7.9% / +2.1% | ✅ Haklı Eleme |
 | 14 | **CFG** | 12-15 07:45 | HacimMed(2.8x<3x[AYI]), KırmızıMum | 2.8x | 0.05207 → 0.051 | -2.0% | -3.7% / +7.1% | ✅ Haklı Eleme |
 | 13 | **MEME** | 12-15 07:10 | HacimMed(1.1x<3x[AYI]) | 1.1x | 0.0003831 → 0.0003549 | -7.4% | -8.6% / +12.6% | ✅ Haklı Eleme |
@@ -69,8 +69,10 @@ _Henüz kapanan işlem yok._
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
 - **NAVX**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
+- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 - **SD**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
+- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZIL**: OKX Duyuru: OKX to support ZIL crypto migration
 - **ZKJ**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 
