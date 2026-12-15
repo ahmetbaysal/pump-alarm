@@ -1,2 +1,2 @@
 id,channel,coin,sym,category,status,opened_at,closed_at,size_usd,risk_usd,sl_pct,tp_pct,limit_price,entry_price,tp_price,sl_price,exit_price,last_price,pnl_usd,pnl_pct,unrealized_pnl_usd,be_active,fee_pct,vol15,med15,vol_med_x,spread_pct,wick_pct,ofi,ask_wall_ratio,taker_buy_pct
-1,B,BASED,BASED-USDT,MEME,PENDING,2026-12-15 21:11,,775.19,20.0,2.58,6.45,0.04888,0.04888,0.05203276,0.047618896,,0.05014,0.0,0.0,0.0,False,0.1,183122.8,45000.0,4.07,0.219,0.0,-0.0,1.01,58.5
+1,B,BASED,BASED-USDT,MEME,PENDING,2026-12-15 21:11,,775.19,20.0,2.58,6.45,0.04888,0.04888,0.05203276,0.047618896,,0.04979,0.0,0.0,0.0,False,0.1,183122.8,45000.0,4.07,0.219,0.0,-0.0,1.01,58.5
