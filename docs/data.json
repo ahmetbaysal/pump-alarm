@@ -1,5 +1,5 @@
 {
-  "updated_at": "15.12.2026 02:55 TSİ",
+  "updated_at": "15.12.2026 03:00 TSİ",
   "today": "2026-12-15",
   "primary_channel": "B",
   "rules": {
@@ -122,6 +122,30 @@
   "trades": [],
   "fake_pumps": [
     {
+      "id": 5,
+      "sym": "CFG-USDT",
+      "coin": "CFG",
+      "detected_ts": 1797292833473,
+      "detected_at": "2026-12-15 03:00",
+      "signal_price": 0.06391,
+      "rise_pct": 41.39,
+      "reasons": [
+        "Düşük24sVol(<$300K)"
+      ],
+      "vol15": 64000.4,
+      "med15": 219.0,
+      "vol_med_x": 292.29,
+      "spread_pct": 0.83,
+      "wick_pct": 4.2,
+      "drop_from_peak_pct": 0.0,
+      "last_price": 0.06391,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-15 03:00"
+    },
+    {
       "id": 4,
       "sym": "LRC-USDT",
       "coin": "LRC",
@@ -140,12 +164,12 @@
       "spread_pct": 0.17,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.55,
-      "last_price": 0.005495,
-      "change_pct": 1.27,
+      "last_price": 0.005485,
+      "change_pct": 1.09,
       "max_pct": 2.25,
       "min_pct": -1.16,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-15 02:55"
+      "updated_at": "2026-12-15 03:00"
     },
     {
       "id": 3,
@@ -165,12 +189,12 @@
       "spread_pct": 0.89,
       "wick_pct": 54.2,
       "drop_from_peak_pct": 0.65,
-      "last_price": 0.005495,
-      "change_pct": -5.55,
+      "last_price": 0.005485,
+      "change_pct": -5.72,
       "max_pct": 5.74,
       "min_pct": -9.08,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-15 02:55"
+      "updated_at": "2026-12-15 03:00"
     },
     {
       "id": 2,
@@ -195,7 +219,7 @@
       "max_pct": 0.1,
       "min_pct": -3.98,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 02:55"
+      "updated_at": "2026-12-15 03:00"
     },
     {
       "id": 1,
@@ -214,12 +238,12 @@
       "spread_pct": 0.07,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.35,
-      "last_price": 0.04211,
-      "change_pct": -1.43,
+      "last_price": 0.04224,
+      "change_pct": -1.12,
       "max_pct": 0.37,
       "min_pct": -6.34,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-15 02:55"
+      "updated_at": "2026-12-15 03:00"
     }
   ],
   "blocked": [
