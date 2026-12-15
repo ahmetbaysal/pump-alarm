@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 16.12.2026 00:47 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$45,264` · 1G EMA200 `$70,258` · Min Hacim `3x`)
+> **Son Güncelleme:** 16.12.2026 00:47 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$45,329` · 1G EMA200 `$70,259` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet
 
@@ -37,12 +37,12 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 42 | **CFG** | 12-15 23:41 | HacimMed(2.0x<3x[AYI]), Hacim24s(1.4x<1.5x), KırmızıMum | 2.0x | 0.05721 → 0.05761 | +0.7% | -1.0% / +13.1% | ⚠️ Kaçan Fırsat |
+| 42 | **CFG** | 12-15 23:41 | HacimMed(2.0x<3x[AYI]), Hacim24s(1.4x<1.5x), KırmızıMum | 2.0x | 0.05721 → 0.05745 | +0.4% | -1.0% / +13.1% | ⚠️ Kaçan Fırsat |
 | 41 | **SCR** | 12-15 22:56 | Düşük24sVol(<$300K), BayatTepe(-%4.8) | 68.0x | 0.01597 → 0.0154 | -3.6% | -3.6% / +2.0% | ✅ Haklı Eleme |
 | 40 | **JOE** | 12-15 21:56 | Düşük24sVol(<$300K), BayatTepe(-%1.5) | 16.1x | 0.0216 → 0.02147 | -0.6% | -1.8% / +1.4% | ⏳ İzleniyor |
 | 39 | **MEME** | 12-15 21:41 | HacimMed(0.6x<3x[AYI]), Hacim24s(0.4x<1.5x), BayatTepe(-%2.1) | 0.6x | 0.0003747 → 0.0003607 | -3.7% | -3.9% / +2.9% | ✅ Haklı Eleme |
-| 38 | **CFG** | 12-15 21:21 | BayatTepe(-%5.9), KırmızıMum | 46.0x | 0.06585 → 0.05761 | -12.5% | -17.5% / +0.0% | ✅ Haklı Eleme |
-| 37 | **BASED** | 12-15 20:31 | SatıcıBaskın(OFI:-0.08) | 4.9x | 0.04813 → 0.05144 | +6.9% | -0.4% / +8.9% | ⚠️ Kaçan Fırsat |
+| 38 | **CFG** | 12-15 21:21 | BayatTepe(-%5.9), KırmızıMum | 46.0x | 0.06585 → 0.05745 | -12.8% | -17.5% / +0.0% | ✅ Haklı Eleme |
+| 37 | **BASED** | 12-15 20:31 | SatıcıBaskın(OFI:-0.08) | 4.9x | 0.04813 → 0.05149 | +7.0% | -0.4% / +8.9% | ⚠️ Kaçan Fırsat |
 | 36 | **MEME** | 12-15 20:21 | BayatTepe(-%2.9) | 3.1x | 0.0003597 → 0.0003607 | +0.3% | -1.6% / +7.2% | ⚠️ Kaçan Fırsat |
 | 35 | **LSK** | 12-15 19:51 | Düşük24sVol(<$300K) | 4.3x | 0.13155 → 0.1196 | -9.1% | -10.4% / +7.3% | ⚠️ Kaçan Fırsat |
 | 34 | **CITY** | 12-15 19:36 | Spread(%1.3), Düşük24sVol(<$300K), HacimMed(0.0x<3x[AYI]) | 0.0x | 0.1987 → 0.1837 | -7.5% | -8.0% / +0.0% | ✅ Haklı Eleme |
@@ -53,8 +53,8 @@ _Şu anda açık veya bekleyen pozisyon yok._
 | 29 | **LSK** | 12-15 17:11 | Düşük24sVol(<$300K) | 311.3x | 0.11775 → 0.1196 | +1.6% | -0.3% / +19.9% | ⚠️ Kaçan Fırsat |
 | 28 | **SCR** | 12-15 16:31 | Düşük24sVol(<$300K) | 160.2x | 0.0164 → 0.0154 | -6.1% | -9.9% / +1.2% | ✅ Haklı Eleme |
 | 27 | **MAGIC** | 12-15 15:16 | HacimMed(1.2x<3x[AYI]) | 1.2x | 0.0723 → 0.07318 | +1.2% | -2.8% / +3.5% | ✅ Haklı Eleme |
-| 26 | **STRK** | 12-15 15:06 | BayatTepe(-%1.8), KırmızıMum | 4.0x | 0.04438 → 0.04501 | +1.4% | -4.0% / +9.8% | ⚠️ Kaçan Fırsat |
-| 25 | **PNUT** | 12-15 14:41 | SatıcıBaskın(OFI:-0.03), TakerSatış(%29<%50) | 7.6x | 0.01996 → 0.01368 | -31.5% | -33.8% / +0.0% | ✅ Haklı Eleme |
+| 26 | **STRK** | 12-15 15:06 | BayatTepe(-%1.8), KırmızıMum | 4.0x | 0.04438 → 0.04503 | +1.5% | -4.0% / +9.8% | ⚠️ Kaçan Fırsat |
+| 25 | **PNUT** | 12-15 14:41 | SatıcıBaskın(OFI:-0.03), TakerSatış(%29<%50) | 7.6x | 0.01996 → 0.01366 | -31.6% | -33.8% / +0.0% | ✅ Haklı Eleme |
 | 24 | **MERL** | 12-15 14:21 | Düşük24sVol(<$300K), KırmızıMum | 6.2x | 0.02561 → 0.02548 | -0.5% | -3.4% / +0.0% | ✅ Haklı Eleme |
 | 23 | **MEME** | 12-15 13:46 | HacimMed(0.8x<3x[AYI]), KırmızıMum | 0.8x | 0.0004 → 0.0003607 | -9.8% | -11.5% / +1.3% | ✅ Haklı Eleme |
 | 22 | **JOE** | 12-15 13:16 | Düşük24sVol(<$300K), Hacim24s(0.9x<1.5x), BayatTepe(-%2.5) | 5.9x | 0.02348 → 0.02147 | -8.6% | -12.7% / +0.5% | ✅ Haklı Eleme |
@@ -83,10 +83,8 @@ _Şu anda açık veya bekleyen pozisyon yok._
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
 - **NAVX**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
-- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 - **SD**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
-- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZIL**: OKX Duyuru: OKX to support ZIL crypto migration
 - **ZKJ**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 
