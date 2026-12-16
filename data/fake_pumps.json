@@ -1,5 +1,5 @@
 {
-  "next_id": 5,
+  "next_id": 6,
   "items": [
     {
       "id": 1,
@@ -21,12 +21,12 @@
       "spread_pct": 0.12,
       "wick_pct": 63.2,
       "drop_from_peak_pct": 1.51,
-      "last_price": 0.12139,
-      "change_pct": -3.05,
+      "last_price": 0.12272,
+      "change_pct": -1.99,
       "max_pct": 1.27,
       "min_pct": -3.05,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-16 18:27"
+      "updated_at": "2026-12-16 18:32"
     },
     {
       "id": 2,
@@ -47,12 +47,12 @@
       "spread_pct": 0.2,
       "wick_pct": 42.3,
       "drop_from_peak_pct": 3.84,
-      "last_price": 0.03327,
-      "change_pct": -7.07,
+      "last_price": 0.03302,
+      "change_pct": -7.77,
       "max_pct": 1.28,
-      "min_pct": -7.07,
+      "min_pct": -7.77,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-16 18:27"
+      "updated_at": "2026-12-16 18:32"
     },
     {
       "id": 3,
@@ -75,12 +75,12 @@
       "spread_pct": 1.21,
       "wick_pct": 38.5,
       "drop_from_peak_pct": 3.57,
-      "last_price": 0.0092,
-      "change_pct": 0.11,
-      "max_pct": 0.44,
+      "last_price": 0.00956,
+      "change_pct": 4.03,
+      "max_pct": 4.03,
       "min_pct": -5.22,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-16 18:27"
+      "updated_at": "2026-12-16 18:32"
     },
     {
       "id": 4,
@@ -101,12 +101,39 @@
       "spread_pct": 0.3,
       "wick_pct": 21.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.08304,
-      "change_pct": -1.04,
+      "last_price": 0.08345,
+      "change_pct": -0.55,
       "max_pct": 0.0,
       "min_pct": -1.75,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-16 18:27"
+      "updated_at": "2026-12-16 18:32"
+    },
+    {
+      "id": 5,
+      "sym": "PNUT-USDT",
+      "coin": "PNUT",
+      "detected_ts": 1797435154160,
+      "detected_at": "2026-12-16 18:32",
+      "signal_price": 0.00956,
+      "rise_pct": 7.52,
+      "reasons": [
+        "HacimMed(1.0x<3x[AYI])",
+        "Hacim24s(0.4x<1.8x)",
+        "BayatTepe(-%1.6)",
+        "MakroAYI(LongKapalı)"
+      ],
+      "vol15": 8161.8,
+      "med15": 8420.0,
+      "vol_med_x": 0.97,
+      "spread_pct": 0.74,
+      "wick_pct": 32.8,
+      "drop_from_peak_pct": 1.65,
+      "last_price": 0.00956,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-16 18:32"
     }
   ]
 }
