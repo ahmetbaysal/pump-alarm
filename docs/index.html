@@ -48,15 +48,15 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>OKX Pump Alarmı &amp; v4 ML Simülasyon Paneli</h1>
+      <h1>OKX Pump Alarmı &amp; v5 All-Weather Quant Paneli</h1>
       <div class="sub" id="meta">Yükleniyor...</div>
     </div>
     <div class="actions">
       <button class="btn" onclick="loadData()">Yenile</button>
       <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/RAPOR.md" target="_blank">RAPOR.md</a>
-      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/benchmarks/v1_to_v4_benchmark.md" target="_blank">Benchmark</a>
+      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/benchmarks/v5_may_jul_2026_benchmark.md" target="_blank">60g Benchmark</a>
+      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/archive/v4_2026-12-15/RAPOR.md" target="_blank">v4 Arşivi</a>
       <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/archive/v3_2026-12-14/RAPOR.md" target="_blank">v3 Arşivi</a>
-      <a class="btn" href="https://github.com/ahmetbaysal/pump-alarm/blob/main/archive/v2_2026-12-14/RAPOR.md" target="_blank">v2 Arşivi</a>
     </div>
   </header>
 
@@ -66,8 +66,9 @@
     <div class="box-head">
       <h2 class="box-title">Kümülatif Kâr / Zarar Eğrisi</h2>
       <div class="actions">
-        <button class="btn active" id="chB" onclick="setChan('B')">Kanal B (ML + Fib 0.5)</button>
-        <button class="btn" id="chA" onclick="setChan('A')">Kanal A (Mom)</button>
+        <button class="btn active" id="chALL" onclick="setChan('ALL')">Toplam Portföy</button>
+        <button class="btn" id="chB" onclick="setChan('B')">Kanal B (OTE Long)</button>
+        <button class="btn" id="chS" onclick="setChan('S')">Kanal S (SWAP Short)</button>
         <button class="btn active" id="modeR" onclick="setMode('r')">R Cinsinden</button>
         <button class="btn" id="modeUSD" onclick="setMode('usd')">Dolar ($)</button>
       </div>
@@ -84,8 +85,9 @@
       <button class="btn" data-tab="blocked" onclick="setTab('blocked',this)">Delist / Engelli</button>
       <select class="btn" id="chanFilter" onchange="renderTable()">
         <option value="ALL">Kanal: Tümü</option>
+        <option value="B">Kanal B (OTE Long)</option>
+        <option value="S">Kanal S (SWAP Short)</option>
         <option value="A">Kanal A (Momentum)</option>
-        <option value="B">Kanal B (Pullback Fib)</option>
       </select>
       <input class="search" id="q" placeholder="Coin ara (örn. VINE, JOE)..." oninput="renderTable()">
     </div>
@@ -94,7 +96,7 @@
 </div>
 
 <script>
-let DATA = null, MODE = 'r', CHAN = 'B', TAB = 'today';
+let DATA = null, MODE = 'r', CHAN = 'ALL', TAB = 'today';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fmtUSD = v => (v >= 0 ? '+$' : '-$') + Math.abs(Number(v || 0)).toFixed(2);
@@ -111,8 +113,10 @@ function setMode(m) {
 
 function setChan(c) {
   CHAN = c;
-  document.getElementById('chA').classList.toggle('active', c === 'A');
-  document.getElementById('chB').classList.toggle('active', c === 'B');
+  ['ALL','B','S'].forEach(k => {
+    const el = document.getElementById('ch' + k);
+    if (el) el.classList.toggle('active', c === k);
+  });
   renderChart();
 }
 
@@ -124,19 +128,16 @@ function setTab(t, btn) {
 }
 
 function renderKPIs() {
-  const s = DATA.summary || {}, sb = DATA.summary_b || {}, sf = DATA.safety || {}, mc = DATA.macro || {}, ml = DATA.ml || {}, rl = DATA.rules || {};
+  const sa = DATA.summary_all || {}, sb = DATA.summary_b || {}, ss = DATA.summary_s || {}, sf = DATA.safety || {}, mc = DATA.macro || {};
   const tripped = sf.circuit_tripped ? 'FRENLENDİ ⛔' : 'Aktif ✅';
-  const macVal = mc.regime ? `${mc.regime} (${mc.req_vol_med_x || 1.5}x)` : '—';
-  const macSub = mc.btc_price ? `BTC $${Number(mc.btc_price).toLocaleString()} · 1G EMA200 $${Number(mc.ema200_1d || 0).toLocaleString()}` : 'Makro rejim bekleniyor';
-  const pri = (DATA.primary_channel === 'A') ? s : sb;
-  const mlVal = ml.mode ? `${ml.mode === 'online_adaptive' ? 'Canlı Adaptif' : '44g Prior'} (${ml.n_live || 0})` : 'Aktif';
-  const mlSub = `Eşik P(Win) ≥ %${((rl.ml_min_prob ?? 0.28) * 100).toFixed(0)} · 24s Vol ≥ $${((rl.min_vol_24h ?? 300000)/1000).toFixed(0)}K`;
+  const macVal = mc.regime ? `${mc.regime} (7g ${mc.btc_ret_7d >= 0 ? '+' : ''}${mc.btc_ret_7d || 0}%)` : '—';
+  const macSub = mc.btc_price ? `BTC $${Number(mc.btc_price).toLocaleString()} · TSMOM Short: ${mc.tsmom_bear ? 'AKTİF' : 'Beklemede'}` : 'Makro rejim bekleniyor';
   const cards = [
-    ['Kanal B Net (ML + Fib 0.5)', `${fmtR(sb.net_total_r || 0)}`, `${fmtUSD(sb.net_total || 0)} · ${sb.tp || 0} TP / ${sb.sl || 0} SL · ${sb.pending || 0} bekler`, (sb.net_total || 0) >= 0 ? 'var(--g)' : 'var(--r)'],
-    ['Çevrimiçi ML Modeli', mlVal, mlSub, 'var(--b)'],
-    ['BTC Makro Rejimi', macVal, macSub, mc.regime === 'AYI' ? 'var(--r)' : (mc.regime === 'BOĞA' ? 'var(--g)' : 'var(--y)')],
-    ['Aktif / Fren (Ana Kanal)', `${(pri.open || 0) + (pri.pending || 0)} / ${sf.max_open || 5}`, `Bugün: ${fmtR(sf.today_pnl_r || 0)} · ${tripped}`, 'var(--y)'],
-    ['Elenen / Fake Filtresi', `${(DATA.fake_pumps || []).length} kayıt`, `${(DATA.blocked || []).length} delist/haber · Kanal A: ${rl.enable_market_a ? 'Açık' : 'Kapalı'}`, 'var(--tx)'],
+    ['Toplam Portföy (B + S)', `${fmtR(sa.net_total_r || 0)}`, `${fmtUSD(sa.net_total || 0)} · %${sa.win_rate || 0} Başarı`, (sa.net_total || 0) >= 0 ? 'var(--g)' : 'var(--r)'],
+    ['Kanal B (OTE 0.65 Long)', `${fmtR(sb.net_total_r || 0)}`, `${fmtUSD(sb.net_total || 0)} · ${sb.tp || 0}K / ${sb.sl || 0}Z · ${sb.pending || 0} bekler`, (sb.net_total || 0) >= 0 ? 'var(--g)' : 'var(--r)'],
+    ['Kanal S (SWAP Short)', `${fmtR(ss.net_total_r || 0)}`, `${fmtUSD(ss.net_total || 0)} · ${ss.tp || 0}K / ${ss.sl || 0}Z · ${ss.open || 0} açık`, (ss.net_total || 0) >= 0 ? 'var(--g)' : 'var(--r)'],
+    ['BTC Makro & TSMOM', macVal, macSub, mc.regime === 'AYI' ? 'var(--r)' : (mc.regime === 'BOĞA' ? 'var(--g)' : 'var(--y)')],
+    ['Elenen / Delist Filtresi', `${(DATA.fake_pumps || []).length} kayıt`, `${(DATA.blocked || []).length} delist engelli · ${tripped}`, 'var(--tx)'],
   ];
   document.getElementById('kpis').innerHTML = cards.map(([l,v,sub,c]) =>
     `<div class="kpi"><div class="lbl">${l}</div><div class="val" style="color:${c}">${v}</div><div class="subv">${sub}</div></div>`
@@ -144,7 +145,7 @@ function renderKPIs() {
 }
 
 function renderChart() {
-  const curve = (CHAN === 'B' ? DATA.equity_curve_b : DATA.equity_curve) || [];
+  const curve = (CHAN === 'ALL' ? DATA.equity_curve_all : (CHAN === 'S' ? DATA.equity_curve_s : DATA.equity_curve_b)) || [];
   const el = document.getElementById('chart');
   if (!curve.length) {
     el.innerHTML = `<div class="empty">Kanal ${CHAN} için henüz kapanan işlem yok — ilk işlem kapandığında kümülatif ${MODE === 'r' ? 'R' : '$'} eğrisi burada çizilecek.</div>`;
@@ -201,8 +202,8 @@ function renderTable() {
       <th class="num">Giriş / Limit</th><th class="num">TP Hedef</th><th class="num">SL Stop</th><th class="num">Son / Çıkış</th>
       <th class="num">Hacim / OFI / Taker</th><th class="num">K/Z (R)</th><th class="num">K/Z ($)</th>
     </tr></thead><tbody>${rows.map(t => {
-      const slTxt = t.be_active ? `${fmtPx(t.entry_price)} (BE)` : fmtPx(t.sl_price);
-      const chTxt = (t.channel || 'A') === 'B' ? 'B · Fib0.5' : 'A · Mom';
+      const slTxt = fmtPx(t.cur_sl_price || t.sl_price) + (t.partial_done ? ' (Trail)' : '');
+      const chTxt = (t.channel || 'B') === 'S' ? 'S · Short' : ((t.channel || 'B') === 'B' ? 'B · OTE0.65' : 'A · Mom');
       const micro = [t.vol_med_x ? `${t.vol_med_x}x` : '', t.ofi != null ? `OFI:${t.ofi}` : '', t.taker_buy_pct != null ? `T:%${t.taker_buy_pct}` : ''].filter(Boolean).join(' · ');
       return `<tr>
         <td>${t.id}</td><td>${chTxt}</td><td><strong>${esc(t.coin)}</strong></td>

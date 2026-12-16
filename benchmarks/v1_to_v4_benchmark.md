@@ -41,3 +41,4 @@ Tüm Walk-Forward ML testleri **yalnızca işlem açılış saatinden önce kapa
 2. **`MIN_VOL_24H = $300,000`** zorunluluğu eklendi (sığ manipülasyon pump'ları elendi).
 3. **Saf Python Çevrimiçi L2 Ridge Lojistik Regresyon (`ml_scorer.py`)** eklendi (`P(Win) >= %28` eşiği; canlı kapanan işlemler biriktikçe 45 günlük zaman-zayıflaması ile kendi kendini günceller).
 4. **1m Tutarlılık:** Aday sinyallerde 15m `RSI(14)` ve OKX 24s `pos_24h` ölçülür; `ML < %28` sinyaller `data/fake_pumps.json`'a kaydedilerek izlenir.
+
