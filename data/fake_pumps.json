@@ -21,12 +21,12 @@
       "spread_pct": 0.12,
       "wick_pct": 63.2,
       "drop_from_peak_pct": 1.51,
-      "last_price": 0.12222,
-      "change_pct": -2.39,
+      "last_price": 0.12112,
+      "change_pct": -3.27,
       "max_pct": 1.27,
-      "min_pct": -3.05,
+      "min_pct": -3.27,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-16 18:37"
+      "updated_at": "2026-12-16 18:42"
     },
     {
       "id": 2,
@@ -47,12 +47,12 @@
       "spread_pct": 0.2,
       "wick_pct": 42.3,
       "drop_from_peak_pct": 3.84,
-      "last_price": 0.0333,
-      "change_pct": -6.98,
+      "last_price": 0.03291,
+      "change_pct": -8.07,
       "max_pct": 1.28,
-      "min_pct": -7.77,
+      "min_pct": -8.07,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-16 18:37"
+      "updated_at": "2026-12-16 18:42"
     },
     {
       "id": 3,
@@ -75,12 +75,12 @@
       "spread_pct": 1.21,
       "wick_pct": 38.5,
       "drop_from_peak_pct": 3.57,
-      "last_price": 0.00979,
-      "change_pct": 6.53,
+      "last_price": 0.00975,
+      "change_pct": 6.09,
       "max_pct": 6.53,
       "min_pct": -5.22,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-16 18:37"
+      "updated_at": "2026-12-16 18:42"
     },
     {
       "id": 4,
@@ -101,12 +101,12 @@
       "spread_pct": 0.3,
       "wick_pct": 21.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.08242,
-      "change_pct": -1.78,
+      "last_price": 0.08285,
+      "change_pct": -1.26,
       "max_pct": 0.0,
       "min_pct": -1.78,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-16 18:37"
+      "updated_at": "2026-12-16 18:42"
     },
     {
       "id": 5,
@@ -128,12 +128,12 @@
       "spread_pct": 0.74,
       "wick_pct": 32.8,
       "drop_from_peak_pct": 1.65,
-      "last_price": 0.00979,
-      "change_pct": 2.41,
+      "last_price": 0.00975,
+      "change_pct": 1.99,
       "max_pct": 2.41,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-16 18:37"
+      "updated_at": "2026-12-16 18:42"
     }
   ]
 }
