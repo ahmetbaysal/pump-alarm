@@ -1,5 +1,5 @@
 {
-  "updated_at": "16.12.2026 17:30 TSİ",
+  "updated_at": "16.12.2026 17:32 TSİ",
   "today": "2026-12-16",
   "primary_channel": "ALL",
   "rules": {
@@ -28,11 +28,11 @@
   },
   "macro": {
     "regime": "AYI",
-    "btc_price": 43516.9,
-    "ema50_4h": 46636.5,
-    "ema200_1d": 70240.7,
-    "btc_ret_24h": -3.43,
-    "btc_ret_7d": -13.96,
+    "btc_price": 43658.8,
+    "ema50_4h": 46637.9,
+    "ema200_1d": 70242.1,
+    "btc_ret_24h": -3.12,
+    "btc_ret_7d": -13.68,
     "tsmom_bear": true,
     "req_vol_med_x": 3.0
   },
@@ -115,7 +115,7 @@
     "open": 0,
     "pending": 0,
     "expired": 0,
-    "tp": 1,
+    "tp": 0,
     "sl": 0,
     "be": 0,
     "win_rate": 0.0,
@@ -167,7 +167,89 @@
   "today_trades": [],
   "daily": [],
   "trades": [],
-  "fake_pumps": [],
+  "fake_pumps": [
+    {
+      "id": 3,
+      "sym": "PNUT-USDT",
+      "coin": "PNUT",
+      "detected_ts": 1797431554158,
+      "detected_at": "2026-12-16 17:32",
+      "signal_price": 0.00919,
+      "rise_pct": 7.6,
+      "reasons": [
+        "Spread(%1.2)",
+        "HacimMed(1.2x<3x[AYI])",
+        "Hacim24s(1.0x<1.8x)",
+        "BayatTepe(-%3.6)",
+        "MakroAYI(LongKapalı)"
+      ],
+      "vol15": 22355.7,
+      "med15": 18961.8,
+      "vol_med_x": 1.18,
+      "spread_pct": 1.21,
+      "wick_pct": 38.5,
+      "drop_from_peak_pct": 3.57,
+      "last_price": 0.00919,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-16 17:32"
+    },
+    {
+      "id": 2,
+      "sym": "PARTI-USDT",
+      "coin": "PARTI",
+      "detected_ts": 1797431554158,
+      "detected_at": "2026-12-16 17:32",
+      "signal_price": 0.0358,
+      "rise_pct": 10.41,
+      "reasons": [
+        "Düşük24sVol(<$300K)",
+        "BayatTepe(-%3.8)",
+        "MakroAYI(LongKapalı)"
+      ],
+      "vol15": 87255.1,
+      "med15": 390.2,
+      "vol_med_x": 223.64,
+      "spread_pct": 0.2,
+      "wick_pct": 42.3,
+      "drop_from_peak_pct": 3.84,
+      "last_price": 0.0358,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-16 17:32"
+    },
+    {
+      "id": 1,
+      "sym": "GRVT-USDT",
+      "coin": "GRVT",
+      "detected_ts": 1797431554158,
+      "detected_at": "2026-12-16 17:32",
+      "signal_price": 0.12521,
+      "rise_pct": 7.72,
+      "reasons": [
+        "HacimMed(1.7x<3x[AYI])",
+        "BayatTepe(-%1.5)",
+        "Fitil(%63)",
+        "MakroAYI(LongKapalı)"
+      ],
+      "vol15": 118955.5,
+      "med15": 72041.8,
+      "vol_med_x": 1.65,
+      "spread_pct": 0.12,
+      "wick_pct": 63.2,
+      "drop_from_peak_pct": 1.51,
+      "last_price": 0.12521,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-16 17:32"
+    }
+  ],
   "blocked": [
     {
       "coin": "NAVX",
