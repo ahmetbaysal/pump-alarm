@@ -11,10 +11,10 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style></defs>
 <rect width="900" height="575" rx="12" fill="#0d1117" stroke="#30363d"/>
 <text x="24" y="30" class="title">v5 All-Weather Quant K/Z (Kanal B OTE 0.65 Long + Kanal S SWAP Short · 1R=$20 · %0.1 Kom.)</text>
-<text x="24" y="48" class="sub">24s VWAP · +%1.6R Kısmi + Chandelier ATR · TSMOM Ayı Short (2.2R) · 24s Vol ≥$300K · BTC:AYI(3x) · 16.12.2026 20:32 TSİ</text>
+<text x="24" y="48" class="sub">24s VWAP · +%1.6R Kısmi + Chandelier ATR · TSMOM Ayı Short (2.2R) · 24s Vol ≥$300K · BTC:AYI(3x) · 16.12.2026 20:37 TSİ</text>
 <rect x="24.0" y="60" width="204.0" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="36.0" y="77" class="k-lbl">Toplam Net (R / $)</text>
-<text x="36.0" y="98" class="k-val" fill="#3fb950">+1.45R (+$28.98)</text>
+<text x="36.0" y="98" class="k-val" fill="#3fb950">+1.46R (+$29.35)</text>
 <rect x="240.0" y="60" width="204.0" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="252.0" y="77" class="k-lbl">Kazanma Oranı</text>
 <text x="252.0" y="98" class="k-val" fill="#58a6ff">—</text>
@@ -23,7 +23,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="468.0" y="98" class="k-val" fill="#e6edf3">0 / 0 / 0</text>
 <rect x="672.0" y="60" width="204.0" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="684.0" y="77" class="k-lbl">Açık Pozisyon</text>
-<text x="684.0" y="98" class="k-val" fill="#d29922">4 (+1.45R)</text>
+<text x="684.0" y="98" class="k-val" fill="#d29922">4 (+1.46R)</text>
 <line x1="72" y1="341.0" x2="866" y2="341.0" stroke="#21262d"/>
 <text x="64" y="345.0" text-anchor="end" class="ax">-$44.40</text>
 <line x1="72" y1="285.2" x2="866" y2="285.2" stroke="#21262d"/>
@@ -55,9 +55,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="325" y="466" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.0327366</text>
 <text x="425" y="466" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="400">0.0297118</text>
 <text x="525" y="466" text-anchor="end" fill="#f85149" font-size="11.5" font-weight="400">0.0341116</text>
-<text x="630" y="466" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.032291</text>
-<text x="740" y="466" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+0.28R</text>
-<text x="862" y="466" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+$5.52</text>
+<text x="630" y="466" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.03216</text>
+<text x="740" y="466" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+0.37R</text>
+<text x="862" y="466" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+$7.42</text>
 <text x="36" y="492" text-anchor="start" fill="#f0f6fc" font-size="11.5" font-weight="700">#3 [S] ICP</text>
 <text x="122" y="492" text-anchor="start" fill="#d29922" font-size="11.5" font-weight="700">AÇIK</text>
 <text x="185" y="492" text-anchor="start" fill="#8b949e" font-size="11.5" font-weight="400">18:02</text>
@@ -73,16 +73,16 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="325" y="518" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.113613</text>
 <text x="425" y="518" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="400">0.108217</text>
 <text x="525" y="518" text-anchor="end" fill="#f85149" font-size="11.5" font-weight="400">0.116067</text>
-<text x="630" y="518" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.11253</text>
-<text x="740" y="518" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+0.35R</text>
-<text x="862" y="518" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+$6.96</text>
+<text x="630" y="518" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.11269</text>
+<text x="740" y="518" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+0.28R</text>
+<text x="862" y="518" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+$5.66</text>
 <text x="36" y="544" text-anchor="start" fill="#f0f6fc" font-size="11.5" font-weight="700">#1 [S] STX</text>
 <text x="122" y="544" text-anchor="start" fill="#d29922" font-size="11.5" font-weight="700">AÇIK</text>
 <text x="185" y="544" text-anchor="start" fill="#8b949e" font-size="11.5" font-weight="400">18:02</text>
 <text x="325" y="544" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.170115</text>
 <text x="425" y="544" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="400">0.151147</text>
 <text x="525" y="544" text-anchor="end" fill="#f85149" font-size="11.5" font-weight="400">0.17874</text>
-<text x="630" y="544" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.1668</text>
-<text x="740" y="544" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+0.34R</text>
-<text x="862" y="544" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+$6.88</text>
+<text x="630" y="544" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.1669</text>
+<text x="740" y="544" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+0.33R</text>
+<text x="862" y="544" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="700">+$6.65</text>
 </svg>
