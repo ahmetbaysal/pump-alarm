@@ -1,5 +1,5 @@
 {
-  "next_id": 6,
+  "next_id": 7,
   "items": [
     {
       "id": 1,
@@ -21,12 +21,12 @@
       "spread_pct": 0.12,
       "wick_pct": 63.2,
       "drop_from_peak_pct": 1.51,
-      "last_price": 0.12314,
-      "change_pct": -1.65,
+      "last_price": 0.12365,
+      "change_pct": -1.25,
       "max_pct": 1.27,
       "min_pct": -3.27,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-16 18:52"
+      "updated_at": "2026-12-16 18:57"
     },
     {
       "id": 2,
@@ -47,12 +47,12 @@
       "spread_pct": 0.2,
       "wick_pct": 42.3,
       "drop_from_peak_pct": 3.84,
-      "last_price": 0.03305,
-      "change_pct": -7.68,
+      "last_price": 0.03306,
+      "change_pct": -7.65,
       "max_pct": 1.28,
       "min_pct": -8.07,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-16 18:52"
+      "updated_at": "2026-12-16 18:57"
     },
     {
       "id": 3,
@@ -75,12 +75,12 @@
       "spread_pct": 1.21,
       "wick_pct": 38.5,
       "drop_from_peak_pct": 3.57,
-      "last_price": 0.00971,
-      "change_pct": 5.66,
-      "max_pct": 6.53,
+      "last_price": 0.00988,
+      "change_pct": 7.51,
+      "max_pct": 7.51,
       "min_pct": -5.22,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-16 18:52"
+      "updated_at": "2026-12-16 18:57"
     },
     {
       "id": 4,
@@ -101,12 +101,12 @@
       "spread_pct": 0.3,
       "wick_pct": 21.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.08248,
-      "change_pct": -1.7,
+      "last_price": 0.0818,
+      "change_pct": -2.51,
       "max_pct": 0.0,
-      "min_pct": -1.78,
-      "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-16 18:52"
+      "min_pct": -2.51,
+      "verdict": "✅ Haklı Eleme",
+      "updated_at": "2026-12-16 18:57"
     },
     {
       "id": 5,
@@ -128,12 +128,37 @@
       "spread_pct": 0.74,
       "wick_pct": 32.8,
       "drop_from_peak_pct": 1.65,
-      "last_price": 0.00971,
-      "change_pct": 1.57,
-      "max_pct": 2.41,
+      "last_price": 0.00988,
+      "change_pct": 3.35,
+      "max_pct": 3.35,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-16 18:52"
+      "updated_at": "2026-12-16 18:57"
+    },
+    {
+      "id": 6,
+      "sym": "ZBCN-USDT",
+      "coin": "ZBCN",
+      "detected_ts": 1797436654160,
+      "detected_at": "2026-12-16 18:57",
+      "signal_price": 0.0015348,
+      "rise_pct": 6.65,
+      "reasons": [
+        "KırmızıMum",
+        "MakroAYI(LongKapalı)"
+      ],
+      "vol15": 31030.2,
+      "med15": 5328.8,
+      "vol_med_x": 5.82,
+      "spread_pct": 0.36,
+      "wick_pct": 17.3,
+      "drop_from_peak_pct": 0.69,
+      "last_price": 0.0015348,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-16 18:57"
     }
   ]
 }
