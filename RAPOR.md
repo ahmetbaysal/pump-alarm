@@ -1,6 +1,6 @@
 # v5 All-Weather Quant Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 16.12.2026 17:37 TSİ · **Kurallar:** `1R = $20` · Komisyon `%0.1/yön` · **Kanal B (Boğa/Toparlanma Long):** `OTE Fib 0.65 + 24s VWAP + %50@1.6R + Chandelier ATR` · **Kanal S (TSMOM Ayı Short):** `1H Donchian20 + 2.5xATR SL / 2.2R TP` · BTC Rejim: **`AYI`** (`$43,659` · 7g `-13.7%` · TSMOM Short: `AKTİF`)
+> **Son Güncelleme:** 16.12.2026 17:42 TSİ · **Kurallar:** `1R = $20` · Komisyon `%0.1/yön` · **Kanal B (Boğa/Toparlanma Long):** `OTE Fib 0.65 + 24s VWAP + %50@1.6R + Chandelier ATR` · **Kanal S (TSMOM Ayı Short):** `1H Donchian20 + 2.5xATR SL / 2.2R TP` · BTC Rejim: **`AYI`** (`$43,560` · 7g `-13.9%` · TSMOM Short: `AKTİF`)
 
 ## 1 Bakışta Özet (All-Weather Portföy)
 
@@ -32,9 +32,9 @@ _Henüz kapanan işlem yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 3 | **PNUT** | 12-16 17:32 | Spread(%1.2), HacimMed(1.2x<3x[AYI]), Hacim24s(1.0x<1.8x), BayatTepe(-%3.6), MakroAYI(LongKapalı) | 1.2x | 0.00919 → 0.00871 | -5.2% | -5.2% / +0.0% | ✅ Haklı Eleme |
-| 2 | **PARTI** | 12-16 17:32 | Düşük24sVol(<$300K), BayatTepe(-%3.8), MakroAYI(LongKapalı) | 223.6x | 0.0358 → 0.03566 | -0.4% | -0.4% / +0.0% | ⏳ İzleniyor |
-| 1 | **GRVT** | 12-16 17:32 | HacimMed(1.7x<3x[AYI]), BayatTepe(-%1.5), Fitil(%63), MakroAYI(LongKapalı) | 1.6x | 0.12521 → 0.12567 | +0.4% | +0.0% / +0.4% | ⏳ İzleniyor |
+| 3 | **PNUT** | 12-16 17:32 | Spread(%1.2), HacimMed(1.2x<3x[AYI]), Hacim24s(1.0x<1.8x), BayatTepe(-%3.6), MakroAYI(LongKapalı) | 1.2x | 0.00919 → 0.00904 | -1.6% | -5.2% / +0.0% | ✅ Haklı Eleme |
+| 2 | **PARTI** | 12-16 17:32 | Düşük24sVol(<$300K), BayatTepe(-%3.8), MakroAYI(LongKapalı) | 223.6x | 0.0358 → 0.03582 | +0.1% | -0.4% / +0.1% | ⏳ İzleniyor |
+| 1 | **GRVT** | 12-16 17:32 | HacimMed(1.7x<3x[AYI]), BayatTepe(-%1.5), Fitil(%63), MakroAYI(LongKapalı) | 1.6x | 0.12521 → 0.1245 | -0.6% | -0.6% / +0.4% | ⏳ İzleniyor |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
