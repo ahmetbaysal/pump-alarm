@@ -1,5 +1,5 @@
 {
-  "updated_at": "17.12.2026 17:29 TSİ",
+  "updated_at": "17.12.2026 17:34 TSİ",
   "today": "2026-12-17",
   "primary_channel": "ALL",
   "rules": {
@@ -28,11 +28,11 @@
   },
   "macro": {
     "regime": "AYI",
-    "btc_price": 45270.0,
-    "ema50_4h": 46234.2,
-    "ema200_1d": 69861.6,
-    "btc_ret_24h": 4.19,
-    "btc_ret_7d": -5.45,
+    "btc_price": 45191.4,
+    "ema50_4h": 46233.4,
+    "ema200_1d": 69860.8,
+    "btc_ret_24h": 4.01,
+    "btc_ret_7d": -5.62,
     "tsmom_bear": true,
     "req_vol_med_x": 3.0
   },
@@ -608,7 +608,7 @@
       "max_pct": 0.0,
       "min_pct": -0.1,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-17 17:29"
+      "updated_at": "2026-12-17 17:34"
     },
     {
       "id": 35,
@@ -635,7 +635,7 @@
       "max_pct": 0.0,
       "min_pct": -7.3,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-17 17:29"
+      "updated_at": "2026-12-17 17:34"
     },
     {
       "id": 34,
@@ -655,12 +655,12 @@
       "spread_pct": 0.52,
       "wick_pct": 43.3,
       "drop_from_peak_pct": 1.42,
-      "last_price": 0.01624,
-      "change_pct": -6.61,
+      "last_price": 0.0163,
+      "change_pct": -6.27,
       "max_pct": 0.0,
       "min_pct": -6.61,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-17 17:29"
+      "updated_at": "2026-12-17 17:34"
     },
     {
       "id": 33,
@@ -683,12 +683,12 @@
       "spread_pct": 0.03,
       "wick_pct": 60.3,
       "drop_from_peak_pct": 2.39,
-      "last_price": 0.00032,
-      "change_pct": -7.7,
+      "last_price": 0.0003228,
+      "change_pct": -6.89,
       "max_pct": 0.2,
       "min_pct": -7.7,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-17 17:29"
+      "updated_at": "2026-12-17 17:34"
     },
     {
       "id": 32,
@@ -707,12 +707,12 @@
       "spread_pct": 0.42,
       "wick_pct": 30.5,
       "drop_from_peak_pct": 1.13,
-      "last_price": 0.01624,
-      "change_pct": -2.23,
+      "last_price": 0.0163,
+      "change_pct": -1.87,
       "max_pct": 9.15,
       "min_pct": -2.23,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-17 17:29"
+      "updated_at": "2026-12-17 17:34"
     },
     {
       "id": 31,
@@ -733,12 +733,12 @@
       "spread_pct": 0.33,
       "wick_pct": 6.4,
       "drop_from_peak_pct": 0.13,
-      "last_price": 0.01624,
-      "change_pct": 5.66,
+      "last_price": 0.0163,
+      "change_pct": 6.05,
       "max_pct": 17.96,
       "min_pct": -1.43,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-17 17:29"
+      "updated_at": "2026-12-17 17:34"
     },
     {
       "id": 30,
@@ -759,12 +759,12 @@
       "spread_pct": 0.04,
       "wick_pct": 35.0,
       "drop_from_peak_pct": 5.74,
-      "last_price": 2.271,
-      "change_pct": 0.26,
+      "last_price": 2.206,
+      "change_pct": -2.6,
       "max_pct": 0.26,
       "min_pct": -5.08,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-17 17:29"
+      "updated_at": "2026-12-17 17:34"
     },
     {
       "id": 29,
@@ -784,12 +784,12 @@
       "spread_pct": 0.4,
       "wick_pct": 13.4,
       "drop_from_peak_pct": 0.4,
-      "last_price": 0.01624,
-      "change_pct": 7.76,
+      "last_price": 0.0163,
+      "change_pct": 8.16,
       "max_pct": 20.31,
       "min_pct": -2.32,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-17 17:29"
+      "updated_at": "2026-12-17 17:34"
     },
     {
       "id": 28,
@@ -818,7 +818,7 @@
       "max_pct": 1.74,
       "min_pct": -8.2,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-17 17:29"
+      "updated_at": "2026-12-17 17:34"
     },
     {
       "id": 27,
@@ -838,12 +838,12 @@
       "spread_pct": 0.41,
       "wick_pct": 39.1,
       "drop_from_peak_pct": 1.04,
-      "last_price": 0.01624,
-      "change_pct": -4.81,
+      "last_price": 0.0163,
+      "change_pct": -4.45,
       "max_pct": 6.27,
       "min_pct": -14.83,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-17 17:29"
+      "updated_at": "2026-12-17 17:34"
     },
     {
       "id": 26,
