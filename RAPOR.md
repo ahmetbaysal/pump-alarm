@@ -1,6 +1,6 @@
 # v5 All-Weather Quant Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 19.12.2026 12:38 TSİ · **Kurallar:** `1R = $20` · Komisyon `%0.1/yön` · **Kanal B (Boğa/Toparlanma Long):** `OTE Fib 0.65 + 24s VWAP + %50@1.6R + Chandelier ATR` · **Kanal S (TSMOM Ayı Short):** `1H Donchian20 + 2.5xATR SL / 2.2R TP` · BTC Rejim: **`TOPARLANMA`** (`$47,022` · 7g `-1.3%` · TSMOM Short: `BEKLEMEDE`)
+> **Son Güncelleme:** 19.12.2026 12:38 TSİ · **Kurallar:** `1R = $20` · Komisyon `%0.1/yön` · **Kanal B (Boğa/Toparlanma Long):** `OTE Fib 0.65 + 24s VWAP + %50@1.6R + Chandelier ATR` · **Kanal S (TSMOM Ayı Short):** `1H Donchian20 + 2.5xATR SL / 2.2R TP` · BTC Rejim: **`TOPARLANMA`** (`$47,054` · 7g `-1.2%` · TSMOM Short: `BEKLEMEDE`)
 
 ## 1 Bakışta Özet (All-Weather Portföy)
 
@@ -46,19 +46,19 @@ _Bugün henüz açılan v5 Quant işlemi yok._
 |---:|---|---|---|---:|---|---:|---:|---|
 | 106 | **MMT** | 12-19 12:23 | KırmızıMum | 3.6x | 0.1777 → 0.1811 | +1.9% | -0.6% / +1.9% | ⏳ İzleniyor |
 | 105 | **MMT** | 12-19 11:08 | Hacim24s(1.3x<1.8x) | 3.0x | 0.1786 → 0.1811 | +1.4% | -6.3% / +1.4% | ✅ Haklı Eleme |
-| 104 | **PONS** | 12-19 10:43 | TakerSatış(%46.5<%50) | 4.9x | 0.15404 → 0.15431 | +0.2% | -0.7% / +6.2% | ⚠️ Kaçan Fırsat |
+| 104 | **PONS** | 12-19 10:43 | TakerSatış(%46.5<%50) | 4.9x | 0.15404 → 0.15435 | +0.2% | -0.7% / +6.2% | ⚠️ Kaçan Fırsat |
 | 103 | **MMT** | 12-19 09:38 | HacimMed(1.2x<2.25x[TOPARLANMA]), Fitil(%60) | 1.2x | 0.1676 → 0.1811 | +8.1% | -0.6% / +8.1% | ⚠️ Kaçan Fırsat |
 | 102 | **DEGEN** | 12-19 07:18 | Düşük24sVol(<$300K), BayatTepe(-%3.8), Fitil(%75) | 1156.7x | 0.000503 → 0.000511 | +1.6% | -0.6% / +2.0% | ⏳ İzleniyor |
 | 101 | **OL** | 12-19 06:57 | BayatTepe(-%7.2), Fitil(%64) | 11.1x | 0.00183 → 0.00184 | +0.6% | -1.5% / +4.0% | ⏳ İzleniyor |
 | 100 | **BARD** | 12-19 05:47 | Düşük24sVol(<$300K) | 203.6x | 0.08186 → 0.079 | -3.5% | -3.5% / +0.8% | ✅ Haklı Eleme |
-| 99 | **GALA** | 12-19 04:42 | TakerSatış(%8.7<%50) | 3.6x | 0.000999 → 0.001012 | +1.3% | -4.3% / +1.9% | ✅ Haklı Eleme |
-| 98 | **PONS** | 12-19 04:42 | KırmızıMum | 2.6x | 0.15682 → 0.15431 | -1.6% | -6.4% / +4.3% | ✅ Haklı Eleme |
+| 99 | **GALA** | 12-19 04:42 | TakerSatış(%8.7<%50) | 3.6x | 0.000999 → 0.001017 | +1.8% | -4.3% / +1.9% | ✅ Haklı Eleme |
+| 98 | **PONS** | 12-19 04:42 | KırmızıMum | 2.6x | 0.15682 → 0.15435 | -1.6% | -6.4% / +4.3% | ✅ Haklı Eleme |
 | 97 | **MMT** | 12-19 04:37 | HacimMed(1.3x<2.25x[TOPARLANMA]), Hacim24s(0.5x<1.8x) | 1.3x | 0.1595 → 0.1811 | +13.5% | -2.1% / +13.5% | ✅ Haklı Eleme |
-| 96 | **PONS** | 12-19 03:42 | MakroAYI(LongKapalı) | 15.7x | 0.1503 → 0.15431 | +2.7% | -2.3% / +8.8% | ⚠️ Kaçan Fırsat |
+| 96 | **PONS** | 12-19 03:42 | MakroAYI(LongKapalı) | 15.7x | 0.1503 → 0.15435 | +2.7% | -2.3% / +8.8% | ⚠️ Kaçan Fırsat |
 | 95 | **MMT** | 12-19 03:27 | HacimMed(2.7x<3x[AYI]), Hacim24s(0.7x<1.8x), MakroAYI(LongKapalı) | 2.7x | 0.1556 → 0.1811 | +16.4% | -2.8% / +16.4% | ✅ Haklı Eleme |
 | 94 | **DEGEN** | 12-19 03:17 | Düşük24sVol(<$300K), HacimMed(0.0x<3x[AYI]), MakroAYI(LongKapalı) | 0.0x | 0.0005165 → 0.000511 | -1.1% | -4.5% / +0.4% | ✅ Haklı Eleme |
 | 93 | **OL** | 12-19 03:17 | Düşük24sVol(<$300K), BayatTepe(-%2.7), Fitil(%48), MakroAYI(LongKapalı) | 4.9x | 0.001984 → 0.00184 | -7.3% | -9.1% / +3.8% | ✅ Haklı Eleme |
-| 92 | **DATA** | 12-19 03:17 | BayatTepe(-%2.6), Fitil(%81), KırmızıMum, MakroAYI(LongKapalı) | 13.8x | 0.06098 → 0.06136 | +0.6% | -0.1% / +5.9% | ⚠️ Kaçan Fırsat |
+| 92 | **DATA** | 12-19 03:17 | BayatTepe(-%2.6), Fitil(%81), KırmızıMum, MakroAYI(LongKapalı) | 13.8x | 0.06098 → 0.0614 | +0.7% | -0.1% / +5.9% | ⚠️ Kaçan Fırsat |
 | 91 | **LAT** | 12-19 02:22 | Hacim24s(1.5x<1.8x), MakroAYI(LongKapalı) | 4.5x | 0.000106 → 0.0001022 | -3.6% | -5.2% / +0.0% | ✅ Haklı Eleme |
 | 90 | **MMT** | 12-18 19:16 | HacimMed(2.4x<3x[AYI]), Hacim24s(1.3x<1.8x), MakroAYI(LongKapalı) | 2.4x | 0.15 → 0.1637 | +9.1% | -2.5% / +9.1% | ✅ Haklı Eleme |
 | 89 | **OL** | 12-18 19:06 | Düşük24sVol(<$300K), MakroAYI(LongKapalı) | 41.2x | 0.001733 → 0.001832 | +5.7% | +0.0% / +18.9% | ⚠️ Kaçan Fırsat |
