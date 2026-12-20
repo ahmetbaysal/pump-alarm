@@ -1,5 +1,5 @@
 {
-  "next_id": 43,
+  "next_id": 45,
   "items": [
     {
       "id": 1,
@@ -1011,12 +1011,12 @@
       "spread_pct": 0.15,
       "wick_pct": 37.5,
       "drop_from_peak_pct": 1.55,
-      "last_price": 0.08786,
-      "change_pct": 0.64,
-      "max_pct": 1.92,
+      "last_price": 0.08923,
+      "change_pct": 2.21,
+      "max_pct": 2.21,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-20 13:55"
+      "updated_at": "2026-12-20 16:33"
     },
     {
       "id": 42,
@@ -1036,12 +1036,62 @@
       "spread_pct": 0.16,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.35,
-      "last_price": 0.003662,
-      "change_pct": 0.03,
+      "last_price": 0.003659,
+      "change_pct": -0.05,
       "max_pct": 0.25,
       "min_pct": -0.14,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-20 13:55"
+      "updated_at": "2026-12-20 16:33"
+    },
+    {
+      "id": 43,
+      "sym": "PONS-USDT",
+      "coin": "PONS",
+      "detected_ts": 1797773609998,
+      "detected_at": "2026-12-20 16:33",
+      "signal_price": 0.17063,
+      "rise_pct": 5.99,
+      "reasons": [
+        "KırmızıMum"
+      ],
+      "vol15": 291300.9,
+      "med15": 68355.9,
+      "vol_med_x": 4.26,
+      "spread_pct": 0.05,
+      "wick_pct": 4.1,
+      "drop_from_peak_pct": 0.48,
+      "last_price": 0.17063,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-20 16:33"
+    },
+    {
+      "id": 44,
+      "sym": "AEON-USDT",
+      "coin": "AEON",
+      "detected_ts": 1797773609998,
+      "detected_at": "2026-12-20 16:33",
+      "signal_price": 0.01595,
+      "rise_pct": 5.49,
+      "reasons": [
+        "SığDefter($5.3K<$10K)",
+        "SatıcıBaskın(OFI:-0.52)",
+        "TakerSatış(%23.7<%50)"
+      ],
+      "vol15": 33069.5,
+      "med15": 2388.5,
+      "vol_med_x": 13.85,
+      "spread_pct": 0.76,
+      "wick_pct": 7.1,
+      "drop_from_peak_pct": 0.0,
+      "last_price": 0.01595,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-20 16:33"
     }
   ]
 }
