@@ -42,8 +42,8 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: state.json
-          key: pump-v5-quant-state-${{ github.run_id }}
-          restore-keys: pump-v5-quant-state-
+          key: pump-v4-ml-state-${{ github.run_id }}
+          restore-keys: pump-v4-ml-state-
 
       - name: Test bildirimi
         if: inputs.test == true
@@ -92,16 +92,9 @@ jobs:
           BEAR_VOL_MULT: ${{ vars.BEAR_VOL_MULT }}
           ENABLE_MARKET_A: ${{ vars.ENABLE_MARKET_A }}
           ENABLE_PULLBACK_B: ${{ vars.ENABLE_PULLBACK_B }}
-          ENABLE_BEAR_SHORT_S: ${{ vars.ENABLE_BEAR_SHORT_S }}
-          MAX_PER_CATEGORY: ${{ vars.MAX_PER_CATEGORY }}
           PB_FIB_LEVEL: ${{ vars.PB_FIB_LEVEL }}
           PB_SL_MAX: ${{ vars.PB_SL_MAX }}
           PB_EXPIRE_MIN: ${{ vars.PB_EXPIRE_MIN }}
-          PB_PARTIAL_R: ${{ vars.PB_PARTIAL_R }}
-          PB_TRAIL_ATR_MULT: ${{ vars.PB_TRAIL_ATR_MULT }}
-          PB_TIME_STOP_H: ${{ vars.PB_TIME_STOP_H }}
-          SHORT_RR: ${{ vars.SHORT_RR }}
-          SHORT_MIN_VOL_24H: ${{ vars.SHORT_MIN_VOL_24H }}
           ENABLE_ML_FILTER: ${{ vars.ENABLE_ML_FILTER }}
           ML_MIN_PROB: ${{ vars.ML_MIN_PROB }}
         run: python3 pump_alert_cloud.py
@@ -139,16 +132,9 @@ jobs:
           BEAR_VOL_MULT: ${{ vars.BEAR_VOL_MULT }}
           ENABLE_MARKET_A: ${{ vars.ENABLE_MARKET_A }}
           ENABLE_PULLBACK_B: ${{ vars.ENABLE_PULLBACK_B }}
-          ENABLE_BEAR_SHORT_S: ${{ vars.ENABLE_BEAR_SHORT_S }}
-          MAX_PER_CATEGORY: ${{ vars.MAX_PER_CATEGORY }}
           PB_FIB_LEVEL: ${{ vars.PB_FIB_LEVEL }}
           PB_SL_MAX: ${{ vars.PB_SL_MAX }}
           PB_EXPIRE_MIN: ${{ vars.PB_EXPIRE_MIN }}
-          PB_PARTIAL_R: ${{ vars.PB_PARTIAL_R }}
-          PB_TRAIL_ATR_MULT: ${{ vars.PB_TRAIL_ATR_MULT }}
-          PB_TIME_STOP_H: ${{ vars.PB_TIME_STOP_H }}
-          SHORT_RR: ${{ vars.SHORT_RR }}
-          SHORT_MIN_VOL_24H: ${{ vars.SHORT_MIN_VOL_24H }}
           ENABLE_ML_FILTER: ${{ vars.ENABLE_ML_FILTER }}
           ML_MIN_PROB: ${{ vars.ML_MIN_PROB }}
         run: python3 pump_alert_cloud.py --loop 340 --every 300
@@ -158,7 +144,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: state.json
-          key: pump-v5-quant-state-${{ github.run_id }}
+          key: pump-v4-ml-state-${{ github.run_id }}
 
       - name: Sonraki döngüyü başlat (devir)
         if: always() && !cancelled() && inputs.test != true && inputs.once != true

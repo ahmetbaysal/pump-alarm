@@ -86,7 +86,7 @@ def _to_vec(feat_dict):
     return [float(feat_dict.get(k, m)) for k, m in zip(FEAT_NAMES, PRIOR_MEANS)]
 
 
-def load_or_train_model(trades, min_live=50, half_life_days=45.0, prior_anchor=24.0, now_ms=None):
+def load_or_train_model(trades, min_live=15, half_life_days=45.0, prior_anchor=18.0, now_ms=None):
     """
     Canlı kapanmış `TP`/`SL` işlemlerinden (`ml_features` içeren) çevrimiçi MAP Ridge Lojistik
     Regresyon modeli eğitir. Canlı veri < min_live ise 44 günlük kalibre prior ile başlar.
@@ -194,4 +194,3 @@ def model_summary(model):
         "intercept": round(model["b"], 4),
         "weights": weights,
     }
-
