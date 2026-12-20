@@ -1,6 +1,6 @@
 {
-  "updated_at": "15.12.2026 22:02 TSİ",
-  "today": "2026-12-15",
+  "updated_at": "20.12.2026 13:40 TSİ",
+  "today": "2026-12-20",
   "primary_channel": "B",
   "rules": {
     "risk_usd": 20.0,
@@ -20,14 +20,14 @@
   },
   "macro": {
     "regime": "AYI",
-    "btc_price": 45272.0,
-    "ema50_4h": 47631.9,
-    "ema200_1d": 70258.1,
+    "btc_price": 46349.3,
+    "ema50_4h": 46397.9,
+    "ema200_1d": 69039.3,
     "req_vol_med_x": 3.0
   },
   "ml": {
-    "mode": "prior_44d",
-    "n_live": 0,
+    "mode": "prior_warming",
+    "n_live": 1,
     "min_live": 15,
     "intercept": -1.2881,
     "weights": [
@@ -75,9 +75,9 @@
   },
   "safety": {
     "primary_channel": "B",
-    "open_count": 1,
+    "open_count": 0,
     "max_open": 5,
-    "today_pnl_r": 0.0,
+    "today_pnl_r": 2.42,
     "daily_max_loss_r": -3.0,
     "circuit_tripped": false
   },
@@ -100,90 +100,46 @@
   },
   "summary_b": {
     "total": 1,
-    "closed": 0,
-    "open": 1,
+    "closed": 1,
+    "open": 0,
     "pending": 0,
     "expired": 0,
-    "tp": 0,
+    "tp": 1,
     "sl": 0,
     "be": 0,
-    "win_rate": 0.0,
-    "realized": 0,
-    "realized_r": 0,
-    "unrealized": 6.68,
-    "unrealized_r": 0.33,
-    "net_total": 6.68,
-    "net_total_r": 0.33
+    "win_rate": 100.0,
+    "realized": 48.35,
+    "realized_r": 2.42,
+    "unrealized": 0,
+    "unrealized_r": 0,
+    "net_total": 48.35,
+    "net_total_r": 2.42
   },
   "equity_curve": [],
-  "equity_curve_b": [],
-  "today_trades": [
+  "equity_curve_b": [
     {
       "id": 1,
       "channel": "B",
-      "sym": "BASED-USDT",
       "coin": "BASED",
-      "category": "MEME",
-      "status": "OPEN",
-      "opened_ts": 1797358800000,
-      "opened_at": "2026-12-15 21:20",
-      "opened_candle_ts": 1797358800000,
-      "last_checked_candle_ts": 1797361260000,
-      "closed_ts": null,
-      "closed_at": "",
-      "size_usd": 775.19,
-      "risk_usd": 20.0,
-      "sl_pct": 2.58,
-      "tp_pct": 6.45,
-      "entry_price": 0.04888,
-      "tp_price": 0.05203276,
-      "sl_price": 0.047618896,
-      "be_trigger_price": null,
-      "be_active": false,
-      "fee_pct": 0.1,
-      "exit_price": null,
-      "last_price": 0.0494,
-      "max_price": 0.05049,
-      "min_price": 0.04848,
-      "pnl_usd": 0.0,
-      "pnl_pct": 0.0,
-      "unrealized_pnl_usd": 6.68,
-      "alert_rise_pct": 5.29,
-      "vol15": 183122.8,
-      "med15": 45000.0,
-      "vol_med_x": 4.07,
-      "spread_pct": 0.219,
-      "wick_pct": 0.0,
-      "ofi": -0.0,
-      "ask_wall_ratio": 1.01,
-      "taker_buy_pct": 58.5,
-      "rsi14": 75.85,
-      "pos_24h": 0.9634,
-      "ml_prob": 0.3441,
-      "ml_drivers": [
-        "24s Konum(+0.33)",
-        "24s Hacim(+0.21)",
-        "15dk Yükseliş(+0.18)"
-      ],
-      "ml_features": {
-        "log_vol_24h": 14.3918,
-        "rise_pct": 5.292,
-        "rsi14": 75.85,
-        "pos_24h": 0.9634,
-        "sl_pct": 2.58,
-        "is_ayi": 1.0,
-        "wick_pct": 0.0,
-        "log_vol_med_x": 1.6232
-      },
-      "limit_price": 0.04888,
-      "expires_ts": 1797361917540,
-      "signal_price": 0.05014,
-      "last_or_exit": 0.0494,
-      "calc_usd": 6.68,
-      "calc_r": 0.33
+      "status": "TP",
+      "closed_at": "2026-12-20 12:02",
+      "pnl_usd": 48.35,
+      "pnl_r": 2.42,
+      "cum_usd": 48.35,
+      "cum_r": 2.42
     }
   ],
+  "today_trades": [],
   "daily": [
+    {
+      "date": "2026-12-20",
+      "opened": 0,
+      "tp": 1,
+      "sl": 0,
+      "be": 0,
+      "pnl": 48.35,
+      "pnl_r": 2.42
+    },
     {
       "date": "2026-12-15",
       "opened": 1,
@@ -201,13 +157,13 @@
       "sym": "BASED-USDT",
       "coin": "BASED",
       "category": "MEME",
-      "status": "OPEN",
+      "status": "TP",
       "opened_ts": 1797358800000,
       "opened_at": "2026-12-15 21:20",
       "opened_candle_ts": 1797358800000,
       "last_checked_candle_ts": 1797361260000,
-      "closed_ts": null,
-      "closed_at": "",
+      "closed_ts": 1797757320000,
+      "closed_at": "2026-12-20 12:02",
       "size_usd": 775.19,
       "risk_usd": 20.0,
       "sl_pct": 2.58,
@@ -218,13 +174,13 @@
       "be_trigger_price": null,
       "be_active": false,
       "fee_pct": 0.1,
-      "exit_price": null,
-      "last_price": 0.0494,
-      "max_price": 0.05049,
+      "exit_price": 0.05203276,
+      "last_price": 0.05203276,
+      "max_price": 0.0594,
       "min_price": 0.04848,
-      "pnl_usd": 0.0,
-      "pnl_pct": 0.0,
-      "unrealized_pnl_usd": 6.68,
+      "pnl_usd": 48.35,
+      "pnl_pct": 6.24,
+      "unrealized_pnl_usd": 0.0,
       "alert_rise_pct": 5.29,
       "vol15": 183122.8,
       "med15": 45000.0,
@@ -255,12 +211,63 @@
       "limit_price": 0.04888,
       "expires_ts": 1797361917540,
       "signal_price": 0.05014,
-      "last_or_exit": 0.0494,
-      "calc_usd": 6.68,
-      "calc_r": 0.33
+      "last_or_exit": 0.05203276,
+      "calc_usd": 48.35,
+      "calc_r": 2.42
     }
   ],
   "fake_pumps": [
+    {
+      "id": 42,
+      "sym": "ZORA-USDT",
+      "coin": "ZORA",
+      "detected_ts": 1797763240658,
+      "detected_at": "2026-12-20 13:40",
+      "signal_price": 0.003661,
+      "rise_pct": 5.42,
+      "reasons": [
+        "Düşük24sVol(<$300K)",
+        "BayatTepe(-%2.3)"
+      ],
+      "vol15": 7043.4,
+      "med15": 35.3,
+      "vol_med_x": 199.44,
+      "spread_pct": 0.16,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 2.35,
+      "last_price": 0.003661,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-20 13:40"
+    },
+    {
+      "id": 41,
+      "sym": "BARD-USDT",
+      "coin": "BARD",
+      "detected_ts": 1797763240658,
+      "detected_at": "2026-12-20 13:40",
+      "signal_price": 0.0873,
+      "rise_pct": 6.13,
+      "reasons": [
+        "HacimMed(1.3x<3x[AYI])",
+        "Hacim24s(0.5x<1.5x)",
+        "BayatTepe(-%1.5)"
+      ],
+      "vol15": 7592.8,
+      "med15": 6060.4,
+      "vol_med_x": 1.25,
+      "spread_pct": 0.15,
+      "wick_pct": 37.5,
+      "drop_from_peak_pct": 1.55,
+      "last_price": 0.0873,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-20 13:40"
+    },
     {
       "id": 40,
       "sym": "JOE-USDT",
@@ -1259,20 +1266,12 @@
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
     },
     {
-      "coin": "PNUT",
-      "reason": "OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT"
-    },
-    {
       "coin": "RVN",
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
     },
     {
       "coin": "SD",
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
-    },
-    {
-      "coin": "SOPH",
-      "reason": "OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU"
     },
     {
       "coin": "ZIL",

@@ -1,5 +1,5 @@
 {
-  "next_id": 41,
+  "next_id": 43,
   "items": [
     {
       "id": 1,
@@ -991,6 +991,57 @@
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
       "updated_at": "2026-12-15 22:01"
+    },
+    {
+      "id": 41,
+      "sym": "BARD-USDT",
+      "coin": "BARD",
+      "detected_ts": 1797763240658,
+      "detected_at": "2026-12-20 13:40",
+      "signal_price": 0.0873,
+      "rise_pct": 6.13,
+      "reasons": [
+        "HacimMed(1.3x<3x[AYI])",
+        "Hacim24s(0.5x<1.5x)",
+        "BayatTepe(-%1.5)"
+      ],
+      "vol15": 7592.8,
+      "med15": 6060.4,
+      "vol_med_x": 1.25,
+      "spread_pct": 0.15,
+      "wick_pct": 37.5,
+      "drop_from_peak_pct": 1.55,
+      "last_price": 0.0873,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-20 13:40"
+    },
+    {
+      "id": 42,
+      "sym": "ZORA-USDT",
+      "coin": "ZORA",
+      "detected_ts": 1797763240658,
+      "detected_at": "2026-12-20 13:40",
+      "signal_price": 0.003661,
+      "rise_pct": 5.42,
+      "reasons": [
+        "Düşük24sVol(<$300K)",
+        "BayatTepe(-%2.3)"
+      ],
+      "vol15": 7043.4,
+      "med15": 35.3,
+      "vol_med_x": 199.44,
+      "spread_pct": 0.16,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 2.35,
+      "last_price": 0.003661,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-20 13:40"
     }
   ]
 }

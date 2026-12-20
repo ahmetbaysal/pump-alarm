@@ -1,44 +1,45 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 15.12.2026 22:02 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$45,272` · 1G EMA200 `$70,258` · Min Hacim `3x`)
+> **Son Güncelleme:** 20.12.2026 13:40 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$46,349` · 1G EMA200 `$69,039` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet
 
 | Kanal / Strateji | İşlem (Kapalı / Açık / Bekleyen) | TP / SL / BE | Başarı | Gerçekleşen (R / $) | Açık (R / $) | **Net Toplam (R / $)** |
 |---|---:|---|---:|---:|---:|---:|
-| 🎯 **Kanal B** (ML + Fib 0.5) ★ | 1 (0 kap., 1 açık · 0 bekler / 0 iptal) | 0 TP / 0 SL / 0 BE | **%0** | +0.00R / **+$0.00** | +0.33R / +$6.68 | **+0.33R / +$6.68** |
+| 🎯 **Kanal B** (ML + Fib 0.5) ★ | 1 (1 kap., 0 açık · 0 bekler / 0 iptal) | 1 TP / 0 SL / 0 BE | **%100** | +2.42R / **+$48.35** | +0.00R / +$0.00 | **+2.42R / +$48.35** |
 | ⏸️ **Kanal A** (Kapalı · 44g test %9.8 WR) | 0 (0 kap., 0 açık) | 0 TP / 0 SL / 0 BE | **%0** | +0.00R / **+$0.00** | +0.00R / +$0.00 | **+0.00R / +$0.00** |
 
-> 🤖 **Çevrimiçi ML Motoru:** Mod `prior_44d` · Canlı eğitim örneği: `0` (eşik `15`) · Başlıca ağırlıklar: `15dk Yükseliş` (-0.26), `24s Hacim` (+0.26), `RSI(14)` (-0.23), `Stop Mesafe` (-0.20), `24s Konum` (+0.20)
+> 🤖 **Çevrimiçi ML Motoru:** Mod `prior_warming` · Canlı eğitim örneği: `1` (eşik `15`) · Başlıca ağırlıklar: `15dk Yükseliş` (-0.26), `24s Hacim` (+0.26), `RSI(14)` (-0.23), `Stop Mesafe` (-0.20), `24s Konum` (+0.20)
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
 
-## Bugün Açılan & Bekleyen İşlemler (2026-12-15)
+## Bugün Açılan & Bekleyen İşlemler (2026-12-20)
 
-| # | Kanal | Coin | Durum | Saat (TSİ) | Giriş / Limit | TP Hedef | SL Stop | Son / Çıkış | K/Z (R) | K/Z ($) |
-|---:|---|---|---|---|---|---|---|---|---:|---:|
-| 1 | B · Fib0.5 | **BASED** | 🟡 Açık | 21:20 | 0.04888 | 0.0520328 | 0.0476189 | 0.0494 | **+0.33R** | **+$6.68** |
+_Bugün henüz açılan v4 ML işlemi yok._
 
 ## Günlük Kâr / Zarar Tablosu (Kanal B)
 
 | Tarih | Açılan | TP | SL | BE | Günlük Net (R) | Günlük Net ($) |
 |---|---:|---:|---:|---:|---:|---:|
+| 2026-12-20 | 0 | 1 | 0 | 0 | +2.42R | +$48.35 |
 | 2026-12-15 | 1 | 0 | 0 | 0 | +0.00R | +$0.00 |
 
 ## Açık & Bekleyen Pozisyonlar
 
-| # | Kanal | Durum | Coin | Saat (TSİ) | Pozisyon | SL% | Giriş / Limit | Güncel | K/Z (R) | K/Z ($) | TP | Stop (BE) |
-|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | B · Fib0.5 | 🟡 Açık | **BASED** | 2026-12-15 21:20 | $775 | %2.58 | 0.04888 | 0.0494 | +0.33R | +$6.68 | 0.0520328 | 0.0476189 |
+_Şu anda açık veya bekleyen pozisyon yok._
 
 ## Kapanan İşlemler (Son 100)
 
-_Henüz kapanan işlem yok._
+| # | Kanal | Coin | Sonuç | Hacim | Açılış → Kapanış | Süre | Giriş → Çıkış | TP / SL | K/Z (R) | K/Z ($) |
+|---:|---|---|---|---:|---|---|---|---|---:|---:|
+| 1 | B · Fib0.5 | **BASED** | 🟢 TP | 4.1x | 12-15 21:20 → 12-20 12:02 | 4g 14sa | 0.04888 → 0.0520328 | 0.0520328 / 0.0476189 | +2.42R | **+$48.35** |
 
 ## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: 28 · Kaçan: 8
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
+| 42 | **ZORA** | 12-20 13:40 | Düşük24sVol(<$300K), BayatTepe(-%2.3) | 199.4x | 0.003661 → 0.003661 | +0.0% | +0.0% / +0.0% | ⏳ İzleniyor |
+| 41 | **BARD** | 12-20 13:40 | HacimMed(1.3x<3x[AYI]), Hacim24s(0.5x<1.5x), BayatTepe(-%1.5) | 1.2x | 0.0873 → 0.0873 | +0.0% | +0.0% / +0.0% | ⏳ İzleniyor |
 | 40 | **JOE** | 12-15 21:56 | Düşük24sVol(<$300K), BayatTepe(-%1.5) | 16.1x | 0.0216 → 0.02166 | +0.3% | +0.0% / +0.3% | ⏳ İzleniyor |
 | 39 | **MEME** | 12-15 21:41 | HacimMed(0.6x<3x[AYI]), Hacim24s(0.4x<1.5x), BayatTepe(-%2.1) | 0.6x | 0.0003747 → 0.0003748 | +0.0% | -0.7% / +2.9% | ⏳ İzleniyor |
 | 38 | **CFG** | 12-15 21:21 | BayatTepe(-%5.9), KırmızıMum | 46.0x | 0.06585 → 0.05962 | -9.5% | -9.5% / +0.0% | ✅ Haklı Eleme |
@@ -83,10 +84,8 @@ _Henüz kapanan işlem yok._
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
 - **NAVX**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
-- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 - **SD**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
-- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZIL**: OKX Duyuru: OKX to support ZIL crypto migration
 - **ZKJ**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 
