@@ -799,6 +799,31 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         f"## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: {hakli} · Kaçan: {kacan}",
         "",
     ]
+    gate_stats = {}
+    for x in fake_items:
+        v = x.get("verdict", "")
+        is_h = "Haklı" in v
+        is_k = "Kaçan" in v
+        for raw_r in (x.get("reasons") or []):
+            gate = raw_r.split("(", 1)[0].strip() or "Diğer"
+            st_g = gate_stats.setdefault(gate, [0, 0, 0])  # [toplam, hakli, kacan]
+            st_g[0] += 1
+            if is_h:
+                st_g[1] += 1
+            elif is_k:
+                st_g[2] += 1
+    if any(v[1] + v[2] > 0 for v in gate_stats.values()):
+        lines += [
+            "### Kapı Bazlı Ret Denetimi (Reject Audit)",
+            "",
+            "| Kapı / Filtre | Toplam | Haklı | Kaçan | İsabet % |",
+            "|---|---:|---:|---:|---:|",
+        ]
+        for gate, (tot_g, h_g, k_g) in sorted(gate_stats.items(), key=lambda kv: (-kv[1][0], kv[0])):
+            judged = h_g + k_g
+            acc = f"%{100 * h_g / judged:.0f}" if judged > 0 else "-"
+            lines.append(f"| {gate} | {tot_g} | {h_g} | {k_g} | {acc} |")
+        lines.append("")
     if not fake_items:
         lines.append("_Henüz fake pump filtresine takılan aday yok._")
     else:
