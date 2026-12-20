@@ -63,7 +63,10 @@ HEARTBEAT_HOUR = env_num("HEARTBEAT_HOUR", 9, int)     # -1 = kapalı
 MIN_VOL_MED_X = env_num("MIN_VOL_MEDIAN_MULT", 1.5)    # kendi kısa vade medyanının >= 1.5x
 MIN_VOL_24H_X = env_num("MIN_VOL_24H_MULT", 1.5)       # 24s ortalama 15dk hacminin >= 1.5x
 MIN_VOL_15M = env_num("MIN_VOL_15M", 1000.0)           # boş tahta alt sınırı ($)
-MIN_VOL_24H = env_num("MIN_VOL_24H", 300000.0)         # v4: 44g testte sığ altcoin kayıplarını kesen $300K eşiği
+MIN_VOL_24H = env_num("MIN_VOL_24H", 300000.0)         # Eski sabit eşik: yalnızca coinin günlük geçmişi alınamazsa yedek
+DYN_VOL_MULT = env_num("DYN_VOL_MULT", 0.5)            # Dinamik: 24s hacim >= coinin kendi 14g medyan günlük hacminin 0.5x'i
+DYN_VOL_ABS_FLOOR = env_num("DYN_VOL_ABS_FLOOR", 100000.0)  # Dinamik eşiğin altına inemeyeceği mutlak güvenlik tabanı ($)
+DYN_VOL_DAYS = env_num("DYN_VOL_DAYS", 14, int)
 MAX_SPREAD = env_num("MAX_SPREAD_PCT", 1.0)            # maks bid-ask makası (%)
 MAX_WICK = env_num("MAX_WICK_PCT", 55.0)               # maks üst fitil (%)
 MAX_DROP_PEAK = env_num("MAX_DROP_PEAK_PCT", 1.5)      # tepeden maks geri çekilme (%)
@@ -143,6 +146,32 @@ def fetch_candles_15m(sym, limit=30):
         raise RuntimeError(f"OKX 15m {d.get('code')}: {d.get('msg')}")
     out = [float(r[4]) for r in reversed(d.get("data") or [])]
     return out
+
+
+_DAILY_CACHE = {}
+
+
+def coin_vol_threshold(sym):
+    """Coine özel 24s hacim eşiği: max(mutlak taban, DYN_VOL_MULT x coinin son N gün medyan günlük USDT hacmi).
+    Günlük veri alınamazsa eski sabit eşiğe (MIN_VOL_24H) döner. 6 saat önbellekli. (eşik, medyan_gunluk) döner."""
+    now = time.time()
+    hit = _DAILY_CACHE.get(sym)
+    if hit and now - hit[0] < 6 * 3600:
+        return hit[1], hit[2]
+    try:
+        d = get_json(f"{OKX}/api/v5/market/candles?instId={sym}&bar=1D&limit={DYN_VOL_DAYS + 1}", timeout=10, retries=2)
+        rows = d.get("data") or []
+        # data yeniden eskiye; ilk satır bugünün (tamamlanmamış) mumu, onu hariç tut
+        vols = [float(r[7] or 0) for r in rows[1:] if float(r[7] or 0) > 0]
+        if len(vols) < 5:
+            raise RuntimeError("yetersiz günlük veri")
+        med = statistics.median(vols)
+        thr = max(DYN_VOL_ABS_FLOOR, DYN_VOL_MULT * med)
+    except Exception as e:
+        log(f"Dinamik hacim eşiği alınamadı ({sym}): {e} -> sabit ${MIN_VOL_24H:,.0f}")
+        med, thr = 0.0, MIN_VOL_24H
+    _DAILY_CACHE[sym] = (now, thr, med)
+    return thr, med
 
 
 _ANN_CACHE = {"ts": 0.0, "titles": []}
@@ -367,8 +396,9 @@ def analyze_quality(sym, candles, tickers, blocked, btc_chg_15m, macro_info=None
         reasons.append("Delist/Haber")
     if spread > MAX_SPREAD:
         reasons.append(f"Spread(%{spread:.1f})")
-    if vol24h < MIN_VOL_24H:
-        reasons.append(f"Düşük24sVol(<${MIN_VOL_24H/1000:.0f}K)")
+    vol_thr, vol_daily_med = coin_vol_threshold(sym)
+    if vol24h < vol_thr:
+        reasons.append(f"Düşük24sVol(${vol24h/1000:.0f}K<${vol_thr/1000:.0f}K coine özel)")
     if vol15 < MIN_VOL_15M:
         reasons.append("BoşTahta")
     if med15 <= 0 or vol_med_x < req_med_x:
@@ -391,6 +421,8 @@ def analyze_quality(sym, candles, tickers, blocked, btc_chg_15m, macro_info=None
         "vol_med_x": vol_med_x,
         "vol_24h_x": vol_24h_x,
         "vol24h": vol24h,
+        "vol24h_threshold": vol_thr,
+        "vol_daily_median": vol_daily_med,
         "spread_pct": spread,
         "wick_pct": wick_pct,
         "drop_from_peak_pct": drop_from_peak,
@@ -755,7 +787,7 @@ def run_loop(minutes, every):
     fake_store = pt.load_fake_pumps(FAKE_JSON)
     gap = (time.time() * 1000 - st["last_run"]) / 60000 if st["last_run"] else None
     log(f"v4 ML Döngü başladı: {len(syms)} coin, {minutes} dk boyunca her {every} sn | "
-        f"24s hacim>=${MIN_VOL_24H:,.0f} | med>={MIN_VOL_MED_X}x | ML>={ML_MIN_PROB:.2f} | cooldown {COOLDOWN} dk | "
+        f"24s hacim>=coine özel (max ${DYN_VOL_ABS_FLOOR:,.0f}, {DYN_VOL_MULT:g}x 14g medyan) | med>={MIN_VOL_MED_X}x | ML>={ML_MIN_PROB:.2f} | cooldown {COOLDOWN} dk | "
         f"önceki taramadan beri: {'ilk çalışma' if gap is None else f'{gap:.0f} dk'}")
     deadline = time.time() + minutes * 60
     first = True
@@ -773,7 +805,7 @@ def run_loop(minutes, every):
                 send_telegram(
                     f"🤖 <b>Pump Alarmı v4 ML Aktif</b> — {n_ok}/{len(syms)} coin ({len(last_blocked)} delist engelli), "
                     f"Makro: <b>{last_macro['regime']}</b> (min {last_macro['req_vol_med_x']:g}x med), "
-                    f"24s Vol ≥${MIN_VOL_24H/1000:.0f}K, ML({last_ml['mode']}/{last_ml['n_live']}) ≥%{ML_MIN_PROB*100:g}, "
+                    f"24s Vol ≥ coine özel ({DYN_VOL_MULT:g}x 14g medyan), ML({last_ml['mode']}/{last_ml['n_live']}) ≥%{ML_MIN_PROB*100:g}, "
                     f"Kanal B (Fib {p_sim['pb_fib']:g}), {be_info}."
                 )
             warn_if_failing(st, n_ok, len(syms), errors)
@@ -833,9 +865,13 @@ def main():
         return
     syms, st = load_symbols(), load_state()
     trades_store, fake_store = pt.load_trades(TRADES_JSON), pt.load_fake_pumps(FAKE_JSON)
-    _, _, _, blocked, macro_info, ml_model = scan(syms, st, trades_store, fake_store)
+    n_ok, errors, changed, blocked, macro_info, ml_model = scan(syms, st, trades_store, fake_store)
+    warn_if_failing(st, n_ok, len(syms), errors)
+    hb_sent = heartbeat(st, len(syms), trades_store, fake_store, blocked, macro_info=macro_info)
     save_state(st)
-    write_reports(trades_store, fake_store, blocked, macro_info=macro_info, ml_model=ml_model)
+    if changed or hb_sent or not os.path.exists(REPORT_MD):
+        write_reports(trades_store, fake_store, blocked, macro_info=macro_info, ml_model=ml_model)
+        sync_github_reports("sabah raporu" if hb_sent else "v4 ml islem ve fake-pump guncellemesi")
 
 
 if __name__ == "__main__":

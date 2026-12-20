@@ -10,7 +10,7 @@ on:
       - "coins.txt"
       - ".github/workflows/pump-alarm.yml"
   schedule:
-    - cron: "17 */6 * * *"   # Yedek kurtarma zamanlayıcısı (zincir koparsa devreye girer)
+    - cron: "*/5 * * * *"    # Her 5 dakikada bir tek tarama (GitHub'ın izin verdiği en sık aralık)
   workflow_dispatch:
     inputs:
       test:
@@ -19,6 +19,10 @@ on:
         default: false
       once:
         description: "Tek tarama yap ve çık (zincir başlatmaz)"
+        type: boolean
+        default: false
+      loop:
+        description: "Eski 5.5 saatlik sürekli döngü modu (varsayılan kapalı)"
         type: boolean
         default: false
 
@@ -53,14 +57,14 @@ jobs:
         run: python3 pump_alert_cloud.py --test
 
       - name: OKX erişim kontrolü
-        if: inputs.test != true && inputs.once == true
+        if: inputs.test != true && inputs.loop != true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 pump_alert_cloud.py --check
 
       - name: Tek tarama
-        if: inputs.test != true && inputs.once == true
+        if: inputs.test != true && inputs.loop != true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -100,7 +104,7 @@ jobs:
         run: python3 pump_alert_cloud.py
 
       - name: Sürekli tarama döngüsü (5.5 saat)
-        if: inputs.test != true && inputs.once != true
+        if: inputs.test != true && inputs.once != true && inputs.loop == true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -147,7 +151,7 @@ jobs:
           key: pump-v4-ml-state-${{ github.run_id }}
 
       - name: Sonraki döngüyü başlat (devir)
-        if: always() && !cancelled() && inputs.test != true && inputs.once != true
+        if: always() && !cancelled() && inputs.test != true && inputs.once != true && inputs.loop == true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

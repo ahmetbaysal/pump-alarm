@@ -548,7 +548,7 @@ def render_svg(svg_path, trades, params=None, macro_info=None, ml_info=None):
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#0d1117" stroke="#30363d"/>',
         f'<text x="24" y="30" class="title">v4 {ch_name} K/Z (1R=${params["risk_usd"]:g} · {params["rr"]:g}R · {fee_txt})</text>',
-        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params.get("pb_sl_max",3.5):g} · {be_txt} · {ml_txt} · 24s Vol ≥${params.get("min_vol_24h",300000)/1000:.0f}K · {mac_txt} · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
+        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params.get("pb_sl_max",3.5):g} · {be_txt} · {ml_txt} · 24s Vol ≥ coine özel · {mac_txt} · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
     ]
 
     cards = [
@@ -682,7 +682,7 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         f"> **Son Güncelleme:** {datetime.now(TR):%d.%m.%Y %H:%M} TSİ · "
         f"**Kurallar:** `1R = ${params['risk_usd']:g}` · `{params['rr']:g}R (+${params['risk_usd']*params['rr']:g})` · "
         f"SL `%{params['sl_min']:g}–%{params.get('pb_sl_max',3.5):g}` · {be_md} · {fee_md} · "
-        f"`24s Vol ≥ ${params.get('min_vol_24h',300000)/1000:.0f}K` · {ml_md} · {mac_md}",
+        f"`24s Vol ≥ coine özel (14g medyan x0.5)` · {ml_md} · {mac_md}",
         "",
         "## 1 Bakışta Özet",
         "",
