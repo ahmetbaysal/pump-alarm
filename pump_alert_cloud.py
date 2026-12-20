@@ -845,7 +845,11 @@ def check():
 def main():
     a = sys.argv[1:]
     if "--test" in a:
-        ok = send_telegram("✅ Pump alarmı v4 ML (GitHub) test mesajı — bağlantı çalışıyor.")
+        sample = format_alert_msg(
+            {"sym": "TEST-USDT", "lo": 0.1234, "peak": 0.1326, "pct": 7.45, "last": 0.1318},
+            {"limit_price": 0.1280, "tp_price": 0.1360, "tp_pct": 6.25, "sl_price": 0.1250, "sl_pct": 2.5},
+        )
+        ok = send_telegram("✅ Pump alarmı test mesajı — bağlantı çalışıyor (her 10 dk'da bir tarama).\n\nÖrnek alarm:\n\n" + sample)
         sys.exit(0 if ok else 1)
     if "--check" in a:
         sys.exit(check())
@@ -864,6 +868,10 @@ def main():
         run_loop(minutes, every)
         return
     syms, st = load_symbols(), load_state()
+    if st.get("last_run"):
+        late = (time.time() * 1000 - st["last_run"]) / 60000
+        if late > 40:
+            send_telegram(f"⚠️ Pump alarmı taramaları {late:.0f} dk aradan sonra devam ediyor (GitHub zamanlayıcı gecikmesi olabilir).")
     trades_store, fake_store = pt.load_trades(TRADES_JSON), pt.load_fake_pumps(FAKE_JSON)
     n_ok, errors, changed, blocked, macro_info, ml_model = scan(syms, st, trades_store, fake_store)
     warn_if_failing(st, n_ok, len(syms), errors)

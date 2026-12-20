@@ -10,7 +10,7 @@ on:
       - "coins.txt"
       - ".github/workflows/pump-alarm.yml"
   schedule:
-    - cron: "*/5 * * * *"    # Her 5 dakikada bir tek tarama (GitHub'ın izin verdiği en sık aralık)
+    - cron: "*/10 * * * *"   # Her 10 dakikada bir tek tarama
   workflow_dispatch:
     inputs:
       test:
@@ -37,7 +37,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
 
@@ -50,11 +50,21 @@ jobs:
           restore-keys: pump-v4-ml-state-
 
       - name: Test bildirimi
-        if: inputs.test == true
+        if: inputs.test == true || contains(github.event.head_commit.message, '[test]')
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 pump_alert_cloud.py --test
+
+      - name: Zamanlayıcıyı aktif tut (60 gün hareketsizlik devre dışı bırakmasına karşı)
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -o /dev/null -w "enable: %{http_code}\n" -X PUT \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pump-alarm.yml/enable"
 
       - name: OKX erişim kontrolü
         if: inputs.test != true && inputs.loop != true
