@@ -515,46 +515,33 @@ def send_telegram(text):
     return False
 
 
+def format_alert_msg(a, tr):
+    """Kısa Telegram mesajı (kanal bilgisi yok; kanal detayı sadece GitHub raporunda)."""
+    c = a["sym"].replace("-USDT", "")
+    lines = [
+        f"Coin : {c}",
+        f"Price Change : {a['lo']:.6g} --> {a['peak']:.6g} (+%{a['pct']:.2f})",
+        f"Current Price : {a['last']:.6g}",
+    ]
+    if tr:
+        entry = tr.get("limit_price") or tr.get("entry_price") or a["last"]
+        lines.append(f"Entry Price : {entry:.6g}")
+        lines.append(
+            f"TP - SL : {tr['tp_price']:.6g} (+%{tr['tp_pct']:g}) / {tr['sl_price']:.6g} (-%{tr['sl_pct']:g})"
+        )
+    return "\n".join(lines)
+
+
 def notify(alerts, opened_a, opened_b=None, skip_notes=None, macro_info=None):
     alerts.sort(key=lambda a: -a["pct"])
     opened_b = opened_b or {}
-    skip_notes = skip_notes or {}
-    now = datetime.now(TR).strftime("%H:%M")
-    mac_lbl = f" · BTC:{macro_info['regime']}" if macro_info else ""
-    lines = [f"🤖 <b>v4 ML PUMP ALARMI</b> ({now}{mac_lbl}) — {WINDOW} dk'da >%{THRESHOLD:g}\n"]
+    blocks = []
     for a in alerts:
-        c = a["sym"].replace("-USDT", "")
-        tv = f"https://www.tradingview.com/chart/?symbol=OKX%3A{c}USDT"
-        t = datetime.fromtimestamp(a["ts"] / 1000, TR).strftime("%H:%M")
-        micro = []
-        if a.get("ml_prob") is not None:
-            micro.append(f"<b>ML %{a['ml_prob']*100:.1f}</b>")
-        if a.get("ofi") is not None:
-            micro.append(f"OFI {a['ofi']:+.2f}")
-        if a.get("taker_buy_pct") is not None:
-            micro.append(f"Taker %{a['taker_buy_pct']:g}")
-        micro_txt = f" · {' · '.join(micro)}" if micro else ""
-        lines.append(
-            f"<b>{c}</b>  +{a['pct']:.2f}%  ({a['lo']:.6g} → {a['peak']:.6g}, {t})\n"
-            f"   şimdi: {a['last']:.6g} · hacim: <b>{a['vol_med_x']:.1f}x</b> med{micro_txt} · {a['cat']} · <a href=\"{tv}\">grafik</a>"
-        )
-        tr = opened_a.get(a["sym"])
-        if tr:
-            lines.append(
-                f"   💰 <b>Kanal A</b> (${tr['size_usd']:,.0f}): TP {tr['tp_price']:.6g} (+%{tr['tp_pct']:g}) · "
-                f"SL {tr['sl_price']:.6g} (-%{tr['sl_pct']:g})"
-            )
-        tr_b = opened_b.get(a["sym"])
-        if tr_b:
-            lines.append(
-                f"   🎯 <b>Kanal B Limit (Fib {tr_b.get('limit_price'):.6g})</b>: TP {tr_b['tp_price']:.6g} · SL {tr_b['sl_price']:.6g}"
-            )
-        elif a["sym"] in skip_notes:
-            lines.append(f"   ⚠️ {skip_notes[a['sym']]}")
-    send_telegram("\n".join(lines))
+        tr = opened_b.get(a["sym"]) or opened_a.get(a["sym"])
+        blocks.append(format_alert_msg(a, tr))
+    send_telegram("\n\n".join(blocks))
 
 
-# ---------------- Tarama ----------------
 def scan(syms, st, trades_store, fake_store):
     """Tek tarama. (okunan_coin, hata_listesi, degisiklik_var_mi, blocked_info, macro_info) döner."""
     now_ms = int(time.time() * 1000)
