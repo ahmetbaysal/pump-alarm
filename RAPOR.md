@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 20.12.2026 13:50 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`TOPARLANMA`** (`$46,404` · 1G EMA200 `$69,040` · Min Hacim `2.25x`)
+> **Son Güncelleme:** 20.12.2026 13:53 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ coine özel (14g medyan x0.5)` · ML `P(Win) ≥ %28` · BTC Rejim: **`AYI`** (`$46,382` · 1G EMA200 `$69,040` · Min Hacim `3x`)
 
 ## 1 Bakışta Özet
 
@@ -38,8 +38,8 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 42 | **ZORA** | 12-20 13:40 | Düşük24sVol(<$300K), BayatTepe(-%2.3) | 199.4x | 0.003661 → 0.003656 | -0.1% | -0.1% / +0.2% | ⏳ İzleniyor |
-| 41 | **BARD** | 12-20 13:40 | HacimMed(1.3x<3x[AYI]), Hacim24s(0.5x<1.5x), BayatTepe(-%1.5) | 1.2x | 0.0873 → 0.08898 | +1.9% | +0.0% / +1.9% | ⏳ İzleniyor |
+| 42 | **ZORA** | 12-20 13:40 | Düşük24sVol(<$300K), BayatTepe(-%2.3) | 199.4x | 0.003661 → 0.003668 | +0.2% | -0.1% / +0.2% | ⏳ İzleniyor |
+| 41 | **BARD** | 12-20 13:40 | HacimMed(1.3x<3x[AYI]), Hacim24s(0.5x<1.5x), BayatTepe(-%1.5) | 1.2x | 0.0873 → 0.08841 | +1.3% | +0.0% / +1.9% | ⏳ İzleniyor |
 | 40 | **JOE** | 12-15 21:56 | Düşük24sVol(<$300K), BayatTepe(-%1.5) | 16.1x | 0.0216 → 0.02166 | +0.3% | +0.0% / +0.3% | ⏳ İzleniyor |
 | 39 | **MEME** | 12-15 21:41 | HacimMed(0.6x<3x[AYI]), Hacim24s(0.4x<1.5x), BayatTepe(-%2.1) | 0.6x | 0.0003747 → 0.0003748 | +0.0% | -0.7% / +2.9% | ⏳ İzleniyor |
 | 38 | **CFG** | 12-15 21:21 | BayatTepe(-%5.9), KırmızıMum | 46.0x | 0.06585 → 0.05962 | -9.5% | -9.5% / +0.0% | ✅ Haklı Eleme |
