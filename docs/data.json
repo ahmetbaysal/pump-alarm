@@ -1,5 +1,5 @@
 {
-  "updated_at": "20.12.2026 13:45 TSİ",
+  "updated_at": "20.12.2026 13:47 TSİ",
   "today": "2026-12-20",
   "primary_channel": "B",
   "rules": {
@@ -20,8 +20,8 @@
   },
   "macro": {
     "regime": "TOPARLANMA",
-    "btc_price": 46404.8,
-    "ema50_4h": 46400.1,
+    "btc_price": 46401.8,
+    "ema50_4h": 46400.0,
     "ema200_1d": 69039.9,
     "req_vol_med_x": 2.25
   },
@@ -240,7 +240,7 @@
       "max_pct": 0.25,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-20 13:44"
+      "updated_at": "2026-12-20 13:47"
     },
     {
       "id": 41,
@@ -261,12 +261,12 @@
       "spread_pct": 0.15,
       "wick_pct": 37.5,
       "drop_from_peak_pct": 1.55,
-      "last_price": 0.08881,
-      "change_pct": 1.73,
-      "max_pct": 1.73,
+      "last_price": 0.08883,
+      "change_pct": 1.75,
+      "max_pct": 1.75,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-20 13:44"
+      "updated_at": "2026-12-20 13:47"
     },
     {
       "id": 40,
