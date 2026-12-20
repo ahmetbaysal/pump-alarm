@@ -526,9 +526,9 @@ def format_alert_msg(a, tr):
     if tr:
         entry = tr.get("limit_price") or tr.get("entry_price") or a["last"]
         lines.append(f"Entry Price : {entry:.6g}")
-        lines.append(
-            f"TP - SL : {tr['tp_price']:.6g} (+%{tr['tp_pct']:g}) / {tr['sl_price']:.6g} (-%{tr['sl_pct']:g})"
-        )
+        r_target = tr["tp_pct"] / tr["sl_pct"] if tr.get("sl_pct") else 0
+        lines.append(f"R Target : {r_target:.1f}R ({tr['tp_price']:.6g})")
+        lines.append(f"SL : {tr['sl_price']:.6g} (-%{tr['sl_pct']:g})")
     return "\n".join(lines)
 
 
