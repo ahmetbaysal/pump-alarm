@@ -1011,12 +1011,12 @@
       "spread_pct": 0.15,
       "wick_pct": 37.5,
       "drop_from_peak_pct": 1.55,
-      "last_price": 0.08841,
-      "change_pct": 1.27,
+      "last_price": 0.08786,
+      "change_pct": 0.64,
       "max_pct": 1.92,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-20 13:52"
+      "updated_at": "2026-12-20 13:55"
     },
     {
       "id": 42,
@@ -1036,12 +1036,12 @@
       "spread_pct": 0.16,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.35,
-      "last_price": 0.003668,
-      "change_pct": 0.19,
+      "last_price": 0.003662,
+      "change_pct": 0.03,
       "max_pct": 0.25,
       "min_pct": -0.14,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-20 13:52"
+      "updated_at": "2026-12-20 13:55"
     }
   ]
 }
