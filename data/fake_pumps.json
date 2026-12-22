@@ -1,5 +1,5 @@
 {
-  "next_id": 59,
+  "next_id": 61,
   "items": [
     {
       "id": 1,
@@ -1400,12 +1400,12 @@
       "spread_pct": 0.08,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.001332,
-      "change_pct": 0.0,
+      "last_price": 0.001318,
+      "change_pct": -1.05,
       "max_pct": 0.0,
-      "min_pct": 0.0,
+      "min_pct": -1.05,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-22 04:49"
+      "updated_at": "2026-12-22 11:12"
     },
     {
       "id": 57,
@@ -1427,12 +1427,12 @@
       "spread_pct": 0.48,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.48,
-      "last_price": 6.24e-05,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
+      "last_price": 6.37e-05,
+      "change_pct": 2.08,
+      "max_pct": 2.08,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-22 04:49"
+      "updated_at": "2026-12-22 11:12"
     },
     {
       "id": 58,
@@ -1452,12 +1452,66 @@
       "spread_pct": 0.18,
       "wick_pct": 3.2,
       "drop_from_peak_pct": 1.88,
-      "last_price": 0.05628,
+      "last_price": 0.05649,
+      "change_pct": 0.37,
+      "max_pct": 0.37,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-22 11:12"
+    },
+    {
+      "id": 59,
+      "sym": "LAT-USDT",
+      "coin": "LAT",
+      "detected_ts": 1797927176053,
+      "detected_at": "2026-12-22 11:12",
+      "signal_price": 6.37e-05,
+      "rise_pct": 5.42,
+      "reasons": [
+        "Düşük24sVol($125K<$277K coine özel)",
+        "BoşTahta",
+        "Hacim24s(0.3x<1.5x)",
+        "BayatTepe(-%3.6)"
+      ],
+      "vol15": 381.2,
+      "med15": 116.0,
+      "vol_med_x": 3.29,
+      "spread_pct": 0.94,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 3.63,
+      "last_price": 6.37e-05,
       "change_pct": 0.0,
       "max_pct": 0.0,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-22 04:49"
+      "updated_at": "2026-12-22 11:12"
+    },
+    {
+      "id": 60,
+      "sym": "NFT-USDT",
+      "coin": "NFT",
+      "detected_ts": 1797927176053,
+      "detected_at": "2026-12-22 11:12",
+      "signal_price": 1.585e-07,
+      "rise_pct": 5.32,
+      "reasons": [
+        "Düşük24sVol($39K<$100K coine özel)",
+        "BoşTahta",
+        "HacimMed(0.0x<3x[AYI])",
+        "Hacim24s(0.0x<1.5x)"
+      ],
+      "vol15": 0.0,
+      "med15": 482.6,
+      "vol_med_x": 0.0,
+      "spread_pct": 0.76,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 0.0,
+      "last_price": 1.585e-07,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-22 11:12"
     }
   ]
 }
