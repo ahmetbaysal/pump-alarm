@@ -1,5 +1,5 @@
 {
-  "next_id": 61,
+  "next_id": 64,
   "items": [
     {
       "id": 1,
@@ -1479,12 +1479,12 @@
       "spread_pct": 0.94,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 3.63,
-      "last_price": 6.37e-05,
-      "change_pct": 0.0,
-      "max_pct": 0.0,
+      "last_price": 6.68e-05,
+      "change_pct": 4.87,
+      "max_pct": 4.87,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-22 11:12"
+      "updated_at": "2026-12-22 18:58"
     },
     {
       "id": 60,
@@ -1506,12 +1506,87 @@
       "spread_pct": 0.76,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 1.585e-07,
+      "last_price": 1.587e-07,
+      "change_pct": 0.13,
+      "max_pct": 0.13,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-22 18:58"
+    },
+    {
+      "id": 61,
+      "sym": "LAT-USDT",
+      "coin": "LAT",
+      "detected_ts": 1797955086931,
+      "detected_at": "2026-12-22 18:58",
+      "signal_price": 6.68e-05,
+      "rise_pct": 7.86,
+      "reasons": [
+        "Düşük24sVol($111K<$277K coine özel)",
+        "BayatTepe(-%2.6)"
+      ],
+      "vol15": 2707.9,
+      "med15": 319.1,
+      "vol_med_x": 8.49,
+      "spread_pct": 0.75,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 2.62,
+      "last_price": 6.68e-05,
       "change_pct": 0.0,
       "max_pct": 0.0,
       "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-22 11:12"
+      "updated_at": "2026-12-22 18:58"
+    },
+    {
+      "id": 62,
+      "sym": "STRK-USDT",
+      "coin": "STRK",
+      "detected_ts": 1797955086931,
+      "detected_at": "2026-12-22 18:58",
+      "signal_price": 0.05127,
+      "rise_pct": 5.43,
+      "reasons": [
+        "SatıcıBaskın(OFI:-0.06)",
+        "TakerSatış(%38.3<%50)"
+      ],
+      "vol15": 524303.9,
+      "med15": 103461.1,
+      "vol_med_x": 5.07,
+      "spread_pct": 0.1,
+      "wick_pct": 10.3,
+      "drop_from_peak_pct": 0.0,
+      "last_price": 0.05127,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-22 18:58"
+    },
+    {
+      "id": 63,
+      "sym": "MEME-USDT",
+      "coin": "MEME",
+      "detected_ts": 1797955086931,
+      "detected_at": "2026-12-22 18:58",
+      "signal_price": 0.0003533,
+      "rise_pct": 6.75,
+      "reasons": [
+        "HacimMed(0.4x<3x[AYI])",
+        "Hacim24s(0.9x<1.5x)"
+      ],
+      "vol15": 5532.1,
+      "med15": 14962.8,
+      "vol_med_x": 0.37,
+      "spread_pct": 0.45,
+      "wick_pct": 0.0,
+      "drop_from_peak_pct": 0.14,
+      "last_price": 0.0003533,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2026-12-22 18:58"
     }
   ]
 }
