@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 23.12.2026 22:57 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`TOPARLANMA`** (`$47,122` · 1G EMA200 `$67,856` · Min Hacim `2.25x`)
+> **Son Güncelleme:** 23.12.2026 22:58 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`TOPARLANMA`** (`$47,078` · 1G EMA200 `$67,855` · Min Hacim `2.25x`)
 
 ## 1 Bakışta Özet
 
@@ -91,9 +91,13 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
+- **BTC**: OKX Duyuru: Notice on the Delisting of ETH/BTC Dual Investment Products
+- **ETH**: OKX Duyuru: ETH (EigenLayer Staking) delisting from Onchain Earn
 - **NAVX**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
+- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 - **SD**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
+- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZIL**: OKX Duyuru: OKX to support ZIL crypto migration
 - **ZKJ**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "23.12.2026 22:57 TSİ",
+  "updated_at": "23.12.2026 22:58 TSİ",
   "today": "2026-12-23",
   "primary_channel": "B",
   "rules": {
@@ -20,9 +20,9 @@
   },
   "macro": {
     "regime": "TOPARLANMA",
-    "btc_price": 47122.4,
-    "ema50_4h": 46296.0,
-    "ema200_1d": 67855.7,
+    "btc_price": 47078.1,
+    "ema50_4h": 46294.3,
+    "ema200_1d": 67855.3,
     "req_vol_med_x": 2.25
   },
   "ml": {
@@ -2168,8 +2168,20 @@
   ],
   "blocked": [
     {
+      "coin": "BTC",
+      "reason": "OKX Duyuru: Notice on the Delisting of ETH/BTC Dual Investment Products"
+    },
+    {
+      "coin": "ETH",
+      "reason": "OKX Duyuru: ETH (EigenLayer Staking) delisting from Onchain Earn"
+    },
+    {
       "coin": "NAVX",
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
+    },
+    {
+      "coin": "PNUT",
+      "reason": "OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT"
     },
     {
       "coin": "RVN",
@@ -2178,6 +2190,10 @@
     {
       "coin": "SD",
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
+    },
+    {
+      "coin": "SOPH",
+      "reason": "OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU"
     },
     {
       "coin": "ZIL",
