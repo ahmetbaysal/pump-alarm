@@ -63,10 +63,7 @@ HEARTBEAT_HOUR = env_num("HEARTBEAT_HOUR", 9, int)     # -1 = kapalı
 MIN_VOL_MED_X = env_num("MIN_VOL_MEDIAN_MULT", 1.5)    # kendi kısa vade medyanının >= 1.5x
 MIN_VOL_24H_X = env_num("MIN_VOL_24H_MULT", 1.5)       # 24s ortalama 15dk hacminin >= 1.5x
 MIN_VOL_15M = env_num("MIN_VOL_15M", 1000.0)           # boş tahta alt sınırı ($)
-MIN_VOL_24H = env_num("MIN_VOL_24H", 300000.0)         # Eski sabit eşik: yalnızca coinin günlük geçmişi alınamazsa yedek
-DYN_VOL_MULT = env_num("DYN_VOL_MULT", 0.5)            # Dinamik: 24s hacim >= coinin kendi 14g medyan günlük hacminin 0.5x'i
-DYN_VOL_ABS_FLOOR = env_num("DYN_VOL_ABS_FLOOR", 100000.0)  # Dinamik eşiğin altına inemeyeceği mutlak güvenlik tabanı ($)
-DYN_VOL_DAYS = env_num("DYN_VOL_DAYS", 14, int)
+MIN_VOL_24H = env_num("MIN_VOL_24H", 300000.0)         # v4: 44g testte sığ altcoin kayıplarını kesen $300K eşiği
 MAX_SPREAD = env_num("MAX_SPREAD_PCT", 1.0)            # maks bid-ask makası (%)
 MAX_WICK = env_num("MAX_WICK_PCT", 55.0)               # maks üst fitil (%)
 MAX_DROP_PEAK = env_num("MAX_DROP_PEAK_PCT", 1.5)      # tepeden maks geri çekilme (%)
@@ -79,10 +76,6 @@ MIN_OFI = env_num("MIN_OFI", 0.0)                       # top-20 emir defteri al
 MIN_TAKER_BUY_PCT = env_num("MIN_TAKER_BUY_PCT", 50.0)  # son 5m gerçekleşen taker alış hacmi alt sınırı (%)
 BTC_MACRO_FILTER = env_bool("BTC_MACRO_FILTER", True)   # BTC 1G EMA200 / 4S EMA50 makro rejim koruması
 BEAR_VOL_MULT = env_num("BEAR_VOL_MULT", 3.0)           # BTC ayı rejiminde gereken minimum medyan hacim katı
-FAIL_CLOSED = env_bool("FAIL_CLOSED", True)             # Hata/eksik veri durumunda geçişe izin verme (reddet)
-MAX_CANDLE_AGE_SEC = env_num("MAX_CANDLE_AGE_SEC", 300, int)  # Son 1m mum yaşı > 5 dk ise bayat veri
-MAX_BOOK_AGE_SEC = env_num("MAX_BOOK_AGE_SEC", 30, int)       # Emir defteri > 30 sn eski ise bayat defter
-MIN_BOOK_DEPTH_USD = env_num("MIN_BOOK_DEPTH_USD", 10000.0)   # Top-20 emir defteri min toplam derinlik ($)
 ENABLE_MARKET_A = env_bool("ENABLE_MARKET_A", False)    # v4: Kanal A anlık tepe alımı kapalı (44g %9.8 WR)
 ENABLE_PULLBACK_B = env_bool("ENABLE_PULLBACK_B", True) # Kanal B (Fib 0.5 geri çekilme limit) ana strateji
 ENABLE_ML_FILTER = env_bool("ENABLE_ML_FILTER", True)   # v4: Çevrimiçi Ridge Lojistik Regresyon filtresi
@@ -152,32 +145,6 @@ def fetch_candles_15m(sym, limit=30):
     return out
 
 
-_DAILY_CACHE = {}
-
-
-def coin_vol_threshold(sym):
-    """Coine özel 24s hacim eşiği: max(mutlak taban, DYN_VOL_MULT x coinin son N gün medyan günlük USDT hacmi).
-    Günlük veri alınamazsa eski sabit eşiğe (MIN_VOL_24H) döner. 6 saat önbellekli. (eşik, medyan_gunluk) döner."""
-    now = time.time()
-    hit = _DAILY_CACHE.get(sym)
-    if hit and now - hit[0] < 6 * 3600:
-        return hit[1], hit[2]
-    try:
-        d = get_json(f"{OKX}/api/v5/market/candles?instId={sym}&bar=1D&limit={DYN_VOL_DAYS + 1}", timeout=10, retries=2)
-        rows = d.get("data") or []
-        # data yeniden eskiye; ilk satır bugünün (tamamlanmamış) mumu, onu hariç tut
-        vols = [float(r[7] or 0) for r in rows[1:] if float(r[7] or 0) > 0]
-        if len(vols) < 5:
-            raise RuntimeError("yetersiz günlük veri")
-        med = statistics.median(vols)
-        thr = max(DYN_VOL_ABS_FLOOR, DYN_VOL_MULT * med)
-    except Exception as e:
-        log(f"Dinamik hacim eşiği alınamadı ({sym}): {e} -> sabit ${MIN_VOL_24H:,.0f}")
-        med, thr = 0.0, MIN_VOL_24H
-    _DAILY_CACHE[sym] = (now, thr, med)
-    return thr, med
-
-
 _ANN_CACHE = {"ts": 0.0, "titles": []}
 _MACRO_CACHE = {"ts": 0.0, "info": None}
 
@@ -236,9 +203,6 @@ def fetch_btc_macro():
             _MACRO_CACHE.update(ts=now, info=info)
     except Exception as e:
         log(f"BTC makro rejim uyarısı: {e}")
-        if FAIL_CLOSED:
-            info["regime"] = "AYI(VeriYok)"
-            info["req_vol_med_x"] = max(MIN_VOL_MED_X, BEAR_VOL_MULT)
     return info
 
 
@@ -317,12 +281,9 @@ def fetch_market_context(syms):
     return tickers, blocked
 
 
-def fetch_microstructure(sym, now_ms=None):
-    """Yalnızca aday coin için OKX top-20 emir defteri (OFI, satış duvarı, derinlik, tazelik) ve 5m taker alış oranını çeker."""
-    info = {
-        "ofi": None, "ask_wall_ratio": None, "taker_buy_pct": None,
-        "book_depth_usd": None, "book_age_sec": None,
-    }
+def fetch_microstructure(sym):
+    """Yalnızca aday coin için OKX top-20 emir defteri (OFI / satış duvarı) ve 5m taker alış oranını çeker."""
+    info = {"ofi": None, "ask_wall_ratio": None, "taker_buy_pct": None}
     try:
         bd = get_json(f"{OKX}/api/v5/market/books?instId={sym}&sz=20", timeout=10, retries=2)
         rows = bd.get("data") or []
@@ -332,10 +293,6 @@ def fetch_microstructure(sym, now_ms=None):
             if bids + asks > 0:
                 info["ofi"] = round((bids - asks) / (bids + asks), 2)
                 info["ask_wall_ratio"] = round(asks / max(bids, 1.0), 2)
-                info["book_depth_usd"] = round(bids + asks, 1)
-            bts = int(rows[0].get("ts") or 0)
-            if bts > 0 and now_ms:
-                info["book_age_sec"] = round(max(0.0, (now_ms - bts) / 1000.0), 1)
     except Exception:
         pass
     try:
@@ -370,8 +327,8 @@ def max_rise(candles, window, check_from_ms):
     return best
 
 
-def analyze_quality(sym, candles, tickers, blocked, btc_chg_15m, macro_info=None, now_ms=None):
-    """Aday coini makro rejime duyarlı hacim, spread, fitil, bayat tepe, tazelik, BTC ve delist açısından ölçer."""
+def analyze_quality(sym, candles, tickers, blocked, btc_chg_15m, macro_info=None):
+    """Aday coini makro rejime duyarlı hacim, spread, fitil, bayat tepe, BTC ve delist açısından ölçer."""
     last_c = candles[-1]
     _ts, c_open, c_high, c_low, c_close, _v = last_c
     win15 = candles[-WINDOW:]
@@ -408,15 +365,10 @@ def analyze_quality(sym, candles, tickers, blocked, btc_chg_15m, macro_info=None
     reasons = []
     if sym in blocked:
         reasons.append("Delist/Haber")
-    if now_ms and _ts > 0 and (now_ms - _ts) / 1000.0 > MAX_CANDLE_AGE_SEC:
-        reasons.append(f"BayatMum({int((now_ms - _ts)/1000)}s)")
-    if FAIL_CLOSED and sym not in tickers:
-        reasons.append("VeriEksik(Ticker)")
     if spread > MAX_SPREAD:
         reasons.append(f"Spread(%{spread:.1f})")
-    vol_thr, vol_daily_med = coin_vol_threshold(sym)
-    if vol24h < vol_thr:
-        reasons.append(f"Düşük24sVol(${vol24h/1000:.0f}K<${vol_thr/1000:.0f}K coine özel)")
+    if vol24h < MIN_VOL_24H:
+        reasons.append(f"Düşük24sVol(<${MIN_VOL_24H/1000:.0f}K)")
     if vol15 < MIN_VOL_15M:
         reasons.append("BoşTahta")
     if med15 <= 0 or vol_med_x < req_med_x:
@@ -439,8 +391,6 @@ def analyze_quality(sym, candles, tickers, blocked, btc_chg_15m, macro_info=None
         "vol_med_x": vol_med_x,
         "vol_24h_x": vol_24h_x,
         "vol24h": vol24h,
-        "vol24h_threshold": vol_thr,
-        "vol_daily_median": vol_daily_med,
         "spread_pct": spread,
         "wick_pct": wick_pct,
         "drop_from_peak_pct": drop_from_peak,
@@ -565,33 +515,46 @@ def send_telegram(text):
     return False
 
 
-def format_alert_msg(a, tr):
-    """Kısa Telegram mesajı (kanal bilgisi yok; kanal detayı sadece GitHub raporunda)."""
-    c = a["sym"].replace("-USDT", "")
-    lines = [
-        f"Coin : {c}",
-        f"Price Change : {a['lo']:.6g} --> {a['peak']:.6g} (+%{a['pct']:.2f})",
-        f"Current Price : {a['last']:.6g}",
-    ]
-    if tr:
-        entry = tr.get("limit_price") or tr.get("entry_price") or a["last"]
-        lines.append(f"Entry Price : {entry:.6g}")
-        r_target = tr["tp_pct"] / tr["sl_pct"] if tr.get("sl_pct") else 0
-        lines.append(f"R Target : {r_target:.1f}R ({tr['tp_price']:.6g})")
-        lines.append(f"SL : {tr['sl_price']:.6g} (-%{tr['sl_pct']:g})")
-    return "\n".join(lines)
-
-
 def notify(alerts, opened_a, opened_b=None, skip_notes=None, macro_info=None):
     alerts.sort(key=lambda a: -a["pct"])
     opened_b = opened_b or {}
-    blocks = []
+    skip_notes = skip_notes or {}
+    now = datetime.now(TR).strftime("%H:%M")
+    mac_lbl = f" · BTC:{macro_info['regime']}" if macro_info else ""
+    lines = [f"🤖 <b>v4 ML PUMP ALARMI</b> ({now}{mac_lbl}) — {WINDOW} dk'da >%{THRESHOLD:g}\n"]
     for a in alerts:
-        tr = opened_b.get(a["sym"]) or opened_a.get(a["sym"])
-        blocks.append(format_alert_msg(a, tr))
-    send_telegram("\n\n".join(blocks))
+        c = a["sym"].replace("-USDT", "")
+        tv = f"https://www.tradingview.com/chart/?symbol=OKX%3A{c}USDT"
+        t = datetime.fromtimestamp(a["ts"] / 1000, TR).strftime("%H:%M")
+        micro = []
+        if a.get("ml_prob") is not None:
+            micro.append(f"<b>ML %{a['ml_prob']*100:.1f}</b>")
+        if a.get("ofi") is not None:
+            micro.append(f"OFI {a['ofi']:+.2f}")
+        if a.get("taker_buy_pct") is not None:
+            micro.append(f"Taker %{a['taker_buy_pct']:g}")
+        micro_txt = f" · {' · '.join(micro)}" if micro else ""
+        lines.append(
+            f"<b>{c}</b>  +{a['pct']:.2f}%  ({a['lo']:.6g} → {a['peak']:.6g}, {t})\n"
+            f"   şimdi: {a['last']:.6g} · hacim: <b>{a['vol_med_x']:.1f}x</b> med{micro_txt} · {a['cat']} · <a href=\"{tv}\">grafik</a>"
+        )
+        tr = opened_a.get(a["sym"])
+        if tr:
+            lines.append(
+                f"   💰 <b>Kanal A</b> (${tr['size_usd']:,.0f}): TP {tr['tp_price']:.6g} (+%{tr['tp_pct']:g}) · "
+                f"SL {tr['sl_price']:.6g} (-%{tr['sl_pct']:g})"
+            )
+        tr_b = opened_b.get(a["sym"])
+        if tr_b:
+            lines.append(
+                f"   🎯 <b>Kanal B Limit (Fib {tr_b.get('limit_price'):.6g})</b>: TP {tr_b['tp_price']:.6g} · SL {tr_b['sl_price']:.6g}"
+            )
+        elif a["sym"] in skip_notes:
+            lines.append(f"   ⚠️ {skip_notes[a['sym']]}")
+    send_telegram("\n".join(lines))
 
 
+# ---------------- Tarama ----------------
 def scan(syms, st, trades_store, fake_store):
     """Tek tarama. (okunan_coin, hata_listesi, degisiklik_var_mi, blocked_info, macro_info) döner."""
     now_ms = int(time.time() * 1000)
@@ -655,56 +618,41 @@ def scan(syms, st, trades_store, fake_store):
             continue
 
         pct, lo, peak, ts = res
-        q = analyze_quality(sym, candles_by_sym[sym], tickers, blocked, btc_chg_15m, macro_info=macro_info, now_ms=now_ms)
+        q = analyze_quality(sym, candles_by_sym[sym], tickers, blocked, btc_chg_15m, macro_info=macro_info)
         cand = {
             "sym": sym, "cat": syms[sym], "pct": pct, "lo": lo, "peak": peak,
             "ts": ts, "last": last, **q,
         }
 
         if not q["reasons"]:
-            micro = fetch_microstructure(sym, now_ms=now_ms)
+            micro = fetch_microstructure(sym)
             cand.update(micro)
-            if FAIL_CLOSED and (micro["ofi"] is None or micro["ask_wall_ratio"] is None or micro["taker_buy_pct"] is None):
-                q["reasons"].append("VeriEksik(Mikro)")
-            else:
-                if micro["book_age_sec"] is not None and micro["book_age_sec"] > MAX_BOOK_AGE_SEC:
-                    q["reasons"].append(f"BayatDefter({micro['book_age_sec']:g}s)")
-                if micro["book_depth_usd"] is not None and micro["book_depth_usd"] < MIN_BOOK_DEPTH_USD:
-                    q["reasons"].append(f"SığDefter(${micro['book_depth_usd']/1000:.1f}K<${MIN_BOOK_DEPTH_USD/1000:.0f}K)")
-                if micro["ask_wall_ratio"] is not None and micro["ask_wall_ratio"] > MAX_ASK_WALL_RATIO:
-                    q["reasons"].append(f"SatışDuvarı({micro['ask_wall_ratio']:.1f}x)")
-                if micro["ofi"] is not None and micro["ofi"] < MIN_OFI:
-                    q["reasons"].append(f"SatıcıBaskın(OFI:{micro['ofi']:+.2f})")
-                if micro["taker_buy_pct"] is not None and micro["taker_buy_pct"] < MIN_TAKER_BUY_PCT:
-                    q["reasons"].append(f"TakerSatış(%{micro['taker_buy_pct']:g}<%{MIN_TAKER_BUY_PCT:g})")
+            if micro["ask_wall_ratio"] is not None and micro["ask_wall_ratio"] > MAX_ASK_WALL_RATIO:
+                q["reasons"].append(f"SatışDuvarı({micro['ask_wall_ratio']:.1f}x)")
+            if micro["ofi"] is not None and micro["ofi"] < MIN_OFI:
+                q["reasons"].append(f"SatıcıBaskın(OFI:{micro['ofi']:+.2f})")
+            if micro["taker_buy_pct"] is not None and micro["taker_buy_pct"] < MIN_TAKER_BUY_PCT:
+                q["reasons"].append(f"TakerSatış(%{micro['taker_buy_pct']:g}<%{MIN_TAKER_BUY_PCT:g})")
 
         if not q["reasons"]:
-            rsi14 = None
             try:
                 c15 = fetch_candles_15m(sym, 30)
-                if len(c15) >= 15:
-                    rsi14 = ml.calc_rsi(c15[:-1], 14)
+                rsi14 = ml.calc_rsi(c15[:-1] if len(c15) > 15 else c15, 14)
             except Exception:
-                rsi14 = None
-            if rsi14 is None:
-                if FAIL_CLOSED:
-                    q["reasons"].append("VeriEksik(15m)")
-                else:
-                    rsi14 = 55.0
-            if not q["reasons"]:
-                lo15, pk15 = q["swing_low"], q["peak15"]
-                fib_px = pk15 - params.get("pb_fib", 0.5) * (pk15 - lo15) if pk15 > lo15 else last
-                raw_pb_sl = (1.0 - lo15 / fib_px) * 100.0 if fib_px > lo15 > 0 else params["sl_min"]
-                est_sl_pct = round(min(max(raw_pb_sl, params["sl_min"]), params.get("pb_sl_max", 3.5)), 2)
-                feats = ml.build_features(
-                    vol24h=q["vol24h"], rise_pct=pct, rsi14=rsi14, pos_24h=q["pos_24h"],
-                    sl_pct=est_sl_pct, is_ayi=(macro_info.get("regime") == "AYI"),
-                    wick_pct=q["wick_pct"], vol_med_x=q["vol_med_x"],
-                )
-                ml_prob, ml_drivers = ml.score_signal(ml_model, feats)
-                cand.update(rsi14=rsi14, ml_prob=ml_prob, ml_drivers=ml_drivers, ml_features=feats)
-                if ENABLE_ML_FILTER and ml_prob < ML_MIN_PROB:
-                    q["reasons"].append(f"ML-Düşük(%{ml_prob*100:.1f}<%{ML_MIN_PROB*100:g})")
+                rsi14 = 55.0
+            lo15, pk15 = q["swing_low"], q["peak15"]
+            fib_px = pk15 - params.get("pb_fib", 0.5) * (pk15 - lo15) if pk15 > lo15 else last
+            raw_pb_sl = (1.0 - lo15 / fib_px) * 100.0 if fib_px > lo15 > 0 else params["sl_min"]
+            est_sl_pct = round(min(max(raw_pb_sl, params["sl_min"]), params.get("pb_sl_max", 3.5)), 2)
+            feats = ml.build_features(
+                vol24h=q["vol24h"], rise_pct=pct, rsi14=rsi14, pos_24h=q["pos_24h"],
+                sl_pct=est_sl_pct, is_ayi=(macro_info.get("regime") == "AYI"),
+                wick_pct=q["wick_pct"], vol_med_x=q["vol_med_x"],
+            )
+            ml_prob, ml_drivers = ml.score_signal(ml_model, feats)
+            cand.update(rsi14=rsi14, ml_prob=ml_prob, ml_drivers=ml_drivers, ml_features=feats)
+            if ENABLE_ML_FILTER and ml_prob < ML_MIN_PROB:
+                q["reasons"].append(f"ML-Düşük(%{ml_prob*100:.1f}<%{ML_MIN_PROB*100:g})")
 
         if q["reasons"]:
             fp = pt.record_fake_pump(fake_store, cand, now_ms)
@@ -820,7 +768,7 @@ def run_loop(minutes, every):
     fake_store = pt.load_fake_pumps(FAKE_JSON)
     gap = (time.time() * 1000 - st["last_run"]) / 60000 if st["last_run"] else None
     log(f"v4 ML Döngü başladı: {len(syms)} coin, {minutes} dk boyunca her {every} sn | "
-        f"24s hacim>=coine özel (max ${DYN_VOL_ABS_FLOOR:,.0f}, {DYN_VOL_MULT:g}x 14g medyan) | med>={MIN_VOL_MED_X}x | ML>={ML_MIN_PROB:.2f} | cooldown {COOLDOWN} dk | "
+        f"24s hacim>=${MIN_VOL_24H:,.0f} | med>={MIN_VOL_MED_X}x | ML>={ML_MIN_PROB:.2f} | cooldown {COOLDOWN} dk | "
         f"önceki taramadan beri: {'ilk çalışma' if gap is None else f'{gap:.0f} dk'}")
     deadline = time.time() + minutes * 60
     first = True
@@ -838,7 +786,7 @@ def run_loop(minutes, every):
                 send_telegram(
                     f"🤖 <b>Pump Alarmı v4 ML Aktif</b> — {n_ok}/{len(syms)} coin ({len(last_blocked)} delist engelli), "
                     f"Makro: <b>{last_macro['regime']}</b> (min {last_macro['req_vol_med_x']:g}x med), "
-                    f"24s Vol ≥ coine özel ({DYN_VOL_MULT:g}x 14g medyan), ML({last_ml['mode']}/{last_ml['n_live']}) ≥%{ML_MIN_PROB*100:g}, "
+                    f"24s Vol ≥${MIN_VOL_24H/1000:.0f}K, ML({last_ml['mode']}/{last_ml['n_live']}) ≥%{ML_MIN_PROB*100:g}, "
                     f"Kanal B (Fib {p_sim['pb_fib']:g}), {be_info}."
                 )
             warn_if_failing(st, n_ok, len(syms), errors)
@@ -878,11 +826,7 @@ def check():
 def main():
     a = sys.argv[1:]
     if "--test" in a:
-        sample = format_alert_msg(
-            {"sym": "TEST-USDT", "lo": 0.1234, "peak": 0.1326, "pct": 7.45, "last": 0.1318},
-            {"limit_price": 0.1280, "tp_price": 0.1360, "tp_pct": 6.25, "sl_price": 0.1250, "sl_pct": 2.5},
-        )
-        ok = send_telegram("✅ Pump alarmı test mesajı — bağlantı çalışıyor (her 10 dk'da bir tarama).\n\nÖrnek alarm:\n\n" + sample)
+        ok = send_telegram("✅ Pump alarmı v4 ML (GitHub) test mesajı — bağlantı çalışıyor.")
         sys.exit(0 if ok else 1)
     if "--check" in a:
         sys.exit(check())
@@ -901,18 +845,10 @@ def main():
         run_loop(minutes, every)
         return
     syms, st = load_symbols(), load_state()
-    if st.get("last_run"):
-        late = (time.time() * 1000 - st["last_run"]) / 60000
-        if late > 40:
-            send_telegram(f"⚠️ Pump alarmı taramaları {late:.0f} dk aradan sonra devam ediyor (GitHub zamanlayıcı gecikmesi olabilir).")
     trades_store, fake_store = pt.load_trades(TRADES_JSON), pt.load_fake_pumps(FAKE_JSON)
-    n_ok, errors, changed, blocked, macro_info, ml_model = scan(syms, st, trades_store, fake_store)
-    warn_if_failing(st, n_ok, len(syms), errors)
-    hb_sent = heartbeat(st, len(syms), trades_store, fake_store, blocked, macro_info=macro_info)
+    _, _, _, blocked, macro_info, ml_model = scan(syms, st, trades_store, fake_store)
     save_state(st)
-    if changed or hb_sent or not os.path.exists(REPORT_MD):
-        write_reports(trades_store, fake_store, blocked, macro_info=macro_info, ml_model=ml_model)
-        sync_github_reports("sabah raporu" if hb_sent else "v4 ml islem ve fake-pump guncellemesi")
+    write_reports(trades_store, fake_store, blocked, macro_info=macro_info, ml_model=ml_model)
 
 
 if __name__ == "__main__":

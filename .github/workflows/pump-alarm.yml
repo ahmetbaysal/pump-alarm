@@ -10,7 +10,7 @@ on:
       - "coins.txt"
       - ".github/workflows/pump-alarm.yml"
   schedule:
-    - cron: "*/10 * * * *"   # Her 10 dakikada bir tek tarama
+    - cron: "17 */6 * * *"   # Yedek kurtarma zamanlayıcısı (zincir koparsa devreye girer)
   workflow_dispatch:
     inputs:
       test:
@@ -19,10 +19,6 @@ on:
         default: false
       once:
         description: "Tek tarama yap ve çık (zincir başlatmaz)"
-        type: boolean
-        default: false
-      loop:
-        description: "Eski 5.5 saatlik sürekli döngü modu (varsayılan kapalı)"
         type: boolean
         default: false
 
@@ -37,7 +33,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v6
 
@@ -56,25 +52,15 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 pump_alert_cloud.py --test
 
-      - name: Zamanlayıcıyı aktif tut (60 gün hareketsizlik devre dışı bırakmasına karşı)
-        if: github.event_name == 'schedule'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          curl -sS -o /dev/null -w "enable: %{http_code}\n" -X PUT \
-            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pump-alarm.yml/enable"
-
       - name: OKX erişim kontrolü
-        if: inputs.test != true && inputs.loop != true
+        if: inputs.test != true && inputs.once == true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 pump_alert_cloud.py --check
 
       - name: Tek tarama
-        if: inputs.test != true && inputs.loop != true
+        if: inputs.test != true && inputs.once == true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -114,7 +100,7 @@ jobs:
         run: python3 pump_alert_cloud.py
 
       - name: Sürekli tarama döngüsü (5.5 saat)
-        if: inputs.test != true && inputs.once != true && inputs.loop == true
+        if: inputs.test != true && inputs.once != true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -161,7 +147,7 @@ jobs:
           key: pump-v4-ml-state-${{ github.run_id }}
 
       - name: Sonraki döngüyü başlat (devir)
-        if: always() && !cancelled() && inputs.test != true && inputs.once != true && inputs.loop == true
+        if: always() && !cancelled() && inputs.test != true && inputs.once != true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

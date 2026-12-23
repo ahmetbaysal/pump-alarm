@@ -548,7 +548,7 @@ def render_svg(svg_path, trades, params=None, macro_info=None, ml_info=None):
         '</style></defs>',
         f'<rect width="{W}" height="{H}" rx="12" fill="#0d1117" stroke="#30363d"/>',
         f'<text x="24" y="30" class="title">v4 {ch_name} K/Z (1R=${params["risk_usd"]:g} · {params["rr"]:g}R · {fee_txt})</text>',
-        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params.get("pb_sl_max",3.5):g} · {be_txt} · {ml_txt} · 24s Vol ≥ coine özel · {mac_txt} · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
+        f'<text x="24" y="48" class="sub">SL %{params["sl_min"]:g}–%{params.get("pb_sl_max",3.5):g} · {be_txt} · {ml_txt} · 24s Vol ≥${params.get("min_vol_24h",300000)/1000:.0f}K · {mac_txt} · {datetime.now(TR):%d.%m.%Y %H:%M} TSİ</text>',
     ]
 
     cards = [
@@ -682,7 +682,7 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         f"> **Son Güncelleme:** {datetime.now(TR):%d.%m.%Y %H:%M} TSİ · "
         f"**Kurallar:** `1R = ${params['risk_usd']:g}` · `{params['rr']:g}R (+${params['risk_usd']*params['rr']:g})` · "
         f"SL `%{params['sl_min']:g}–%{params.get('pb_sl_max',3.5):g}` · {be_md} · {fee_md} · "
-        f"`24s Vol ≥ coine özel (14g medyan x0.5)` · {ml_md} · {mac_md}",
+        f"`24s Vol ≥ ${params.get('min_vol_24h',300000)/1000:.0f}K` · {ml_md} · {mac_md}",
         "",
         "## 1 Bakışta Özet",
         "",
@@ -799,31 +799,6 @@ def render_report(md_path, trades, fake_items=None, blocked_info=None, params=No
         f"## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: {hakli} · Kaçan: {kacan}",
         "",
     ]
-    gate_stats = {}
-    for x in fake_items:
-        v = x.get("verdict", "")
-        is_h = "Haklı" in v
-        is_k = "Kaçan" in v
-        for raw_r in (x.get("reasons") or []):
-            gate = raw_r.split("(", 1)[0].strip() or "Diğer"
-            st_g = gate_stats.setdefault(gate, [0, 0, 0])  # [toplam, hakli, kacan]
-            st_g[0] += 1
-            if is_h:
-                st_g[1] += 1
-            elif is_k:
-                st_g[2] += 1
-    if any(v[1] + v[2] > 0 for v in gate_stats.values()):
-        lines += [
-            "### Kapı Bazlı Ret Denetimi (Reject Audit)",
-            "",
-            "| Kapı / Filtre | Toplam | Haklı | Kaçan | İsabet % |",
-            "|---|---:|---:|---:|---:|",
-        ]
-        for gate, (tot_g, h_g, k_g) in sorted(gate_stats.items(), key=lambda kv: (-kv[1][0], kv[0])):
-            judged = h_g + k_g
-            acc = f"%{100 * h_g / judged:.0f}" if judged > 0 else "-"
-            lines.append(f"| {gate} | {tot_g} | {h_g} | {k_g} | {acc} |")
-        lines.append("")
     if not fake_items:
         lines.append("_Henüz fake pump filtresine takılan aday yok._")
     else:
