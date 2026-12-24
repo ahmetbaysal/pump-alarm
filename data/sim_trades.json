@@ -1,5 +1,5 @@
 {
-  "next_id": 2,
+  "next_id": 3,
   "trades": [
     {
       "id": 1,
@@ -61,6 +61,67 @@
       "limit_price": 0.04888,
       "expires_ts": 1797361917540,
       "signal_price": 0.05014
+    },
+    {
+      "id": 2,
+      "channel": "B",
+      "sym": "GALA-USDT",
+      "coin": "GALA",
+      "category": "GAMING - METAVERSE - NFT",
+      "status": "PENDING",
+      "opened_ts": 1798146850493,
+      "opened_at": "2026-12-25 00:14",
+      "opened_candle_ts": 1798146840000,
+      "last_checked_candle_ts": 1798146840000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 571.43,
+      "risk_usd": 20.0,
+      "sl_pct": 3.5,
+      "tp_pct": 8.75,
+      "entry_price": 0.0009795,
+      "tp_price": 0.0010652062499999998,
+      "sl_price": 0.0009452174999999999,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.001017,
+      "max_price": 0.0009795,
+      "min_price": 0.0009795,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 7.96,
+      "vol15": 71500.9,
+      "med15": 7040.0,
+      "vol_med_x": 10.16,
+      "spread_pct": 0.395,
+      "wick_pct": 0.0,
+      "ofi": 0.62,
+      "ask_wall_ratio": 0.24,
+      "taker_buy_pct": 73.9,
+      "rsi14": 57.02,
+      "pos_24h": 1.0,
+      "ml_prob": 0.3302,
+      "ml_drivers": [
+        "24s Konum(+0.35)",
+        "AYI Rejimi(+0.33)",
+        "Stop Mesafe(-0.25)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 13.5471,
+        "rise_pct": 7.962,
+        "rsi14": 57.02,
+        "pos_24h": 1.0,
+        "sl_pct": 3.5,
+        "is_ayi": 0.0,
+        "wick_pct": 0.0,
+        "log_vol_med_x": 2.412
+      },
+      "limit_price": 0.0009795,
+      "expires_ts": 1798150450493,
+      "signal_price": 0.001017
     }
   ]
 }
