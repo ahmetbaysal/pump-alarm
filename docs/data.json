@@ -1,5 +1,5 @@
 {
-  "updated_at": "24.12.2026 05:32 TSİ",
+  "updated_at": "24.12.2026 05:37 TSİ",
   "today": "2026-12-24",
   "primary_channel": "B",
   "rules": {
@@ -234,12 +234,12 @@
       "spread_pct": 0.08,
       "wick_pct": 10.9,
       "drop_from_peak_pct": 0.0,
-      "last_price": 7.985e-05,
-      "change_pct": 7.69,
-      "max_pct": 7.69,
+      "last_price": 8.533e-05,
+      "change_pct": 15.08,
+      "max_pct": 15.08,
       "min_pct": -1.58,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-24 05:32"
+      "updated_at": "2026-12-24 05:37"
     },
     {
       "id": 78,
@@ -258,12 +258,12 @@
       "spread_pct": 0.29,
       "wick_pct": 18.3,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.0002882,
-      "change_pct": -6.52,
+      "last_price": 0.000289,
+      "change_pct": -6.26,
       "max_pct": 0.0,
       "min_pct": -6.65,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-24 05:32"
+      "updated_at": "2026-12-24 05:37"
     },
     {
       "id": 77,
@@ -284,12 +284,12 @@
       "spread_pct": 0.51,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 3.25,
-      "last_price": 0.00894,
-      "change_pct": -8.96,
+      "last_price": 0.00899,
+      "change_pct": -8.45,
       "max_pct": 0.0,
       "min_pct": -10.39,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-24 05:32"
+      "updated_at": "2026-12-24 05:37"
     },
     {
       "id": 76,
@@ -310,12 +310,12 @@
       "spread_pct": 0.53,
       "wick_pct": 46.7,
       "drop_from_peak_pct": 4.76,
-      "last_price": 0.00894,
-      "change_pct": -4.99,
+      "last_price": 0.00899,
+      "change_pct": -4.46,
       "max_pct": 4.99,
       "min_pct": -6.48,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-24 05:32"
+      "updated_at": "2026-12-24 05:37"
     },
     {
       "id": 75,
@@ -334,12 +334,12 @@
       "spread_pct": 0.15,
       "wick_pct": 42.9,
       "drop_from_peak_pct": 1.57,
-      "last_price": 0.0482,
-      "change_pct": 5.19,
+      "last_price": 0.04766,
+      "change_pct": 4.02,
       "max_pct": 7.29,
       "min_pct": -4.36,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-24 05:32"
+      "updated_at": "2026-12-24 05:37"
     },
     {
       "id": 74,
