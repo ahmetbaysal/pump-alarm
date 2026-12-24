@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 23.12.2026 22:58 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`TOPARLANMA`** (`$47,078` · 1G EMA200 `$67,855` · Min Hacim `2.25x`)
+> **Son Güncelleme:** 24.12.2026 04:32 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`TOPARLANMA`** (`$47,088` · 1G EMA200 `$67,855` · Min Hacim `2.25x`)
 
 ## 1 Bakışta Özet
 
@@ -13,7 +13,7 @@
 
 ![Simülasyon Kâr/Zarar Grafiği](data/equity_curve.svg)
 
-## Bugün Açılan & Bekleyen İşlemler (2026-12-23)
+## Bugün Açılan & Bekleyen İşlemler (2026-12-24)
 
 _Bugün henüz açılan v4 ML işlemi yok._
 
@@ -34,13 +34,13 @@ _Şu anda açık veya bekleyen pozisyon yok._
 |---:|---|---|---|---:|---|---|---|---|---:|---:|
 | 1 | B · Fib0.5 | **BASED** | 🟢 TP | 4.1x | 12-15 21:20 → 12-20 12:02 | 4g 14sa | 0.04888 → 0.0520328 | 0.0520328 / 0.0476189 | +2.42R | **+$48.35** |
 
-## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: 47 · Kaçan: 11
+## Fake Pump / Elenen Sinyaller (Son 50) — Haklı: 49 · Kaçan: 11
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 77 | **PNUT** | 12-23 22:57 | HacimMed(0.3x<2.25x[TOPARLANMA]), Hacim24s(0.4x<1.5x), BayatTepe(-%3.3) | 0.3x | 0.00982 → 0.00982 | +0.0% | +0.0% / +0.0% | ⏳ İzleniyor |
-| 76 | **PNUT** | 12-23 18:38 | HacimMed(0.6x<2.25x[TOPARLANMA]), Hacim24s(0.8x<1.5x), BayatTepe(-%4.8) | 0.6x | 0.00941 → 0.00988 | +5.0% | +0.0% / +5.0% | ⏳ İzleniyor |
-| 75 | **STRN** | 12-23 18:38 | BayatTepe(-%1.6) | 4.0x | 0.04582 → 0.04382 | -4.4% | -4.4% / +0.0% | ✅ Haklı Eleme |
+| 77 | **PNUT** | 12-23 22:57 | HacimMed(0.3x<2.25x[TOPARLANMA]), Hacim24s(0.4x<1.5x), BayatTepe(-%3.3) | 0.3x | 0.00982 → 0.00908 | -7.5% | -7.5% / +0.0% | ✅ Haklı Eleme |
+| 76 | **PNUT** | 12-23 18:38 | HacimMed(0.6x<2.25x[TOPARLANMA]), Hacim24s(0.8x<1.5x), BayatTepe(-%4.8) | 0.6x | 0.00941 → 0.00908 | -3.5% | -3.5% / +5.0% | ✅ Haklı Eleme |
+| 75 | **STRN** | 12-23 18:38 | BayatTepe(-%1.6) | 4.0x | 0.04582 → 0.04839 | +5.6% | -4.4% / +5.6% | ✅ Haklı Eleme |
 | 74 | **PNUT** | 12-23 10:51 | Düşük24sVol($239K<$331K coine özel), HacimMed(0.9x<2.25x[TOPARLANMA]), Hacim24s(1.2x<1.5x), BayatTepe(-%3.6) | 0.9x | 0.00824 → 0.00941 | +14.2% | +0.0% / +14.2% | ⚠️ Kaçan Fırsat |
 | 73 | **API3** | 12-23 10:51 | HacimMed(0.1x<2.25x[TOPARLANMA]) | 0.1x | 0.1436 → 0.1412 | -1.7% | -1.7% / +0.0% | ⏳ İzleniyor |
 | 72 | **PNUT** | 12-23 04:38 | Spread(%1.0), Düşük24sVol($176K<$331K coine özel), BoşTahta, HacimMed(0.1x<2.25x[TOPARLANMA]), Hacim24s(0.2x<1.5x) | 0.1x | 0.00794 → 0.00824 | +3.8% | +0.0% / +3.8% | ⏳ İzleniyor |
@@ -91,13 +91,9 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
-- **BTC**: OKX Duyuru: Notice on the Delisting of ETH/BTC Dual Investment Products
-- **ETH**: OKX Duyuru: ETH (EigenLayer Staking) delisting from Onchain Earn
 - **NAVX**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
-- **PNUT**: OKX Duyuru: OKX to delist perpetual futures for PNUTUSDT
 - **RVN**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 - **SD**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
-- **SOPH**: OKX Duyuru: OKX to delist perpetual futures for SOPHUSDT and X-Perp for SOPHU
 - **ZIL**: OKX Duyuru: OKX to support ZIL crypto migration
 - **ZKJ**: OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs 
 
