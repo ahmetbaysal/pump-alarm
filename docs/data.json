@@ -1,5 +1,5 @@
 {
-  "updated_at": "24.12.2026 06:02 TSİ",
+  "updated_at": "24.12.2026 06:07 TSİ",
   "today": "2026-12-24",
   "primary_channel": "B",
   "rules": {
@@ -234,12 +234,12 @@
       "spread_pct": 0.36,
       "wick_pct": 38.5,
       "drop_from_peak_pct": 0.59,
-      "last_price": 0.02462,
-      "change_pct": -1.79,
+      "last_price": 0.02456,
+      "change_pct": -2.03,
       "max_pct": 0.0,
-      "min_pct": -1.87,
-      "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-24 06:02"
+      "min_pct": -2.03,
+      "verdict": "✅ Haklı Eleme",
+      "updated_at": "2026-12-24 06:07"
     },
     {
       "id": 80,
@@ -260,12 +260,12 @@
       "spread_pct": 0.35,
       "wick_pct": 37.5,
       "drop_from_peak_pct": 3.32,
-      "last_price": 0.0002794,
-      "change_pct": -3.19,
+      "last_price": 0.0002788,
+      "change_pct": -3.4,
       "max_pct": 1.87,
-      "min_pct": -3.19,
+      "min_pct": -3.4,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-24 06:02"
+      "updated_at": "2026-12-24 06:07"
     },
     {
       "id": 79,
@@ -284,12 +284,12 @@
       "spread_pct": 0.08,
       "wick_pct": 10.9,
       "drop_from_peak_pct": 0.0,
-      "last_price": 8.203e-05,
-      "change_pct": 10.63,
+      "last_price": 8.376e-05,
+      "change_pct": 12.96,
       "max_pct": 17.36,
       "min_pct": -1.58,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-24 06:02"
+      "updated_at": "2026-12-24 06:07"
     },
     {
       "id": 78,
@@ -308,12 +308,12 @@
       "spread_pct": 0.29,
       "wick_pct": 18.3,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.0002852,
-      "change_pct": -7.49,
+      "last_price": 0.0002855,
+      "change_pct": -7.4,
       "max_pct": 0.0,
       "min_pct": -7.49,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-24 06:02"
+      "updated_at": "2026-12-24 06:07"
     },
     {
       "id": 77,
@@ -334,12 +334,12 @@
       "spread_pct": 0.51,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 3.25,
-      "last_price": 0.00871,
-      "change_pct": -11.3,
+      "last_price": 0.00882,
+      "change_pct": -10.18,
       "max_pct": 0.0,
       "min_pct": -11.3,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-24 06:02"
+      "updated_at": "2026-12-24 06:07"
     },
     {
       "id": 76,
@@ -360,12 +360,12 @@
       "spread_pct": 0.53,
       "wick_pct": 46.7,
       "drop_from_peak_pct": 4.76,
-      "last_price": 0.00871,
-      "change_pct": -7.44,
+      "last_price": 0.00882,
+      "change_pct": -6.27,
       "max_pct": 4.99,
       "min_pct": -7.44,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-24 06:02"
+      "updated_at": "2026-12-24 06:07"
     },
     {
       "id": 75,
@@ -384,12 +384,12 @@
       "spread_pct": 0.15,
       "wick_pct": 42.9,
       "drop_from_peak_pct": 1.57,
-      "last_price": 0.04768,
-      "change_pct": 4.06,
+      "last_price": 0.04751,
+      "change_pct": 3.69,
       "max_pct": 7.29,
       "min_pct": -4.36,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-24 06:02"
+      "updated_at": "2026-12-24 06:07"
     },
     {
       "id": 74,
@@ -2266,6 +2266,10 @@
   ],
   "blocked": [
     {
+      "coin": "DEGEN",
+      "reason": "OKX Delist planlandı (expTime)"
+    },
+    {
       "coin": "NAVX",
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
     },
@@ -2274,8 +2278,16 @@
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
     },
     {
+      "coin": "SCR",
+      "reason": "OKX Delist planlandı (expTime)"
+    },
+    {
       "coin": "SD",
       "reason": "OKX Duyuru: OKX to delist ZKJ, NAVX, SD and RVN spot trading pairs "
+    },
+    {
+      "coin": "ZENT",
+      "reason": "OKX Delist planlandı (expTime)"
     },
     {
       "coin": "ZIL",
