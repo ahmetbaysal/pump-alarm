@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 25.12.2026 14:05 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`TOPARLANMA`** (`$50,247` · 1G EMA200 `$67,806` · Min Hacim `2.25x`)
+> **Son Güncelleme:** 25.12.2026 14:10 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`TOPARLANMA`** (`$50,247` · 1G EMA200 `$67,806` · Min Hacim `2.25x`)
 
 ## 1 Bakışta Özet
 
@@ -38,21 +38,22 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 120 | **PNUT** | 12-25 13:10 | HacimMed(0.9x<2.25x[TOPARLANMA]), BayatTepe(-%3.8), KırmızıMum | 0.9x | 0.01432 → 0.01503 | +5.0% | -0.3% / +5.0% | ⏳ İzleniyor |
-| 119 | **CATI** | 12-25 13:00 | Düşük24sVol(<$300K), KırmızıMum | 3.0x | 0.04927 → 0.048 | -2.6% | -5.3% / +1.5% | ✅ Haklı Eleme |
-| 118 | **PNUT** | 12-25 12:10 | HacimMed(0.5x<2.25x[TOPARLANMA]), BayatTepe(-%3.1), Fitil(%100) | 0.6x | 0.0119 → 0.01503 | +26.3% | +0.0% / +29.3% | ⚠️ Kaçan Fırsat |
-| 117 | **G** | 12-25 11:00 | Düşük24sVol(<$300K), BayatTepe(-%3.1), KırmızıMum | 39.2x | 0.002636 → 0.002513 | -4.7% | -5.5% / +0.3% | ✅ Haklı Eleme |
-| 116 | **PNUT** | 12-25 10:55 | Spread(%1.3), Düşük24sVol(<$300K) | 200.6x | 0.00888 → 0.01503 | +69.3% | +0.0% / +73.3% | ⚠️ Kaçan Fırsat |
-| 115 | **LAT** | 12-25 09:05 | Düşük24sVol(<$300K), HacimMed(1.1x<2.25x[TOPARLANMA]), BayatTepe(-%2.9), KırmızıMum | 1.1x | 8.12e-05 → 8.08e-05 | -0.5% | -3.5% / +2.0% | ✅ Haklı Eleme |
-| 114 | **LAT** | 12-25 08:04 | Düşük24sVol(<$300K) | 12.1x | 8.54e-05 → 8.08e-05 | -5.4% | -8.3% / +0.0% | ✅ Haklı Eleme |
+| 121 | **PNUT** | 12-25 14:10 | HacimMed(0.3x<2.25x[TOPARLANMA]) | 0.3x | 0.01485 → 0.01485 | +0.0% | +0.0% / +0.0% | ⏳ İzleniyor |
+| 120 | **PNUT** | 12-25 13:10 | HacimMed(0.9x<2.25x[TOPARLANMA]), BayatTepe(-%3.8), KırmızıMum | 0.9x | 0.01432 → 0.01476 | +3.1% | -0.3% / +5.0% | ⏳ İzleniyor |
+| 119 | **CATI** | 12-25 13:00 | Düşük24sVol(<$300K), KırmızıMum | 3.0x | 0.04927 → 0.0491 | -0.3% | -5.3% / +1.5% | ✅ Haklı Eleme |
+| 118 | **PNUT** | 12-25 12:10 | HacimMed(0.5x<2.25x[TOPARLANMA]), BayatTepe(-%3.1), Fitil(%100) | 0.6x | 0.0119 → 0.01476 | +24.0% | +0.0% / +29.3% | ⚠️ Kaçan Fırsat |
+| 117 | **G** | 12-25 11:00 | Düşük24sVol(<$300K), BayatTepe(-%3.1), KırmızıMum | 39.2x | 0.002636 → 0.002512 | -4.7% | -5.5% / +0.3% | ✅ Haklı Eleme |
+| 116 | **PNUT** | 12-25 10:55 | Spread(%1.3), Düşük24sVol(<$300K) | 200.6x | 0.00888 → 0.01476 | +66.2% | +0.0% / +73.3% | ⚠️ Kaçan Fırsat |
+| 115 | **LAT** | 12-25 09:05 | Düşük24sVol(<$300K), HacimMed(1.1x<2.25x[TOPARLANMA]), BayatTepe(-%2.9), KırmızıMum | 1.1x | 8.12e-05 → 7.97e-05 | -1.9% | -3.5% / +2.0% | ✅ Haklı Eleme |
+| 114 | **LAT** | 12-25 08:04 | Düşük24sVol(<$300K) | 12.1x | 8.54e-05 → 7.97e-05 | -6.7% | -8.3% / +0.0% | ✅ Haklı Eleme |
 | 113 | **CVC** | 12-25 07:39 | Düşük24sVol(<$300K) | 6.4x | 0.0107 → 0.00978 | -8.6% | -8.6% / +0.0% | ✅ Haklı Eleme |
-| 112 | **BAT** | 12-25 04:49 | BayatTepe(-%5.5), Fitil(%71) | 4.3x | 0.0667 → 0.0695 | +4.2% | -2.0% / +5.0% | ✅ Haklı Eleme |
+| 112 | **BAT** | 12-25 04:49 | BayatTepe(-%5.5), Fitil(%71) | 4.3x | 0.0667 → 0.06887 | +3.2% | -2.0% / +5.0% | ✅ Haklı Eleme |
 | 111 | **NFT** | 12-25 03:49 | Düşük24sVol(<$300K), HacimMed(0.0x<2.25x[TOPARLANMA]), KırmızıMum | 0.0x | 1.612e-07 → 1.581e-07 | -1.9% | -3.1% / +1.1% | ✅ Haklı Eleme |
-| 110 | **BAT** | 12-25 03:49 | TakerSatış(%38.6<%50) | 185.5x | 0.06529 → 0.0695 | +6.5% | -1.4% / +7.3% | ⚠️ Kaçan Fırsat |
+| 110 | **BAT** | 12-25 03:49 | TakerSatış(%38.6<%50) | 185.5x | 0.06529 → 0.06887 | +5.5% | -1.4% / +7.3% | ⚠️ Kaçan Fırsat |
 | 109 | **TOSHI** | 12-25 03:29 | BayatTepe(-%1.9) | 79.0x | 7.032e-05 → 6.941e-05 | -1.3% | -4.0% / +3.6% | ✅ Haklı Eleme |
-| 108 | **LAT** | 12-25 03:29 | Düşük24sVol(<$300K), Hacim24s(1.3x<1.5x), BayatTepe(-%2.8) | 7.4x | 7.36e-05 → 8.08e-05 | +9.8% | -1.2% / +15.5% | ⚠️ Kaçan Fırsat |
+| 108 | **LAT** | 12-25 03:29 | Düşük24sVol(<$300K), Hacim24s(1.3x<1.5x), BayatTepe(-%2.8) | 7.4x | 7.36e-05 → 7.97e-05 | +8.3% | -1.2% / +15.5% | ⚠️ Kaçan Fırsat |
 | 107 | **CTC** | 12-25 03:04 | BayatTepe(-%2.9), KırmızıMum | 119.6x | 0.06926 → 0.06556 | -5.3% | -7.6% / +7.7% | ⚠️ Kaçan Fırsat |
-| 106 | **LAT** | 12-25 02:29 | Düşük24sVol(<$300K), BoşTahta, Hacim24s(0.3x<1.5x), BayatTepe(-%2.2) | 5.9x | 7.48e-05 → 8.08e-05 | +8.0% | -3.9% / +13.6% | ✅ Haklı Eleme |
+| 106 | **LAT** | 12-25 02:29 | Düşük24sVol(<$300K), BoşTahta, Hacim24s(0.3x<1.5x), BayatTepe(-%2.2) | 5.9x | 7.48e-05 → 7.97e-05 | +6.5% | -3.9% / +13.6% | ✅ Haklı Eleme |
 | 105 | **GALA** | 12-25 00:09 | KırmızıMum | 9.9x | 0.000998 → 0.000919 | -7.9% | -9.5% / +1.9% | ✅ Haklı Eleme |
 | 104 | **CITY** | 12-24 23:44 | Spread(%1.7), Düşük24sVol(<$300K), HacimMed(0.0x<2.25x[TOPARLANMA]), BayatTepe(-%2.0), KırmızıMum | 0.0x | 0.197 → 0.1917 | -2.7% | -5.5% / +1.7% | ✅ Haklı Eleme |
 | 103 | **GALA** | 12-24 21:18 | HacimMed(1.3x<2.25x[TOPARLANMA]) | 1.2x | 0.000945 → 0.000913 | -3.4% | -4.0% / +7.6% | ⚠️ Kaçan Fırsat |
@@ -87,7 +88,6 @@ _Şu anda açık veya bekleyen pozisyon yok._
 | 74 | **PNUT** | 12-23 10:51 | Düşük24sVol($239K<$331K coine özel), HacimMed(0.9x<2.25x[TOPARLANMA]), Hacim24s(1.2x<1.5x), BayatTepe(-%3.6) | 0.9x | 0.00824 → 0.00941 | +14.2% | +0.0% / +14.2% | ⚠️ Kaçan Fırsat |
 | 73 | **API3** | 12-23 10:51 | HacimMed(0.1x<2.25x[TOPARLANMA]) | 0.1x | 0.1436 → 0.1412 | -1.7% | -1.7% / +0.0% | ⏳ İzleniyor |
 | 72 | **PNUT** | 12-23 04:38 | Spread(%1.0), Düşük24sVol($176K<$331K coine özel), BoşTahta, HacimMed(0.1x<2.25x[TOPARLANMA]), Hacim24s(0.2x<1.5x) | 0.1x | 0.00794 → 0.00824 | +3.8% | +0.0% / +3.8% | ⏳ İzleniyor |
-| 71 | **SNT** | 12-23 04:38 | Düşük24sVol($32K<$100K coine özel), HacimMed(1.8x<2.25x[TOPARLANMA]), BayatTepe(-%2.3) | 1.8x | 0.005137 → 0.005108 | -0.6% | -0.6% / +0.0% | ⏳ İzleniyor |
 
 ## Delist / Kötü Haber Nedeniyle Engellenen Coinler
 
