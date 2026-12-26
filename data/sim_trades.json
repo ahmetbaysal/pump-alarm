@@ -1,5 +1,5 @@
 {
-  "next_id": 4,
+  "next_id": 5,
   "trades": [
     {
       "id": 1,
@@ -183,6 +183,67 @@
       "limit_price": 0.036555000000000004,
       "expires_ts": 1798279032778,
       "signal_price": 0.03681
+    },
+    {
+      "id": 4,
+      "channel": "B",
+      "sym": "2Z-USDT",
+      "coin": "2Z",
+      "category": "LAYER 2 - ALTYAPI - ORACLE",
+      "status": "PENDING",
+      "opened_ts": 1798286273366,
+      "opened_at": "2026-12-26 14:57",
+      "opened_candle_ts": 1798286220000,
+      "last_checked_candle_ts": 1798286220000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 571.43,
+      "risk_usd": 20.0,
+      "sl_pct": 3.5,
+      "tp_pct": 8.75,
+      "entry_price": 0.01456,
+      "tp_price": 0.015833999999999997,
+      "sl_price": 0.0140504,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.01514,
+      "max_price": 0.01456,
+      "min_price": 0.01456,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 8.3,
+      "vol15": 64385.3,
+      "med15": 2261.1,
+      "vol_med_x": 28.48,
+      "spread_pct": 0.465,
+      "wick_pct": 0.0,
+      "ofi": 0.47,
+      "ask_wall_ratio": 0.36,
+      "taker_buy_pct": 50.5,
+      "rsi14": 39.13,
+      "pos_24h": 1.0,
+      "ml_prob": 0.3561,
+      "ml_drivers": [
+        "24s Konum(+0.35)",
+        "AYI Rejimi(+0.33)",
+        "RSI(14)(+0.30)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 12.8674,
+        "rise_pct": 8.298,
+        "rsi14": 39.13,
+        "pos_24h": 1.0,
+        "sl_pct": 3.5,
+        "is_ayi": 0.0,
+        "wick_pct": 0.0,
+        "log_vol_med_x": 3.3836
+      },
+      "limit_price": 0.01456,
+      "expires_ts": 1798289873366,
+      "signal_price": 0.01514
     }
   ]
 }
