@@ -1,5 +1,5 @@
 {
-  "updated_at": "27.12.2026 04:39 TSİ",
+  "updated_at": "27.12.2026 04:44 TSİ",
   "today": "2026-12-27",
   "primary_channel": "B",
   "rules": {
@@ -27,7 +27,7 @@
   },
   "ml": {
     "mode": "prior_warming",
-    "n_live": 3,
+    "n_live": 5,
     "min_live": 15,
     "intercept": -1.2881,
     "weights": [
@@ -75,9 +75,9 @@
   },
   "safety": {
     "primary_channel": "B",
-    "open_count": 2,
+    "open_count": 0,
     "max_open": 5,
-    "today_pnl_r": 0.0,
+    "today_pnl_r": 1.32,
     "daily_max_loss_r": -3.0,
     "circuit_tripped": false
   },
@@ -100,20 +100,20 @@
   },
   "summary_b": {
     "total": 5,
-    "closed": 3,
-    "open": 2,
+    "closed": 5,
+    "open": 0,
     "pending": 0,
     "expired": 1,
-    "tp": 1,
-    "sl": 2,
+    "tp": 2,
+    "sl": 3,
     "be": 0,
-    "win_rate": 33.3,
-    "realized": 5.29,
-    "realized_r": 0.26,
-    "unrealized": 17.65,
-    "unrealized_r": 0.88,
-    "net_total": 22.94,
-    "net_total_r": 1.14
+    "win_rate": 40.0,
+    "realized": 31.6,
+    "realized_r": 1.58,
+    "unrealized": 0,
+    "unrealized_r": 0,
+    "net_total": 31.6,
+    "net_total_r": 1.58
   },
   "equity_curve": [],
   "equity_curve_b": [
@@ -149,6 +149,28 @@
       "pnl_r": -1.06,
       "cum_usd": 5.29,
       "cum_r": 0.26
+    },
+    {
+      "id": 5,
+      "channel": "B",
+      "coin": "PNUT",
+      "status": "SL",
+      "closed_at": "2026-12-27 04:40",
+      "pnl_usd": -21.63,
+      "pnl_r": -1.08,
+      "cum_usd": -16.34,
+      "cum_r": -0.82
+    },
+    {
+      "id": 6,
+      "channel": "B",
+      "coin": "SAHARA",
+      "status": "TP",
+      "closed_at": "2026-12-27 04:41",
+      "pnl_usd": 47.94,
+      "pnl_r": 2.4,
+      "cum_usd": 31.6,
+      "cum_r": 1.58
     }
   ],
   "today_trades": [
@@ -158,13 +180,13 @@
       "sym": "SAHARA-USDT",
       "coin": "SAHARA",
       "category": "YAPAY ZEKA (AI)",
-      "status": "OPEN",
+      "status": "TP",
       "opened_ts": 1798335000000,
       "opened_at": "2026-12-27 04:30",
       "opened_candle_ts": 1798335000000,
       "last_checked_candle_ts": 1798335480000,
-      "closed_ts": null,
-      "closed_at": "",
+      "closed_ts": 1798335660000,
+      "closed_at": "2026-12-27 04:41",
       "size_usd": 956.94,
       "risk_usd": 20.0,
       "sl_pct": 2.09,
@@ -175,13 +197,13 @@
       "be_trigger_price": null,
       "be_active": false,
       "fee_pct": 0.1,
-      "exit_price": null,
-      "last_price": 0.004311,
-      "max_price": 0.004313,
+      "exit_price": 0.0043803086000000005,
+      "last_price": 0.0043803086000000005,
+      "max_price": 0.004389,
       "min_price": 0.00414,
-      "pnl_usd": 0.0,
-      "pnl_pct": 0.0,
-      "unrealized_pnl_usd": 32.04,
+      "pnl_usd": 47.94,
+      "pnl_pct": 5.01,
+      "unrealized_pnl_usd": 0.0,
       "alert_rise_pct": 5.82,
       "vol15": 18179.9,
       "med15": 7043.8,
@@ -212,9 +234,9 @@
       "limit_price": 0.004163,
       "expires_ts": 1798338546651,
       "signal_price": 0.004225,
-      "last_or_exit": 0.004311,
-      "calc_usd": 32.04,
-      "calc_r": 1.6
+      "last_or_exit": 0.0043803086000000005,
+      "calc_usd": 47.94,
+      "calc_r": 2.4
     },
     {
       "id": 5,
@@ -222,13 +244,13 @@
       "sym": "PNUT-USDT",
       "coin": "PNUT",
       "category": "MEME",
-      "status": "OPEN",
+      "status": "SL",
       "opened_ts": 1798333860000,
       "opened_at": "2026-12-27 04:11",
       "opened_candle_ts": 1798333860000,
       "last_checked_candle_ts": 1798335480000,
-      "closed_ts": null,
-      "closed_at": "",
+      "closed_ts": 1798335600000,
+      "closed_at": "2026-12-27 04:40",
       "size_usd": 836.82,
       "risk_usd": 20.0,
       "sl_pct": 2.39,
@@ -239,13 +261,13 @@
       "be_trigger_price": null,
       "be_active": false,
       "fee_pct": 0.1,
-      "exit_price": null,
-      "last_price": 0.01358,
+      "exit_price": 0.013460419,
+      "last_price": 0.013460419,
       "max_price": 0.01419,
-      "min_price": 0.0135,
-      "pnl_usd": 0.0,
-      "pnl_pct": 0.0,
-      "unrealized_pnl_usd": -14.39,
+      "min_price": 0.01345,
+      "pnl_usd": -21.63,
+      "pnl_pct": -2.59,
+      "unrealized_pnl_usd": 0.0,
       "alert_rise_pct": 5.69,
       "vol15": 31498.8,
       "med15": 3468.0,
@@ -276,20 +298,20 @@
       "limit_price": 0.01379,
       "expires_ts": 1798337346651,
       "signal_price": 0.01412,
-      "last_or_exit": 0.01358,
-      "calc_usd": -14.39,
-      "calc_r": -0.72
+      "last_or_exit": 0.013460419,
+      "calc_usd": -21.63,
+      "calc_r": -1.08
     }
   ],
   "daily": [
     {
       "date": "2026-12-27",
       "opened": 2,
-      "tp": 0,
-      "sl": 0,
+      "tp": 1,
+      "sl": 1,
       "be": 0,
-      "pnl": 0.0,
-      "pnl_r": 0.0
+      "pnl": 26.31,
+      "pnl_r": 1.32
     },
     {
       "date": "2026-12-26",
@@ -326,13 +348,13 @@
       "sym": "SAHARA-USDT",
       "coin": "SAHARA",
       "category": "YAPAY ZEKA (AI)",
-      "status": "OPEN",
+      "status": "TP",
       "opened_ts": 1798335000000,
       "opened_at": "2026-12-27 04:30",
       "opened_candle_ts": 1798335000000,
       "last_checked_candle_ts": 1798335480000,
-      "closed_ts": null,
-      "closed_at": "",
+      "closed_ts": 1798335660000,
+      "closed_at": "2026-12-27 04:41",
       "size_usd": 956.94,
       "risk_usd": 20.0,
       "sl_pct": 2.09,
@@ -343,13 +365,13 @@
       "be_trigger_price": null,
       "be_active": false,
       "fee_pct": 0.1,
-      "exit_price": null,
-      "last_price": 0.004311,
-      "max_price": 0.004313,
+      "exit_price": 0.0043803086000000005,
+      "last_price": 0.0043803086000000005,
+      "max_price": 0.004389,
       "min_price": 0.00414,
-      "pnl_usd": 0.0,
-      "pnl_pct": 0.0,
-      "unrealized_pnl_usd": 32.04,
+      "pnl_usd": 47.94,
+      "pnl_pct": 5.01,
+      "unrealized_pnl_usd": 0.0,
       "alert_rise_pct": 5.82,
       "vol15": 18179.9,
       "med15": 7043.8,
@@ -380,9 +402,9 @@
       "limit_price": 0.004163,
       "expires_ts": 1798338546651,
       "signal_price": 0.004225,
-      "last_or_exit": 0.004311,
-      "calc_usd": 32.04,
-      "calc_r": 1.6
+      "last_or_exit": 0.0043803086000000005,
+      "calc_usd": 47.94,
+      "calc_r": 2.4
     },
     {
       "id": 5,
@@ -390,13 +412,13 @@
       "sym": "PNUT-USDT",
       "coin": "PNUT",
       "category": "MEME",
-      "status": "OPEN",
+      "status": "SL",
       "opened_ts": 1798333860000,
       "opened_at": "2026-12-27 04:11",
       "opened_candle_ts": 1798333860000,
       "last_checked_candle_ts": 1798335480000,
-      "closed_ts": null,
-      "closed_at": "",
+      "closed_ts": 1798335600000,
+      "closed_at": "2026-12-27 04:40",
       "size_usd": 836.82,
       "risk_usd": 20.0,
       "sl_pct": 2.39,
@@ -407,13 +429,13 @@
       "be_trigger_price": null,
       "be_active": false,
       "fee_pct": 0.1,
-      "exit_price": null,
-      "last_price": 0.01358,
+      "exit_price": 0.013460419,
+      "last_price": 0.013460419,
       "max_price": 0.01419,
-      "min_price": 0.0135,
-      "pnl_usd": 0.0,
-      "pnl_pct": 0.0,
-      "unrealized_pnl_usd": -14.39,
+      "min_price": 0.01345,
+      "pnl_usd": -21.63,
+      "pnl_pct": -2.59,
+      "unrealized_pnl_usd": 0.0,
       "alert_rise_pct": 5.69,
       "vol15": 31498.8,
       "med15": 3468.0,
@@ -444,9 +466,9 @@
       "limit_price": 0.01379,
       "expires_ts": 1798337346651,
       "signal_price": 0.01412,
-      "last_or_exit": 0.01358,
-      "calc_usd": -14.39,
-      "calc_r": -0.72
+      "last_or_exit": 0.013460419,
+      "calc_usd": -21.63,
+      "calc_r": -1.08
     },
     {
       "id": 4,
@@ -728,7 +750,7 @@
       "max_pct": 5.71,
       "min_pct": 0.0,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 190,
@@ -747,12 +769,12 @@
       "spread_pct": 0.04,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.02241,
-      "change_pct": -1.75,
+      "last_price": 0.02216,
+      "change_pct": -2.85,
       "max_pct": 7.98,
-      "min_pct": -1.75,
+      "min_pct": -2.85,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 189,
@@ -771,12 +793,12 @@
       "spread_pct": 0.06,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.00498,
-      "change_pct": -2.81,
+      "last_price": 0.004989,
+      "change_pct": -2.63,
       "max_pct": 0.0,
       "min_pct": -3.94,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 188,
@@ -795,12 +817,12 @@
       "spread_pct": 0.6,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.81,
-      "last_price": 0.01358,
-      "change_pct": 1.04,
+      "last_price": 0.01332,
+      "change_pct": -0.89,
       "max_pct": 5.06,
-      "min_pct": 0.0,
+      "min_pct": -0.89,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 187,
@@ -819,12 +841,12 @@
       "spread_pct": 0.27,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.05768,
-      "change_pct": -3.51,
+      "last_price": 0.05772,
+      "change_pct": -3.45,
       "max_pct": 0.28,
       "min_pct": -3.51,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 186,
@@ -844,12 +866,12 @@
       "spread_pct": 0.59,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 1.68,
-      "last_price": 0.02241,
-      "change_pct": 9.48,
+      "last_price": 0.02216,
+      "change_pct": 8.26,
       "max_pct": 20.32,
       "min_pct": 0.0,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 185,
@@ -869,12 +891,12 @@
       "spread_pct": 1.06,
       "wick_pct": 33.1,
       "drop_from_peak_pct": 4.91,
-      "last_price": 0.00498,
-      "change_pct": 14.88,
+      "last_price": 0.004989,
+      "change_pct": 15.09,
       "max_pct": 17.69,
       "min_pct": -1.43,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 184,
@@ -899,7 +921,7 @@
       "max_pct": 0.0,
       "min_pct": -4.82,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 183,
@@ -918,12 +940,12 @@
       "spread_pct": 0.38,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.06208,
-      "change_pct": -8.52,
+      "last_price": 0.06255,
+      "change_pct": -7.82,
       "max_pct": 0.0,
       "min_pct": -9.71,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 182,
@@ -943,12 +965,12 @@
       "spread_pct": 0.34,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 1.72,
-      "last_price": 0.002129,
-      "change_pct": 3.7,
+      "last_price": 0.002136,
+      "change_pct": 4.04,
       "max_pct": 4.43,
       "min_pct": -0.68,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 181,
@@ -972,7 +994,7 @@
       "max_pct": 2.12,
       "min_pct": -8.26,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 180,
@@ -998,7 +1020,7 @@
       "max_pct": 7.38,
       "min_pct": -3.02,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 179,
@@ -1017,12 +1039,12 @@
       "spread_pct": 0.16,
       "wick_pct": 53.5,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.05057,
-      "change_pct": 0.66,
+      "last_price": 0.05016,
+      "change_pct": -0.16,
       "max_pct": 27.13,
       "min_pct": -0.38,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 178,
@@ -1047,7 +1069,7 @@
       "max_pct": 0.47,
       "min_pct": -1.27,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 177,
@@ -1073,7 +1095,7 @@
       "max_pct": 0.0,
       "min_pct": -5.6,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-27 04:39"
+      "updated_at": "2026-12-27 04:44"
     },
     {
       "id": 176,
