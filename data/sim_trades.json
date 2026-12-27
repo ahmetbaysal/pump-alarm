@@ -1,5 +1,5 @@
 {
-  "next_id": 7,
+  "next_id": 8,
   "trades": [
     {
       "id": 1,
@@ -366,6 +366,67 @@
       "limit_price": 0.004163,
       "expires_ts": 1798338546651,
       "signal_price": 0.004225
+    },
+    {
+      "id": 7,
+      "channel": "B",
+      "sym": "CARDS-USDT",
+      "coin": "CARDS",
+      "category": "GAMING - METAVERSE - NFT",
+      "status": "PENDING",
+      "opened_ts": 1798386333850,
+      "opened_at": "2026-12-27 18:45",
+      "opened_candle_ts": 1798386300000,
+      "last_checked_candle_ts": 1798386300000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 1000.0,
+      "risk_usd": 20.0,
+      "sl_pct": 2.0,
+      "tp_pct": 5.0,
+      "entry_price": 0.1743,
+      "tp_price": 0.183015,
+      "sl_price": 0.170814,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.1756,
+      "max_price": 0.1743,
+      "min_price": 0.1743,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 5.21,
+      "vol15": 99203.7,
+      "med15": 1066.6,
+      "vol_med_x": 93.01,
+      "spread_pct": 0.171,
+      "wick_pct": 25.0,
+      "ofi": 0.32,
+      "ask_wall_ratio": 0.51,
+      "taker_buy_pct": 51.9,
+      "rsi14": 92.47,
+      "pos_24h": 0.9158,
+      "ml_prob": 0.4144,
+      "ml_drivers": [
+        "Stop Mesafe(+0.38)",
+        "RSI(14)(-0.34)",
+        "AYI Rejimi(+0.33)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 13.4798,
+        "rise_pct": 5.21,
+        "rsi14": 92.47,
+        "pos_24h": 0.9158,
+        "sl_pct": 2.0,
+        "is_ayi": 0.0,
+        "wick_pct": 25.0,
+        "log_vol_med_x": 4.5434
+      },
+      "limit_price": 0.1743,
+      "expires_ts": 1798389933850,
+      "signal_price": 0.1756
     }
   ]
 }
