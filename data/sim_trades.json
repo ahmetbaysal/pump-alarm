@@ -1,5 +1,5 @@
 {
-  "next_id": 5,
+  "next_id": 6,
   "trades": [
     {
       "id": 1,
@@ -244,6 +244,67 @@
       "limit_price": 0.01456,
       "expires_ts": 1798289873366,
       "signal_price": 0.01514
+    },
+    {
+      "id": 5,
+      "channel": "B",
+      "sym": "PNUT-USDT",
+      "coin": "PNUT",
+      "category": "MEME",
+      "status": "PENDING",
+      "opened_ts": 1798333746651,
+      "opened_at": "2026-12-27 04:09",
+      "opened_candle_ts": 1798333740000,
+      "last_checked_candle_ts": 1798333740000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 836.82,
+      "risk_usd": 20.0,
+      "sl_pct": 2.39,
+      "tp_pct": 5.98,
+      "entry_price": 0.01379,
+      "tp_price": 0.014614642,
+      "sl_price": 0.013460419,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.01412,
+      "max_price": 0.01379,
+      "min_price": 0.01379,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 5.69,
+      "vol15": 31498.8,
+      "med15": 3468.0,
+      "vol_med_x": 9.08,
+      "spread_pct": 0.283,
+      "wick_pct": 0.0,
+      "ofi": 0.19,
+      "ask_wall_ratio": 0.68,
+      "taker_buy_pct": 75.5,
+      "rsi14": 71.15,
+      "pos_24h": 0.6375,
+      "ml_prob": 0.3955,
+      "ml_drivers": [
+        "AYI Rejimi(+0.33)",
+        "Stop Mesafe(+0.21)",
+        "15dk Yükseliş(+0.15)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 13.862,
+        "rise_pct": 5.689,
+        "rsi14": 71.15,
+        "pos_24h": 0.6375,
+        "sl_pct": 2.39,
+        "is_ayi": 0.0,
+        "wick_pct": 0.0,
+        "log_vol_med_x": 2.3108
+      },
+      "limit_price": 0.01379,
+      "expires_ts": 1798337346651,
+      "signal_price": 0.01412
     }
   ]
 }
