@@ -1,5 +1,5 @@
 {
-  "next_id": 8,
+  "next_id": 9,
   "trades": [
     {
       "id": 1,
@@ -427,6 +427,67 @@
       "limit_price": 0.1743,
       "expires_ts": 1798389933850,
       "signal_price": 0.1756
+    },
+    {
+      "id": 8,
+      "channel": "B",
+      "sym": "CC-USDT",
+      "coin": "CC",
+      "category": "MAJORS - LAYER 1",
+      "status": "PENDING",
+      "opened_ts": 1798538642120,
+      "opened_at": "2026-12-29 13:04",
+      "opened_candle_ts": 1798538580000,
+      "last_checked_candle_ts": 1798538580000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 1000.0,
+      "risk_usd": 20.0,
+      "sl_pct": 2.0,
+      "tp_pct": 5.0,
+      "entry_price": 0.09401999999999999,
+      "tp_price": 0.098721,
+      "sl_price": 0.09213959999999999,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.09534,
+      "max_price": 0.09401999999999999,
+      "min_price": 0.09401999999999999,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 5.43,
+      "vol15": 293244.8,
+      "med15": 31816.6,
+      "vol_med_x": 9.22,
+      "spread_pct": 0.01,
+      "wick_pct": 50.0,
+      "ofi": 0.91,
+      "ask_wall_ratio": 0.05,
+      "taker_buy_pct": 74.1,
+      "rsi14": 72.48,
+      "pos_24h": 0.971,
+      "ml_prob": 0.5096,
+      "ml_drivers": [
+        "24s Hacim(+0.41)",
+        "Stop Mesafe(+0.38)",
+        "24s Konum(+0.33)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 15.5128,
+        "rise_pct": 5.426,
+        "rsi14": 72.48,
+        "pos_24h": 0.971,
+        "sl_pct": 2.0,
+        "is_ayi": 0.0,
+        "wick_pct": 50.0,
+        "log_vol_med_x": 2.324
+      },
+      "limit_price": 0.09401999999999999,
+      "expires_ts": 1798542242120,
+      "signal_price": 0.09534
     }
   ]
 }
