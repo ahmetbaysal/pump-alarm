@@ -1,5 +1,5 @@
 {
-  "next_id": 9,
+  "next_id": 10,
   "trades": [
     {
       "id": 1,
@@ -488,6 +488,67 @@
       "limit_price": 0.09401999999999999,
       "expires_ts": 1798542242120,
       "signal_price": 0.09534
+    },
+    {
+      "id": 9,
+      "channel": "B",
+      "sym": "STRK-USDT",
+      "coin": "STRK",
+      "category": "LAYER 2 - ALTYAPI - ORACLE",
+      "status": "PENDING",
+      "opened_ts": 1798550071888,
+      "opened_at": "2026-12-29 16:14",
+      "opened_candle_ts": 1798550040000,
+      "last_checked_candle_ts": 1798550040000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 636.94,
+      "risk_usd": 20.0,
+      "sl_pct": 3.14,
+      "tp_pct": 7.85,
+      "entry_price": 0.055650000000000005,
+      "tp_price": 0.060018525,
+      "sl_price": 0.05390259000000001,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.05722,
+      "max_price": 0.055650000000000005,
+      "min_price": 0.055650000000000005,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 6.63,
+      "vol15": 1098020.7,
+      "med15": 20199.8,
+      "vol_med_x": 54.36,
+      "spread_pct": 0.052,
+      "wick_pct": 24.4,
+      "ofi": 0.2,
+      "ask_wall_ratio": 0.67,
+      "taker_buy_pct": 50.7,
+      "rsi14": 30.93,
+      "pos_24h": 0.6916,
+      "ml_prob": 0.5001,
+      "ml_drivers": [
+        "24s Hacim(+0.45)",
+        "RSI(14)(+0.39)",
+        "AYI Rejimi(+0.33)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 15.7592,
+        "rise_pct": 6.632,
+        "rsi14": 30.93,
+        "pos_24h": 0.6916,
+        "sl_pct": 3.14,
+        "is_ayi": 0.0,
+        "wick_pct": 24.39,
+        "log_vol_med_x": 4.0138
+      },
+      "limit_price": 0.055650000000000005,
+      "expires_ts": 1798553671888,
+      "signal_price": 0.05722
     }
   ]
 }
