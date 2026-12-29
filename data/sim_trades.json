@@ -1,5 +1,5 @@
 {
-  "next_id": 11,
+  "next_id": 12,
   "trades": [
     {
       "id": 1,
@@ -610,6 +610,67 @@
       "limit_price": 0.001485,
       "expires_ts": 1798554271888,
       "signal_price": 0.001499
+    },
+    {
+      "id": 11,
+      "channel": "B",
+      "sym": "LAT-USDT",
+      "coin": "LAT",
+      "category": "MAJORS - LAYER 1",
+      "status": "PENDING",
+      "opened_ts": 1798560300966,
+      "opened_at": "2026-12-29 19:05",
+      "opened_candle_ts": 1798560240000,
+      "last_checked_candle_ts": 1798560240000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 740.74,
+      "risk_usd": 20.0,
+      "sl_pct": 2.7,
+      "tp_pct": 6.75,
+      "entry_price": 0.00012025,
+      "tp_price": 0.00012836687499999998,
+      "sl_price": 0.00011700325,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.0001227,
+      "max_price": 0.00012025,
+      "min_price": 0.00012025,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 6.65,
+      "vol15": 8626.4,
+      "med15": 2158.4,
+      "vol_med_x": 4.0,
+      "spread_pct": 0.081,
+      "wick_pct": 41.7,
+      "ofi": 0.3,
+      "ask_wall_ratio": 0.54,
+      "taker_buy_pct": 62.0,
+      "rsi14": 25.74,
+      "pos_24h": 0.6971,
+      "ml_prob": 0.3051,
+      "ml_drivers": [
+        "RSI(14)(+0.46)",
+        "24s Konum(+0.14)",
+        "Üst Fitil(-0.12)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 13.1081,
+        "rise_pct": 6.649,
+        "rsi14": 25.74,
+        "pos_24h": 0.6971,
+        "sl_pct": 2.7,
+        "is_ayi": 1.0,
+        "wick_pct": 41.67,
+        "log_vol_med_x": 1.6088
+      },
+      "limit_price": 0.00012025,
+      "expires_ts": 1798563900966,
+      "signal_price": 0.0001227
     }
   ]
 }
