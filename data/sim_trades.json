@@ -1,5 +1,5 @@
 {
-  "next_id": 12,
+  "next_id": 13,
   "trades": [
     {
       "id": 1,
@@ -671,6 +671,67 @@
       "limit_price": 0.00012025,
       "expires_ts": 1798563900966,
       "signal_price": 0.0001227
+    },
+    {
+      "id": 12,
+      "channel": "B",
+      "sym": "LAT-USDT",
+      "coin": "LAT",
+      "category": "MAJORS - LAYER 1",
+      "status": "PENDING",
+      "opened_ts": 1798604161724,
+      "opened_at": "2026-12-30 07:16",
+      "opened_candle_ts": 1798604160000,
+      "last_checked_candle_ts": 1798604160000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 638.98,
+      "risk_usd": 20.0,
+      "sl_pct": 3.13,
+      "tp_pct": 7.82,
+      "entry_price": 0.00013275,
+      "tp_price": 0.00014313105,
+      "sl_price": 0.000128594925,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.0001355,
+      "max_price": 0.00013275,
+      "min_price": 0.00013275,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 5.37,
+      "vol15": 14330.8,
+      "med15": 2169.7,
+      "vol_med_x": 6.61,
+      "spread_pct": 0.369,
+      "wick_pct": 0.0,
+      "ofi": 0.41,
+      "ask_wall_ratio": 0.41,
+      "taker_buy_pct": 56.6,
+      "rsi14": 40.29,
+      "pos_24h": 0.539,
+      "ml_prob": 0.286,
+      "ml_drivers": [
+        "RSI(14)(+0.28)",
+        "15dk Yükseliş(+0.18)",
+        "Stop Mesafe(-0.10)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 13.3816,
+        "rise_pct": 5.365,
+        "rsi14": 40.29,
+        "pos_24h": 0.539,
+        "sl_pct": 3.13,
+        "is_ayi": 1.0,
+        "wick_pct": 0.0,
+        "log_vol_med_x": 2.0288
+      },
+      "limit_price": 0.00013275,
+      "expires_ts": 1798607761724,
+      "signal_price": 0.0001355
     }
   ]
 }
