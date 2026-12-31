@@ -1,5 +1,5 @@
 {
-  "next_id": 14,
+  "next_id": 15,
   "trades": [
     {
       "id": 1,
@@ -793,6 +793,67 @@
       "limit_price": 0.065355,
       "expires_ts": 1798613161726,
       "signal_price": 0.06666
+    },
+    {
+      "id": 14,
+      "channel": "B",
+      "sym": "ARKM-USDT",
+      "coin": "ARKM",
+      "category": "YAPAY ZEKA (AI)",
+      "status": "PENDING",
+      "opened_ts": 1798676255199,
+      "opened_at": "2026-12-31 03:17",
+      "opened_candle_ts": 1798676220000,
+      "last_checked_candle_ts": 1798676220000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 778.21,
+      "risk_usd": 20.0,
+      "sl_pct": 2.57,
+      "tp_pct": 6.42,
+      "entry_price": 0.065585,
+      "tp_price": 0.06979555700000001,
+      "sl_price": 0.0638994655,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.06727,
+      "max_price": 0.065585,
+      "min_price": 0.065585,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 6.31,
+      "vol15": 25009.8,
+      "med15": 1250.2,
+      "vol_med_x": 20.0,
+      "spread_pct": 0.525,
+      "wick_pct": 0.0,
+      "ofi": 0.71,
+      "ask_wall_ratio": 0.17,
+      "taker_buy_pct": 51.5,
+      "rsi14": 71.3,
+      "pos_24h": 0.9257,
+      "ml_prob": 0.3876,
+      "ml_drivers": [
+        "AYI Rejimi(+0.33)",
+        "24s Konum(+0.30)",
+        "Stop Mesafe(+0.14)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 13.0227,
+        "rise_pct": 6.305,
+        "rsi14": 71.3,
+        "pos_24h": 0.9257,
+        "sl_pct": 2.57,
+        "is_ayi": 0.0,
+        "wick_pct": 0.0,
+        "log_vol_med_x": 3.0447
+      },
+      "limit_price": 0.065585,
+      "expires_ts": 1798679855199,
+      "signal_price": 0.06727
     }
   ]
 }
