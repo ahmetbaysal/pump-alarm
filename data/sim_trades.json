@@ -1,5 +1,5 @@
 {
-  "next_id": 17,
+  "next_id": 18,
   "trades": [
     {
       "id": 1,
@@ -976,6 +976,67 @@
       "limit_price": 4.220000000000001,
       "expires_ts": 1798697584581,
       "signal_price": 4.293
+    },
+    {
+      "id": 17,
+      "channel": "B",
+      "sym": "BANANA-USDT",
+      "coin": "BANANA",
+      "category": "DEFI - DEX",
+      "status": "PENDING",
+      "opened_ts": 1798754971925,
+      "opened_at": "2027-01-01 01:09",
+      "opened_candle_ts": 1798754940000,
+      "last_checked_candle_ts": 1798754940000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 583.09,
+      "risk_usd": 20.0,
+      "sl_pct": 3.43,
+      "tp_pct": 8.58,
+      "entry_price": 4.4815000000000005,
+      "tp_price": 4.866012700000001,
+      "sl_price": 4.3277845500000005,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 4.635,
+      "max_price": 4.4815000000000005,
+      "min_price": 4.4815000000000005,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 7.09,
+      "vol15": 362918.7,
+      "med15": 41075.0,
+      "vol_med_x": 8.84,
+      "spread_pct": 0.281,
+      "wick_pct": 27.8,
+      "ofi": 0.07,
+      "ask_wall_ratio": 0.88,
+      "taker_buy_pct": 58.9,
+      "rsi14": 61.48,
+      "pos_24h": 0.9415,
+      "ml_prob": 0.3761,
+      "ml_drivers": [
+        "24s Hacim(+0.39)",
+        "AYI Rejimi(+0.33)",
+        "24s Konum(+0.31)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 15.4321,
+        "rise_pct": 7.093,
+        "rsi14": 61.48,
+        "pos_24h": 0.9415,
+        "sl_pct": 3.43,
+        "is_ayi": 0.0,
+        "wick_pct": 27.78,
+        "log_vol_med_x": 2.286
+      },
+      "limit_price": 4.4815000000000005,
+      "expires_ts": 1798758571925,
+      "signal_price": 4.635
     }
   ]
 }
