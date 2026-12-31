@@ -1,5 +1,5 @@
 {
-  "next_id": 15,
+  "next_id": 16,
   "trades": [
     {
       "id": 1,
@@ -854,6 +854,67 @@
       "limit_price": 0.065585,
       "expires_ts": 1798679855199,
       "signal_price": 0.06727
+    },
+    {
+      "id": 15,
+      "channel": "B",
+      "sym": "ENJ-USDT",
+      "coin": "ENJ",
+      "category": "GAMING - METAVERSE - NFT",
+      "status": "PENDING",
+      "opened_ts": 1798689484580,
+      "opened_at": "2026-12-31 06:58",
+      "opened_candle_ts": 1798689480000,
+      "last_checked_candle_ts": 1798689480000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 571.43,
+      "risk_usd": 20.0,
+      "sl_pct": 3.5,
+      "tp_pct": 8.75,
+      "entry_price": 0.02146,
+      "tp_price": 0.023337749999999997,
+      "sl_price": 0.0207089,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.02209,
+      "max_price": 0.02146,
+      "min_price": 0.02146,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 8.67,
+      "vol15": 92279.0,
+      "med15": 9204.8,
+      "vol_med_x": 10.03,
+      "spread_pct": 0.364,
+      "wick_pct": 0.0,
+      "ofi": 0.65,
+      "ask_wall_ratio": 0.22,
+      "taker_buy_pct": 67.3,
+      "rsi14": 45.56,
+      "pos_24h": 0.6436,
+      "ml_prob": 0.3389,
+      "ml_drivers": [
+        "AYI Rejimi(+0.33)",
+        "24s Hacim(+0.29)",
+        "Stop Mesafe(-0.25)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 14.8161,
+        "rise_pct": 8.674,
+        "rsi14": 45.56,
+        "pos_24h": 0.6436,
+        "sl_pct": 3.5,
+        "is_ayi": 0.0,
+        "wick_pct": 0.0,
+        "log_vol_med_x": 2.4002
+      },
+      "limit_price": 0.02146,
+      "expires_ts": 1798693084580,
+      "signal_price": 0.02209
     }
   ]
 }
