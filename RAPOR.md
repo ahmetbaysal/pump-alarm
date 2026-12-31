@@ -1,6 +1,6 @@
 # v4 Self-Learning ML Kâr / Zarar Raporu
 
-> **Son Güncelleme:** 31.12.2026 20:29 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`TOPARLANMA`** (`$49,237` · 1G EMA200 `$66,306` · Min Hacim `2.25x`)
+> **Son Güncelleme:** 31.12.2026 20:34 TSİ · **Kurallar:** `1R = $20` · `2.5R (+$50)` · SL `%2–%3.5` · BE `Kapalı` · Komisyon `%0.1/yön` · `24s Vol ≥ $300K` · ML `P(Win) ≥ %28` · BTC Rejim: **`TOPARLANMA`** (`$49,237` · 1G EMA200 `$66,306` · Min Hacim `2.25x`)
 
 ## 1 Bakışta Özet
 
@@ -59,29 +59,29 @@ _Şu anda açık veya bekleyen pozisyon yok._
 
 | # | Coin | Tarih (TSİ) | Sebep | Medyan x | Sinyal → Güncel | Değişim | Min/Max | Durum |
 |---:|---|---|---|---:|---|---:|---:|---|
-| 410 | **TNSR** | 12-31 19:29 | Düşük24sVol(<$300K), BayatTepe(-%16.7), Fitil(%60) | 26.0x | 0.01016 → 0.01215 | +19.6% | +0.0% / +20.3% | ⚠️ Kaçan Fırsat |
-| 409 | **LAT** | 12-31 19:29 | HacimMed(0.7x<2.25x[TOPARLANMA]), Hacim24s(1.2x<1.5x) | 0.7x | 0.0001324 → 0.0001268 | -4.2% | -5.1% / +0.7% | ✅ Haklı Eleme |
-| 408 | **FLUID** | 12-31 17:49 | SatıcıBaskın(OFI:-0.11), TakerSatış(%44.6<%50) | 5.5x | 1.4097 → 1.4367 | +1.9% | -2.8% / +3.8% | ✅ Haklı Eleme |
-| 407 | **PROVE** | 12-31 17:29 | TakerSatış(%1.2<%50) | 5.1x | 0.121 → 0.10997 | -9.1% | -10.7% / +0.0% | ✅ Haklı Eleme |
-| 406 | **TURBO** | 12-31 17:09 | HacimMed(1.9x<2.25x[TOPARLANMA]), Hacim24s(1.3x<1.5x) | 1.9x | 0.0005381 → 0.0005433 | +1.0% | -6.4% / +1.0% | ✅ Haklı Eleme |
-| 405 | **FLUID** | 12-31 15:08 | SatışDuvarı(7.6x), SatıcıBaskın(OFI:-0.77), TakerSatış(%14.2<%50) | 5.4x | 1.3367 → 1.4367 | +7.5% | -5.1% / +9.4% | ✅ Haklı Eleme |
-| 404 | **MINA** | 12-31 15:03 | KırmızıMum | 3.0x | 0.04527 → 0.04262 | -5.8% | -7.0% / +1.3% | ✅ Haklı Eleme |
-| 403 | **PROVE** | 12-31 14:58 | Spread(%1.3) | 13.2x | 0.13456 → 0.10997 | -18.3% | -19.7% / +0.0% | ✅ Haklı Eleme |
-| 402 | **TURBO** | 12-31 13:23 | HacimMed(0.9x<2.25x[TOPARLANMA]), BayatTepe(-%1.9), KırmızıMum | 0.9x | 0.0005911 → 0.0005433 | -8.1% | -14.8% / +0.0% | ✅ Haklı Eleme |
-| 401 | **LAT** | 12-31 13:08 | HacimMed(1.6x<2.25x[TOPARLANMA]), Hacim24s(0.3x<1.5x) | 1.6x | 0.0001369 → 0.0001268 | -7.4% | -11.5% / +1.9% | ✅ Haklı Eleme |
-| 400 | **FLUID** | 12-31 12:23 | HacimMed(1.7x<2.25x[TOPARLANMA]) | 1.7x | 1.2744 → 1.4367 | +12.7% | -2.3% / +14.8% | ✅ Haklı Eleme |
-| 399 | **PROVE** | 12-31 12:18 | Spread(%4.8) | 3.3x | 0.12609 → 0.10997 | -12.8% | -14.3% / +4.7% | ✅ Haklı Eleme |
-| 398 | **TURBO** | 12-31 12:08 | ML-Düşük(%21.9<%28) | 3.1x | 0.0006013 → 0.0005433 | -9.7% | -16.2% / +0.0% | ✅ Haklı Eleme |
-| 397 | **MINA** | 12-31 11:33 | HacimMed(0.6x<2.25x[TOPARLANMA]), BayatTepe(-%3.7), KırmızıMum | 0.6x | 0.04835 → 0.04262 | -11.8% | -12.9% / +6.0% | ⚠️ Kaçan Fırsat |
-| 396 | **TURBO** | 12-31 11:08 | HacimMed(1.9x<2.25x[TOPARLANMA]) | 1.9x | 0.0005263 → 0.0005433 | +3.2% | -4.3% / +14.3% | ⚠️ Kaçan Fırsat |
-| 395 | **FLUID** | 12-31 11:03 | Spread(%2.1), Düşük24sVol(<$300K) | 444.2x | 1.3753 → 1.4367 | +4.5% | -10.6% / +6.4% | ✅ Haklı Eleme |
+| 410 | **TNSR** | 12-31 19:29 | Düşük24sVol(<$300K), BayatTepe(-%16.7), Fitil(%60) | 26.0x | 0.01016 → 0.01212 | +19.3% | +0.0% / +20.3% | ⚠️ Kaçan Fırsat |
+| 409 | **LAT** | 12-31 19:29 | HacimMed(0.7x<2.25x[TOPARLANMA]), Hacim24s(1.2x<1.5x) | 0.7x | 0.0001324 → 0.0001261 | -4.8% | -5.1% / +0.7% | ✅ Haklı Eleme |
+| 408 | **FLUID** | 12-31 17:49 | SatıcıBaskın(OFI:-0.11), TakerSatış(%44.6<%50) | 5.5x | 1.4097 → 1.3944 | -1.1% | -2.8% / +3.8% | ✅ Haklı Eleme |
+| 407 | **PROVE** | 12-31 17:29 | TakerSatış(%1.2<%50) | 5.1x | 0.121 → 0.11032 | -8.8% | -10.7% / +0.0% | ✅ Haklı Eleme |
+| 406 | **TURBO** | 12-31 17:09 | HacimMed(1.9x<2.25x[TOPARLANMA]), Hacim24s(1.3x<1.5x) | 1.9x | 0.0005381 → 0.000554 | +3.0% | -6.4% / +3.0% | ✅ Haklı Eleme |
+| 405 | **FLUID** | 12-31 15:08 | SatışDuvarı(7.6x), SatıcıBaskın(OFI:-0.77), TakerSatış(%14.2<%50) | 5.4x | 1.3367 → 1.3944 | +4.3% | -5.1% / +9.4% | ✅ Haklı Eleme |
+| 404 | **MINA** | 12-31 15:03 | KırmızıMum | 3.0x | 0.04527 → 0.0421 | -7.0% | -7.0% / +1.3% | ✅ Haklı Eleme |
+| 403 | **PROVE** | 12-31 14:58 | Spread(%1.3) | 13.2x | 0.13456 → 0.11032 | -18.0% | -19.7% / +0.0% | ✅ Haklı Eleme |
+| 402 | **TURBO** | 12-31 13:23 | HacimMed(0.9x<2.25x[TOPARLANMA]), BayatTepe(-%1.9), KırmızıMum | 0.9x | 0.0005911 → 0.000554 | -6.3% | -14.8% / +0.0% | ✅ Haklı Eleme |
+| 401 | **LAT** | 12-31 13:08 | HacimMed(1.6x<2.25x[TOPARLANMA]), Hacim24s(0.3x<1.5x) | 1.6x | 0.0001369 → 0.0001261 | -7.9% | -11.5% / +1.9% | ✅ Haklı Eleme |
+| 400 | **FLUID** | 12-31 12:23 | HacimMed(1.7x<2.25x[TOPARLANMA]) | 1.7x | 1.2744 → 1.3944 | +9.4% | -2.3% / +14.8% | ✅ Haklı Eleme |
+| 399 | **PROVE** | 12-31 12:18 | Spread(%4.8) | 3.3x | 0.12609 → 0.11032 | -12.5% | -14.3% / +4.7% | ✅ Haklı Eleme |
+| 398 | **TURBO** | 12-31 12:08 | ML-Düşük(%21.9<%28) | 3.1x | 0.0006013 → 0.000554 | -7.9% | -16.2% / +0.0% | ✅ Haklı Eleme |
+| 397 | **MINA** | 12-31 11:33 | HacimMed(0.6x<2.25x[TOPARLANMA]), BayatTepe(-%3.7), KırmızıMum | 0.6x | 0.04835 → 0.0421 | -12.9% | -12.9% / +6.0% | ⚠️ Kaçan Fırsat |
+| 396 | **TURBO** | 12-31 11:08 | HacimMed(1.9x<2.25x[TOPARLANMA]) | 1.9x | 0.0005263 → 0.000554 | +5.3% | -4.3% / +14.3% | ⚠️ Kaçan Fırsat |
+| 395 | **FLUID** | 12-31 11:03 | Spread(%2.1), Düşük24sVol(<$300K) | 444.2x | 1.3753 → 1.3944 | +1.4% | -10.6% / +6.4% | ✅ Haklı Eleme |
 | 394 | **YB** | 12-31 10:43 | Hacim24s(0.3x<1.5x) | 3.9x | 0.06429 → 0.06549 | +1.9% | -2.0% / +10.1% | ✅ Haklı Eleme |
-| 393 | **LAT** | 12-31 10:38 | HacimMed(0.4x<2.25x[TOPARLANMA]), Hacim24s(0.3x<1.5x) | 0.4x | 0.0001312 → 0.0001268 | -3.4% | -7.6% / +6.3% | ✅ Haklı Eleme |
-| 392 | **MINA** | 12-31 10:23 | HacimMed(0.3x<2.25x[TOPARLANMA]), BayatTepe(-%3.1) | 0.3x | 0.04407 → 0.04262 | -3.3% | -4.5% / +17.4% | ⚠️ Kaçan Fırsat |
-| 391 | **MINA** | 12-31 09:23 | TakerSatış(%30.1<%50) | 32.1x | 0.04055 → 0.04262 | +5.1% | -0.3% / +27.6% | ⚠️ Kaçan Fırsat |
-| 390 | **ZK** | 12-31 09:03 | KırmızıMum | 29.5x | 0.006715 → 0.006497 | -3.2% | -4.2% / +2.5% | ✅ Haklı Eleme |
-| 389 | **ZAMA** | 12-31 08:53 | Fitil(%67) | 2.7x | 0.04196 → 0.04007 | -4.5% | -5.5% / +4.8% | ✅ Haklı Eleme |
-| 388 | **TURBO** | 12-31 08:48 | HacimMed(1.0x<2.25x[TOPARLANMA]) | 1.0x | 0.0004974 → 0.0005433 | +9.2% | -1.6% / +20.9% | ⚠️ Kaçan Fırsat |
+| 393 | **LAT** | 12-31 10:38 | HacimMed(0.4x<2.25x[TOPARLANMA]), Hacim24s(0.3x<1.5x) | 0.4x | 0.0001312 → 0.0001261 | -3.9% | -7.6% / +6.3% | ✅ Haklı Eleme |
+| 392 | **MINA** | 12-31 10:23 | HacimMed(0.3x<2.25x[TOPARLANMA]), BayatTepe(-%3.1) | 0.3x | 0.04407 → 0.0421 | -4.5% | -4.5% / +17.4% | ⚠️ Kaçan Fırsat |
+| 391 | **MINA** | 12-31 09:23 | TakerSatış(%30.1<%50) | 32.1x | 0.04055 → 0.0421 | +3.8% | -0.3% / +27.6% | ⚠️ Kaçan Fırsat |
+| 390 | **ZK** | 12-31 09:03 | KırmızıMum | 29.5x | 0.006715 → 0.006457 | -3.8% | -4.2% / +2.5% | ✅ Haklı Eleme |
+| 389 | **ZAMA** | 12-31 08:53 | Fitil(%67) | 2.7x | 0.04196 → 0.04009 | -4.5% | -5.5% / +4.8% | ✅ Haklı Eleme |
+| 388 | **TURBO** | 12-31 08:48 | HacimMed(1.0x<2.25x[TOPARLANMA]) | 1.0x | 0.0004974 → 0.000554 | +11.4% | -1.6% / +20.9% | ⚠️ Kaçan Fırsat |
 | 387 | **PROVE** | 12-31 08:03 | HacimMed(0.5x<2.25x[TOPARLANMA]), Hacim24s(0.8x<1.5x) | 0.5x | 0.1448 → 0.11105 | -23.3% | -25.4% / +2.2% | ✅ Haklı Eleme |
 | 386 | **TURBO** | 12-31 07:28 | Düşük24sVol(<$300K), HacimMed(0.0x<2.25x[TOPARLANMA]) | 0.0x | 0.0004887 → 0.0005171 | +5.8% | -4.0% / +23.1% | ✅ Haklı Eleme |
 | 385 | **BANANA** | 12-31 07:23 | HacimMed(1.2x<2.25x[TOPARLANMA]), Hacim24s(0.3x<1.5x), KırmızıMum | 1.2x | 4.061 → 4.323 | +6.5% | -8.1% / +8.9% | ⚠️ Kaçan Fırsat |
