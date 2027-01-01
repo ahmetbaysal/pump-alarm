@@ -1,5 +1,5 @@
 {
-  "updated_at": "01.01.2027 10:30 TSİ",
+  "updated_at": "01.01.2027 10:35 TSİ",
   "today": "2027-01-01",
   "primary_channel": "B",
   "rules": {
@@ -1504,6 +1504,31 @@
   ],
   "fake_pumps": [
     {
+      "id": 422,
+      "sym": "BICO-USDT",
+      "coin": "BICO",
+      "detected_ts": 1798788937401,
+      "detected_at": "2027-01-01 10:35",
+      "signal_price": 0.00872,
+      "rise_pct": 9.69,
+      "reasons": [
+        "HacimMed(0.9x<2.25x[TOPARLANMA])",
+        "KırmızıMum"
+      ],
+      "vol15": 104470.1,
+      "med15": 115260.7,
+      "vol_med_x": 0.91,
+      "spread_pct": 0.23,
+      "wick_pct": 33.3,
+      "drop_from_peak_pct": 1.25,
+      "last_price": 0.00872,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
+      "verdict": "⏳ İzleniyor",
+      "updated_at": "2027-01-01 10:35"
+    },
+    {
       "id": 421,
       "sym": "BICO-USDT",
       "coin": "BICO",
@@ -1522,12 +1547,12 @@
       "spread_pct": 0.35,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 4.65,
-      "last_price": 0.00861,
-      "change_pct": -0.12,
-      "max_pct": 0.0,
+      "last_price": 0.00874,
+      "change_pct": 1.39,
+      "max_pct": 1.39,
       "min_pct": -6.26,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 10:30"
+      "updated_at": "2027-01-01 10:35"
     },
     {
       "id": 420,
@@ -1547,12 +1572,12 @@
       "spread_pct": 0.25,
       "wick_pct": 55.6,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.00861,
-      "change_pct": 8.85,
+      "last_price": 0.00874,
+      "change_pct": 10.49,
       "max_pct": 13.02,
       "min_pct": -2.65,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 10:30"
+      "updated_at": "2027-01-01 10:35"
     },
     {
       "id": 419,
@@ -1573,12 +1598,12 @@
       "spread_pct": 0.19,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.02039,
-      "change_pct": -2.53,
+      "last_price": 0.02037,
+      "change_pct": -2.63,
       "max_pct": 3.06,
       "min_pct": -4.3,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 10:30"
+      "updated_at": "2027-01-01 10:35"
     },
     {
       "id": 418,
@@ -1605,7 +1630,7 @@
       "max_pct": 0.5,
       "min_pct": -3.35,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 10:30"
+      "updated_at": "2027-01-01 10:35"
     },
     {
       "id": 417,
@@ -1624,12 +1649,12 @@
       "spread_pct": 0.28,
       "wick_pct": 29.3,
       "drop_from_peak_pct": 0.0,
-      "last_price": 5.153,
-      "change_pct": 11.27,
+      "last_price": 5.078,
+      "change_pct": 9.65,
       "max_pct": 16.97,
       "min_pct": -4.49,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 10:30"
+      "updated_at": "2027-01-01 10:35"
     },
     {
       "id": 416,
@@ -1648,12 +1673,12 @@
       "spread_pct": 0.57,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.47,
-      "last_price": 0.01,
-      "change_pct": -4.58,
+      "last_price": 0.01001,
+      "change_pct": -4.48,
       "max_pct": 0.67,
       "min_pct": -6.11,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 10:30"
+      "updated_at": "2027-01-01 10:35"
     },
     {
       "id": 415,
@@ -3966,31 +3991,6 @@
       "min_pct": -1.12,
       "verdict": "⚠️ Kaçan Fırsat",
       "updated_at": "2026-12-30 17:22"
-    },
-    {
-      "id": 322,
-      "sym": "CTC-USDT",
-      "coin": "CTC",
-      "detected_ts": 1798593330908,
-      "detected_at": "2026-12-30 04:15",
-      "signal_price": 0.0834,
-      "rise_pct": 12.29,
-      "reasons": [
-        "BayatTepe(-%3.3)",
-        "KırmızıMum"
-      ],
-      "vol15": 58332.6,
-      "med15": 18392.9,
-      "vol_med_x": 3.17,
-      "spread_pct": 0.34,
-      "wick_pct": 15.6,
-      "drop_from_peak_pct": 3.3,
-      "last_price": 0.06733,
-      "change_pct": -19.27,
-      "max_pct": 0.0,
-      "min_pct": -23.2,
-      "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-30 16:11"
     }
   ],
   "blocked": [
