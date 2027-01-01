@@ -1,5 +1,5 @@
 {
-  "updated_at": "01.01.2027 13:40 TSİ",
+  "updated_at": "01.01.2027 13:45 TSİ",
   "today": "2027-01-01",
   "primary_channel": "B",
   "rules": {
@@ -20,9 +20,9 @@
   },
   "macro": {
     "regime": "TOPARLANMA",
-    "btc_price": 49490.2,
-    "ema50_4h": 48858.4,
-    "ema200_1d": 66308.2,
+    "btc_price": 49525.1,
+    "ema50_4h": 48859.7,
+    "ema200_1d": 66308.5,
     "req_vol_med_x": 2.25
   },
   "ml": {
@@ -283,7 +283,7 @@
       "opened_ts": 1798799437406,
       "opened_at": "2027-01-01 13:30",
       "opened_candle_ts": 1798799400000,
-      "last_checked_candle_ts": 1798799940000,
+      "last_checked_candle_ts": 1798800240000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 840.34,
@@ -297,7 +297,7 @@
       "be_active": false,
       "fee_pct": 0.1,
       "exit_price": null,
-      "last_price": 0.003114,
+      "last_price": 0.003214,
       "max_price": 0.0030045000000000002,
       "min_price": 0.0030045000000000002,
       "pnl_usd": 0.0,
@@ -333,7 +333,7 @@
       "limit_price": 0.0030045000000000002,
       "expires_ts": 1798803037406,
       "signal_price": 0.003032,
-      "last_or_exit": 0.003114,
+      "last_or_exit": 0.003214,
       "calc_usd": 0.0,
       "calc_r": 0.0
     },
@@ -487,7 +487,7 @@
       "opened_ts": 1798799437406,
       "opened_at": "2027-01-01 13:30",
       "opened_candle_ts": 1798799400000,
-      "last_checked_candle_ts": 1798799940000,
+      "last_checked_candle_ts": 1798800240000,
       "closed_ts": null,
       "closed_at": "",
       "size_usd": 840.34,
@@ -501,7 +501,7 @@
       "be_active": false,
       "fee_pct": 0.1,
       "exit_price": null,
-      "last_price": 0.003114,
+      "last_price": 0.003214,
       "max_price": 0.0030045000000000002,
       "min_price": 0.0030045000000000002,
       "pnl_usd": 0.0,
@@ -537,7 +537,7 @@
       "limit_price": 0.0030045000000000002,
       "expires_ts": 1798803037406,
       "signal_price": 0.003032,
-      "last_or_exit": 0.003114,
+      "last_or_exit": 0.003214,
       "calc_usd": 0.0,
       "calc_r": 0.0
     },
@@ -1650,12 +1650,12 @@
       "spread_pct": 0.26,
       "wick_pct": 7.4,
       "drop_from_peak_pct": 2.89,
-      "last_price": 0.01125,
-      "change_pct": -1.66,
+      "last_price": 0.0113,
+      "change_pct": -1.22,
       "max_pct": 0.0,
       "min_pct": -1.66,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2027-01-01 13:40"
+      "updated_at": "2027-01-01 13:45"
     },
     {
       "id": 427,
@@ -1674,12 +1674,12 @@
       "spread_pct": 0.17,
       "wick_pct": 2.7,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.003113,
-      "change_pct": 5.31,
-      "max_pct": 5.31,
+      "last_price": 0.003284,
+      "change_pct": 11.1,
+      "max_pct": 11.1,
       "min_pct": 0.0,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2027-01-01 13:40"
+      "updated_at": "2027-01-01 13:45"
     },
     {
       "id": 426,
@@ -1699,12 +1699,12 @@
       "spread_pct": 5.27,
       "wick_pct": 6.5,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.01135,
-      "change_pct": -1.82,
+      "last_price": 0.0114,
+      "change_pct": -1.38,
       "max_pct": 24.22,
       "min_pct": -3.29,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2027-01-01 13:40"
+      "updated_at": "2027-01-01 13:45"
     },
     {
       "id": 425,
@@ -1724,12 +1724,12 @@
       "spread_pct": 2.02,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 1.245e-06,
-      "change_pct": -10.11,
+      "last_price": 1.244e-06,
+      "change_pct": -10.18,
       "max_pct": 0.0,
       "min_pct": -10.83,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 13:40"
+      "updated_at": "2027-01-01 13:45"
     },
     {
       "id": 424,
@@ -1748,12 +1748,12 @@
       "spread_pct": 0.22,
       "wick_pct": 33.3,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.01125,
-      "change_pct": 25.0,
+      "last_price": 0.0113,
+      "change_pct": 25.56,
       "max_pct": 29.22,
       "min_pct": -0.22,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2027-01-01 13:40"
+      "updated_at": "2027-01-01 13:45"
     },
     {
       "id": 423,
@@ -1772,12 +1772,12 @@
       "spread_pct": 0.25,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.49,
-      "last_price": 0.005597,
-      "change_pct": -7.67,
+      "last_price": 0.005614,
+      "change_pct": -7.39,
       "max_pct": 0.0,
       "min_pct": -7.97,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 13:40"
+      "updated_at": "2027-01-01 13:45"
     },
     {
       "id": 422,
@@ -1797,12 +1797,12 @@
       "spread_pct": 0.23,
       "wick_pct": 33.3,
       "drop_from_peak_pct": 1.25,
-      "last_price": 0.01125,
-      "change_pct": 29.01,
+      "last_price": 0.0113,
+      "change_pct": 29.59,
       "max_pct": 33.37,
       "min_pct": -6.54,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 13:40"
+      "updated_at": "2027-01-01 13:45"
     },
     {
       "id": 421,
@@ -1823,12 +1823,12 @@
       "spread_pct": 0.35,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 4.65,
-      "last_price": 0.01125,
-      "change_pct": 30.51,
+      "last_price": 0.0113,
+      "change_pct": 31.09,
       "max_pct": 34.92,
       "min_pct": -6.26,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 13:40"
+      "updated_at": "2027-01-01 13:45"
     },
     {
       "id": 420,
@@ -1848,12 +1848,12 @@
       "spread_pct": 0.25,
       "wick_pct": 55.6,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.01125,
-      "change_pct": 42.23,
+      "last_price": 0.0113,
+      "change_pct": 42.86,
       "max_pct": 47.03,
       "min_pct": -2.65,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 13:40"
+      "updated_at": "2027-01-01 13:45"
     },
     {
       "id": 419,
@@ -1879,7 +1879,7 @@
       "max_pct": 3.06,
       "min_pct": -5.98,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-01 13:40"
+      "updated_at": "2027-01-01 13:45"
     },
     {
       "id": 418,
