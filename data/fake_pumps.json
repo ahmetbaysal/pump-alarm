@@ -1,31 +1,6 @@
 {
-  "next_id": 498,
+  "next_id": 499,
   "items": [
-    {
-      "id": 298,
-      "sym": "BANANA-USDT",
-      "coin": "BANANA",
-      "detected_ts": 1798559071891,
-      "detected_at": "2026-12-29 18:44",
-      "signal_price": 3.36,
-      "rise_pct": 5.8,
-      "reasons": [
-        "HacimMed(1.0x<2.25x[TOPARLANMA])",
-        "KırmızıMum"
-      ],
-      "vol15": 29638.4,
-      "med15": 28258.1,
-      "vol_med_x": 1.05,
-      "spread_pct": 0.21,
-      "wick_pct": 0.0,
-      "drop_from_peak_pct": 0.97,
-      "last_price": 3.962,
-      "change_pct": 17.92,
-      "max_pct": 19.29,
-      "min_pct": -6.99,
-      "verdict": "✅ Haklı Eleme",
-      "updated_at": "2026-12-30 06:41"
-    },
     {
       "id": 299,
       "sym": "YB-USDT",
@@ -4292,12 +4267,12 @@
       "spread_pct": 0.19,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 3.12,
-      "last_price": 0.06357,
-      "change_pct": -14.44,
+      "last_price": 0.0635,
+      "change_pct": -14.54,
       "max_pct": 0.0,
       "min_pct": -14.87,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 471,
@@ -4317,12 +4292,12 @@
       "spread_pct": 0.21,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.44,
-      "last_price": 0.06357,
-      "change_pct": -9.13,
+      "last_price": 0.0635,
+      "change_pct": -9.23,
       "max_pct": 4.8,
       "min_pct": -9.59,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 472,
@@ -4341,12 +4316,12 @@
       "spread_pct": 0.75,
       "wick_pct": 6.7,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.005982,
-      "change_pct": -5.93,
+      "last_price": 0.006008,
+      "change_pct": -5.52,
       "max_pct": 0.0,
       "min_pct": -8.98,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 473,
@@ -4366,12 +4341,12 @@
       "spread_pct": 0.32,
       "wick_pct": 37.5,
       "drop_from_peak_pct": 0.21,
-      "last_price": 0.00953,
-      "change_pct": 1.38,
+      "last_price": 0.00959,
+      "change_pct": 2.02,
       "max_pct": 14.79,
       "min_pct": -6.91,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 474,
@@ -4390,12 +4365,12 @@
       "spread_pct": 0.18,
       "wick_pct": 6.3,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.00953,
-      "change_pct": -11.68,
+      "last_price": 0.00959,
+      "change_pct": -11.12,
       "max_pct": 0.0,
       "min_pct": -18.91,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 475,
@@ -4414,12 +4389,12 @@
       "spread_pct": 0.14,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.65,
-      "last_price": 5.408,
-      "change_pct": 7.92,
+      "last_price": 5.234,
+      "change_pct": 4.45,
       "max_pct": 11.24,
       "min_pct": -4.85,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 476,
@@ -4438,12 +4413,12 @@
       "spread_pct": 0.16,
       "wick_pct": 50.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.01951,
-      "change_pct": 5.06,
+      "last_price": 0.01943,
+      "change_pct": 4.63,
       "max_pct": 14.32,
       "min_pct": -1.88,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 477,
@@ -4463,12 +4438,12 @@
       "spread_pct": 0.4,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.39,
-      "last_price": 0.007504,
-      "change_pct": -1.55,
+      "last_price": 0.007948,
+      "change_pct": 4.28,
       "max_pct": 9.55,
       "min_pct": -3.95,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 478,
@@ -4489,12 +4464,12 @@
       "spread_pct": 0.25,
       "wick_pct": 84.6,
       "drop_from_peak_pct": 2.14,
-      "last_price": 0.01951,
-      "change_pct": -2.89,
+      "last_price": 0.01943,
+      "change_pct": -3.29,
       "max_pct": 5.67,
       "min_pct": -5.77,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 479,
@@ -4513,12 +4488,12 @@
       "spread_pct": 0.11,
       "wick_pct": 21.3,
       "drop_from_peak_pct": 0.56,
-      "last_price": 0.05286,
-      "change_pct": -1.05,
+      "last_price": 0.05304,
+      "change_pct": -0.71,
       "max_pct": 0.0,
       "min_pct": -3.01,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 480,
@@ -4539,12 +4514,12 @@
       "spread_pct": 0.39,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.71,
-      "last_price": 0.007504,
-      "change_pct": -1.83,
+      "last_price": 0.007948,
+      "change_pct": 3.98,
       "max_pct": 9.24,
       "min_pct": -3.75,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 481,
@@ -4565,12 +4540,12 @@
       "spread_pct": 0.19,
       "wick_pct": 58.3,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.01951,
-      "change_pct": -8.23,
+      "last_price": 0.01943,
+      "change_pct": -8.61,
       "max_pct": 0.0,
       "min_pct": -10.96,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 482,
@@ -4589,12 +4564,12 @@
       "spread_pct": 0.16,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.4,
-      "last_price": 0.16117,
-      "change_pct": 0.44,
+      "last_price": 0.16149,
+      "change_pct": 0.64,
       "max_pct": 3.84,
       "min_pct": -0.14,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 483,
@@ -4614,12 +4589,12 @@
       "spread_pct": 0.18,
       "wick_pct": 20.4,
       "drop_from_peak_pct": 0.0,
-      "last_price": 5.408,
-      "change_pct": 5.15,
+      "last_price": 5.234,
+      "change_pct": 1.77,
       "max_pct": 8.38,
       "min_pct": -7.06,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 484,
@@ -4640,12 +4615,12 @@
       "spread_pct": 0.5,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.25,
-      "last_price": 0.007504,
-      "change_pct": -5.01,
+      "last_price": 0.007948,
+      "change_pct": 0.61,
       "max_pct": 5.7,
       "min_pct": -6.46,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 485,
@@ -4665,12 +4640,12 @@
       "spread_pct": 0.18,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 1.67,
-      "last_price": 5.408,
-      "change_pct": 6.58,
+      "last_price": 5.234,
+      "change_pct": 3.15,
       "max_pct": 9.85,
       "min_pct": -1.18,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 486,
@@ -4690,12 +4665,12 @@
       "spread_pct": 0.12,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.29,
-      "last_price": 0.0513,
-      "change_pct": -1.27,
+      "last_price": 0.05135,
+      "change_pct": -1.17,
       "max_pct": 0.65,
       "min_pct": -4.29,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 487,
@@ -4716,12 +4691,12 @@
       "spread_pct": 0.85,
       "wick_pct": 72.6,
       "drop_from_peak_pct": 1.41,
-      "last_price": 0.007504,
-      "change_pct": -4.13,
-      "max_pct": 0.13,
+      "last_price": 0.007948,
+      "change_pct": 1.55,
+      "max_pct": 1.55,
       "min_pct": -5.58,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 488,
@@ -4742,12 +4717,12 @@
       "spread_pct": 0.31,
       "wick_pct": 100.0,
       "drop_from_peak_pct": 1.02,
-      "last_price": 0.00953,
-      "change_pct": -1.75,
+      "last_price": 0.00959,
+      "change_pct": -1.13,
       "max_pct": 0.0,
       "min_pct": -3.3,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 489,
@@ -4766,12 +4741,12 @@
       "spread_pct": 0.3,
       "wick_pct": 64.1,
       "drop_from_peak_pct": 0.0,
-      "last_price": 0.03865,
-      "change_pct": -4.26,
+      "last_price": 0.0385,
+      "change_pct": -4.63,
       "max_pct": 0.0,
       "min_pct": -4.71,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 490,
@@ -4792,12 +4767,12 @@
       "spread_pct": 0.17,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 5.43,
-      "last_price": 5.408,
-      "change_pct": 2.11,
+      "last_price": 5.234,
+      "change_pct": -1.17,
       "max_pct": 3.59,
-      "min_pct": -0.64,
+      "min_pct": -1.17,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 491,
@@ -4816,12 +4791,12 @@
       "spread_pct": 0.15,
       "wick_pct": 34.8,
       "drop_from_peak_pct": 0.3,
-      "last_price": 35.63,
-      "change_pct": 7.13,
-      "max_pct": 8.0,
+      "last_price": 36.05,
+      "change_pct": 8.39,
+      "max_pct": 8.39,
       "min_pct": 0.0,
       "verdict": "⚠️ Kaçan Fırsat",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 492,
@@ -4840,12 +4815,12 @@
       "spread_pct": 0.19,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.0,
-      "last_price": 3.641,
-      "change_pct": 0.3,
-      "max_pct": 0.36,
+      "last_price": 3.647,
+      "change_pct": 0.47,
+      "max_pct": 0.47,
       "min_pct": -1.18,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 493,
@@ -4865,12 +4840,12 @@
       "spread_pct": 0.07,
       "wick_pct": 2.3,
       "drop_from_peak_pct": 0.0,
-      "last_price": 1.2515,
-      "change_pct": -1.45,
+      "last_price": 1.26,
+      "change_pct": -0.78,
       "max_pct": 0.49,
       "min_pct": -1.45,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 494,
@@ -4891,12 +4866,12 @@
       "spread_pct": 0.43,
       "wick_pct": 31.5,
       "drop_from_peak_pct": 2.1,
-      "last_price": 0.0001164,
-      "change_pct": 0.09,
-      "max_pct": 0.43,
+      "last_price": 0.0001178,
+      "change_pct": 1.29,
+      "max_pct": 1.29,
       "min_pct": -1.03,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 495,
@@ -4916,12 +4891,12 @@
       "spread_pct": 0.27,
       "wick_pct": 66.7,
       "drop_from_peak_pct": 1.74,
-      "last_price": 0.00727,
-      "change_pct": -0.68,
+      "last_price": 0.0076,
+      "change_pct": 3.83,
       "max_pct": 4.64,
       "min_pct": -1.5,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 496,
@@ -4940,12 +4915,12 @@
       "spread_pct": 0.08,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 0.39,
-      "last_price": 0.001223,
-      "change_pct": -4.3,
+      "last_price": 0.001209,
+      "change_pct": -5.4,
       "max_pct": 0.0,
-      "min_pct": -4.3,
+      "min_pct": -5.4,
       "verdict": "✅ Haklı Eleme",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     },
     {
       "id": 497,
@@ -4966,12 +4941,37 @@
       "spread_pct": 0.07,
       "wick_pct": 0.0,
       "drop_from_peak_pct": 2.08,
-      "last_price": 5.408,
-      "change_pct": 0.06,
+      "last_price": 5.234,
+      "change_pct": -3.16,
       "max_pct": 0.11,
-      "min_pct": -0.48,
+      "min_pct": -3.16,
+      "verdict": "✅ Haklı Eleme",
+      "updated_at": "2027-01-02 19:27"
+    },
+    {
+      "id": 498,
+      "sym": "VINE-USDT",
+      "coin": "VINE",
+      "detected_ts": 1798907267901,
+      "detected_at": "2027-01-02 19:27",
+      "signal_price": 0.007948,
+      "rise_pct": 7.46,
+      "reasons": [
+        "HacimMed(1.6x<3x[AYI])",
+        "Hacim24s(1.0x<1.5x)"
+      ],
+      "vol15": 12408.7,
+      "med15": 7653.5,
+      "vol_med_x": 1.62,
+      "spread_pct": 0.8,
+      "wick_pct": 20.7,
+      "drop_from_peak_pct": 0.0,
+      "last_price": 0.007948,
+      "change_pct": 0.0,
+      "max_pct": 0.0,
+      "min_pct": 0.0,
       "verdict": "⏳ İzleniyor",
-      "updated_at": "2027-01-02 19:22"
+      "updated_at": "2027-01-02 19:27"
     }
   ]
 }
