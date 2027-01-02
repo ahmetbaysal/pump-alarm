@@ -11,19 +11,19 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style></defs>
 <rect width="900" height="523" rx="12" fill="#0d1117" stroke="#30363d"/>
 <text x="24" y="30" class="title">v4 Kanal B (ML + Fib 0.5) K/Z (1R=$20 · 2.5R · %0.1 Kom.)</text>
-<text x="24" y="48" class="sub">SL %2–%3.5 · BE Kapalı · ML≥%28 · 24s Vol ≥$300K · BTC:AYI(3x) · 02.01.2027 10:22 TSİ</text>
+<text x="24" y="48" class="sub">SL %2–%3.5 · BE Kapalı · ML≥%28 · 24s Vol ≥$300K · BTC:AYI(3x) · 02.01.2027 10:27 TSİ</text>
 <rect x="24.0" y="60" width="204.0" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="36.0" y="77" class="k-lbl">Toplam Net (R / $)</text>
-<text x="36.0" y="98" class="k-val" fill="#3fb950">+8.77R (+$175.76)</text>
+<text x="36.0" y="98" class="k-val" fill="#3fb950">+8.54R (+$171.10)</text>
 <rect x="240.0" y="60" width="204.0" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="252.0" y="77" class="k-lbl">Kazanma Oranı</text>
-<text x="252.0" y="98" class="k-val" fill="#58a6ff">%47.1</text>
+<text x="252.0" y="98" class="k-val" fill="#58a6ff">%44.4</text>
 <rect x="456.0" y="60" width="204.0" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="468.0" y="77" class="k-lbl">TP / SL / BE</text>
-<text x="468.0" y="98" class="k-val" fill="#e6edf3">8 / 9 / 0</text>
+<text x="468.0" y="98" class="k-val" fill="#e6edf3">8 / 10 / 0</text>
 <rect x="672.0" y="60" width="204.0" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="684.0" y="77" class="k-lbl">Açık Pozisyon</text>
-<text x="684.0" y="98" class="k-val" fill="#d29922">1 (-0.83R)</text>
+<text x="684.0" y="98" class="k-val" fill="#d29922">0 (+0.00R)</text>
 <line x1="72" y1="341.0" x2="866" y2="341.0" stroke="#21262d"/>
 <text x="64" y="345.0" text-anchor="end" class="ax">-$56.25</text>
 <line x1="72" y1="285.2" x2="866" y2="285.2" stroke="#21262d"/>
@@ -35,49 +35,51 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <line x1="72" y1="118.0" x2="866" y2="118.0" stroke="#21262d"/>
 <text x="64" y="122.0" text-anchor="end" class="ax">+$226.63</text>
 <line x1="72" y1="296.7" x2="866" y2="296.7" stroke="#6e7681" stroke-dasharray="5,4"/>
-<rect x="108.8" y="258.5" width="19.9" height="38.1" rx="2" fill="#3fb950" fill-opacity="0.32"/>
-<rect x="155.5" y="296.7" width="19.9" height="17.3" rx="2" fill="#f85149" fill-opacity="0.32"/>
-<rect x="202.2" y="296.7" width="19.9" height="16.6" rx="2" fill="#f85149" fill-opacity="0.32"/>
-<rect x="248.9" y="296.7" width="19.9" height="17.1" rx="2" fill="#f85149" fill-opacity="0.32"/>
-<rect x="295.6" y="258.9" width="19.9" height="37.8" rx="2" fill="#3fb950" fill-opacity="0.32"/>
-<rect x="342.3" y="296.7" width="19.9" height="17.3" rx="2" fill="#f85149" fill-opacity="0.32"/>
-<rect x="389.0" y="296.7" width="19.9" height="17.3" rx="2" fill="#f85149" fill-opacity="0.32"/>
-<rect x="435.7" y="258.5" width="19.9" height="38.2" rx="2" fill="#3fb950" fill-opacity="0.32"/>
-<rect x="482.4" y="258.8" width="19.9" height="37.9" rx="2" fill="#3fb950" fill-opacity="0.32"/>
-<rect x="529.1" y="258.4" width="19.9" height="38.3" rx="2" fill="#3fb950" fill-opacity="0.32"/>
-<rect x="575.8" y="296.7" width="19.9" height="17.0" rx="2" fill="#f85149" fill-opacity="0.32"/>
-<rect x="622.5" y="296.7" width="19.9" height="16.6" rx="2" fill="#f85149" fill-opacity="0.32"/>
-<rect x="669.3" y="296.7" width="19.9" height="16.9" rx="2" fill="#f85149" fill-opacity="0.32"/>
-<rect x="716.0" y="258.2" width="19.9" height="38.4" rx="2" fill="#3fb950" fill-opacity="0.32"/>
-<rect x="762.7" y="258.6" width="19.9" height="38.0" rx="2" fill="#3fb950" fill-opacity="0.32"/>
-<rect x="809.4" y="296.7" width="19.9" height="17.1" rx="2" fill="#f85149" fill-opacity="0.32"/>
-<rect x="856.1" y="258.5" width="19.9" height="38.2" rx="2" fill="#3fb950" fill-opacity="0.32"/>
-<polyline fill="none" stroke="#3fb950" stroke-width="2.8" points="72.0,296.7 118.7,258.5 165.4,275.9 212.1,292.5 258.8,309.5 305.5,271.7 352.2,289.1 398.9,306.4 445.6,268.2 492.4,230.3 539.1,192.0 585.8,209.0 632.5,225.6 679.2,242.5 725.9,204.1 772.6,166.1 819.3,183.2 866.0,145.0"/>
-<circle cx="118.7" cy="258.5" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="165.4" cy="275.9" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="212.1" cy="292.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="258.8" cy="309.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="305.5" cy="271.7" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="352.2" cy="289.1" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="398.9" cy="306.4" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="445.6" cy="268.2" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="492.4" cy="230.3" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="539.1" cy="192.0" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="585.8" cy="209.0" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="632.5" cy="225.6" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="679.2" cy="242.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="725.9" cy="204.1" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="772.6" cy="166.1" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="819.3" cy="183.2" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
-<circle cx="866.0" cy="145.0" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
-<text x="874.0" y="137.0" fill="#3fb950" font-size="12" font-weight="700">+$192.34</text>
+<rect x="106.7" y="258.5" width="18.8" height="38.1" rx="2" fill="#3fb950" fill-opacity="0.32"/>
+<rect x="150.8" y="296.7" width="18.8" height="17.3" rx="2" fill="#f85149" fill-opacity="0.32"/>
+<rect x="194.9" y="296.7" width="18.8" height="16.6" rx="2" fill="#f85149" fill-opacity="0.32"/>
+<rect x="239.0" y="296.7" width="18.8" height="17.1" rx="2" fill="#f85149" fill-opacity="0.32"/>
+<rect x="283.2" y="258.9" width="18.8" height="37.8" rx="2" fill="#3fb950" fill-opacity="0.32"/>
+<rect x="327.3" y="296.7" width="18.8" height="17.3" rx="2" fill="#f85149" fill-opacity="0.32"/>
+<rect x="371.4" y="296.7" width="18.8" height="17.3" rx="2" fill="#f85149" fill-opacity="0.32"/>
+<rect x="415.5" y="258.5" width="18.8" height="38.2" rx="2" fill="#3fb950" fill-opacity="0.32"/>
+<rect x="459.6" y="258.8" width="18.8" height="37.9" rx="2" fill="#3fb950" fill-opacity="0.32"/>
+<rect x="503.7" y="258.4" width="18.8" height="38.3" rx="2" fill="#3fb950" fill-opacity="0.32"/>
+<rect x="547.8" y="296.7" width="18.8" height="17.0" rx="2" fill="#f85149" fill-opacity="0.32"/>
+<rect x="591.9" y="296.7" width="18.8" height="16.6" rx="2" fill="#f85149" fill-opacity="0.32"/>
+<rect x="636.0" y="296.7" width="18.8" height="16.9" rx="2" fill="#f85149" fill-opacity="0.32"/>
+<rect x="680.2" y="258.2" width="18.8" height="38.4" rx="2" fill="#3fb950" fill-opacity="0.32"/>
+<rect x="724.3" y="258.6" width="18.8" height="38.0" rx="2" fill="#3fb950" fill-opacity="0.32"/>
+<rect x="768.4" y="296.7" width="18.8" height="17.1" rx="2" fill="#f85149" fill-opacity="0.32"/>
+<rect x="812.5" y="258.5" width="18.8" height="38.2" rx="2" fill="#3fb950" fill-opacity="0.32"/>
+<rect x="856.6" y="296.7" width="18.8" height="16.7" rx="2" fill="#f85149" fill-opacity="0.32"/>
+<polyline fill="none" stroke="#3fb950" stroke-width="2.8" points="72.0,296.7 116.1,258.5 160.2,275.9 204.3,292.5 248.4,309.5 292.6,271.7 336.7,289.1 380.8,306.4 424.9,268.2 469.0,230.3 513.1,192.0 557.2,209.0 601.3,225.6 645.4,242.5 689.6,204.1 733.7,166.1 777.8,183.2 821.9,145.0 866.0,161.8"/>
+<circle cx="116.1" cy="258.5" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="160.2" cy="275.9" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="204.3" cy="292.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="248.4" cy="309.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="292.6" cy="271.7" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="336.7" cy="289.1" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="380.8" cy="306.4" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="424.9" cy="268.2" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="469.0" cy="230.3" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="513.1" cy="192.0" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="557.2" cy="209.0" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="601.3" cy="225.6" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="645.4" cy="242.5" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="689.6" cy="204.1" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="733.7" cy="166.1" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="777.8" cy="183.2" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="821.9" cy="145.0" r="4.5" fill="#3fb950" stroke="#0d1117" stroke-width="1.3"/>
+<circle cx="866.0" cy="161.8" r="4.5" fill="#f85149" stroke="#0d1117" stroke-width="1.3"/>
+<text x="874.0" y="153.8" fill="#3fb950" font-size="12" font-weight="700">+$171.10</text>
 <text x="72.0" y="373" text-anchor="middle" class="ax">Başlangıç</text>
-<text x="212.1" y="373" text-anchor="middle" class="ax">#4 2Z</text>
-<text x="352.2" y="373" text-anchor="middle" class="ax">#7 CARDS</text>
-<text x="492.4" y="373" text-anchor="middle" class="ax">#13 YB</text>
-<text x="632.5" y="373" text-anchor="middle" class="ax">#15 ENJ</text>
-<text x="772.6" y="373" text-anchor="middle" class="ax">#18 ATH</text>
-<text x="866.0" y="373" text-anchor="middle" class="ax">#20 AVNT</text>
+<text x="204.3" y="373" text-anchor="middle" class="ax">#4 2Z</text>
+<text x="336.7" y="373" text-anchor="middle" class="ax">#7 CARDS</text>
+<text x="469.0" y="373" text-anchor="middle" class="ax">#13 YB</text>
+<text x="601.3" y="373" text-anchor="middle" class="ax">#15 ENJ</text>
+<text x="733.7" y="373" text-anchor="middle" class="ax">#18 ATH</text>
+<text x="866.0" y="373" text-anchor="middle" class="ax">#21 CTC</text>
 <rect x="24" y="399" width="852" height="108" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="38" y="421" fill="#f0f6fc" font-size="13" font-weight="700">Bugün Açılan İşlemler (2027-01-02) — 2 adet</text>
 <text x="36" y="441" text-anchor="start" class="th">Coin</text>
@@ -91,14 +93,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="862" y="441" text-anchor="end" class="th">K/Z ($)</text>
 <line x1="36" y1="448" x2="864" y2="448" stroke="#30363d"/>
 <text x="36" y="466" text-anchor="start" fill="#f0f6fc" font-size="11.5" font-weight="700">#21 [B] CTC</text>
-<text x="122" y="466" text-anchor="start" fill="#d29922" font-size="11.5" font-weight="700">AÇIK</text>
+<text x="122" y="466" text-anchor="start" fill="#f85149" font-size="11.5" font-weight="700">SL</text>
 <text x="185" y="466" text-anchor="start" fill="#8b949e" font-size="11.5" font-weight="400">10:14</text>
 <text x="325" y="466" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.071715</text>
 <text x="425" y="466" text-anchor="end" fill="#3fb950" font-size="11.5" font-weight="400">0.0773088</text>
 <text x="525" y="466" text-anchor="end" fill="#f85149" font-size="11.5" font-weight="400">0.0694775</text>
-<text x="630" y="466" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.07</text>
-<text x="740" y="466" text-anchor="end" fill="#f85149" font-size="11.5" font-weight="700">-0.83R</text>
-<text x="862" y="466" text-anchor="end" fill="#f85149" font-size="11.5" font-weight="700">-$16.58</text>
+<text x="630" y="466" text-anchor="end" fill="#e6edf3" font-size="11.5" font-weight="400">0.0694775</text>
+<text x="740" y="466" text-anchor="end" fill="#f85149" font-size="11.5" font-weight="700">-1.06R</text>
+<text x="862" y="466" text-anchor="end" fill="#f85149" font-size="11.5" font-weight="700">-$21.24</text>
 <text x="36" y="492" text-anchor="start" fill="#f0f6fc" font-size="11.5" font-weight="700">#20 [B] AVNT</text>
 <text x="122" y="492" text-anchor="start" fill="#3fb950" font-size="11.5" font-weight="700">TP</text>
 <text x="185" y="492" text-anchor="start" fill="#8b949e" font-size="11.5" font-weight="400">06:01</text>
