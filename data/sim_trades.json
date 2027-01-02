@@ -1,5 +1,5 @@
 {
-  "next_id": 21,
+  "next_id": 22,
   "trades": [
     {
       "id": 1,
@@ -1220,6 +1220,67 @@
       "limit_price": 0.043765,
       "expires_ts": 1798858890015,
       "signal_price": 0.04494
+    },
+    {
+      "id": 21,
+      "channel": "B",
+      "sym": "CTC-USDT",
+      "coin": "CTC",
+      "category": "DEFI - DEX",
+      "status": "PENDING",
+      "opened_ts": 1798873915659,
+      "opened_at": "2027-01-02 10:11",
+      "opened_candle_ts": 1798873860000,
+      "last_checked_candle_ts": 1798873860000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 641.03,
+      "risk_usd": 20.0,
+      "sl_pct": 3.12,
+      "tp_pct": 7.8,
+      "entry_price": 0.071715,
+      "tp_price": 0.07730877000000001,
+      "sl_price": 0.069477492,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.07395,
+      "max_price": 0.071715,
+      "min_price": 0.071715,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 6.43,
+      "vol15": 22545.4,
+      "med15": 7027.3,
+      "vol_med_x": 3.21,
+      "spread_pct": 0.532,
+      "wick_pct": 0.0,
+      "ofi": 0.23,
+      "ask_wall_ratio": 0.63,
+      "taker_buy_pct": 86.2,
+      "rsi14": 50.47,
+      "pos_24h": 0.565,
+      "ml_prob": 0.299,
+      "ml_drivers": [
+        "RSI(14)(+0.21)",
+        "Stop Mesafe(-0.11)",
+        "15dk Yükseliş(+0.08)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 13.4933,
+        "rise_pct": 6.434,
+        "rsi14": 50.47,
+        "pos_24h": 0.565,
+        "sl_pct": 3.12,
+        "is_ayi": 1.0,
+        "wick_pct": 0.0,
+        "log_vol_med_x": 1.437
+      },
+      "limit_price": 0.071715,
+      "expires_ts": 1798877515659,
+      "signal_price": 0.07395
     }
   ]
 }
