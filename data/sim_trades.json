@@ -1,5 +1,5 @@
 {
-  "next_id": 20,
+  "next_id": 21,
   "trades": [
     {
       "id": 1,
@@ -1159,6 +1159,67 @@
       "limit_price": 4.82,
       "expires_ts": 1798829768264,
       "signal_price": 4.9
+    },
+    {
+      "id": 20,
+      "channel": "B",
+      "sym": "AVNT-USDT",
+      "coin": "AVNT",
+      "category": "DEFI - DEX",
+      "status": "PENDING",
+      "opened_ts": 1798855290015,
+      "opened_at": "2027-01-02 05:01",
+      "opened_candle_ts": 1798855260000,
+      "last_checked_candle_ts": 1798855260000,
+      "closed_ts": null,
+      "closed_at": "",
+      "size_usd": 746.27,
+      "risk_usd": 20.0,
+      "sl_pct": 2.68,
+      "tp_pct": 6.7,
+      "entry_price": 0.043765,
+      "tp_price": 0.04669725499999999,
+      "sl_price": 0.042592097999999995,
+      "be_trigger_price": null,
+      "be_active": false,
+      "fee_pct": 0.1,
+      "exit_price": null,
+      "last_price": 0.04494,
+      "max_price": 0.043765,
+      "min_price": 0.043765,
+      "pnl_usd": 0.0,
+      "pnl_pct": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "alert_rise_pct": 7.66,
+      "vol15": 120632.6,
+      "med15": 7617.2,
+      "vol_med_x": 15.84,
+      "spread_pct": 0.222,
+      "wick_pct": 25.5,
+      "ofi": 0.17,
+      "ask_wall_ratio": 0.7,
+      "taker_buy_pct": 50.3,
+      "rsi14": 71.36,
+      "pos_24h": 0.9588,
+      "ml_prob": 0.2945,
+      "ml_drivers": [
+        "24s Konum(+0.36)",
+        "RSI(14)(-0.12)",
+        "15dk Yükseliş(-0.07)"
+      ],
+      "ml_features": {
+        "log_vol_24h": 13.2541,
+        "rise_pct": 7.657,
+        "rsi14": 71.36,
+        "pos_24h": 0.9588,
+        "sl_pct": 2.68,
+        "is_ayi": 1.0,
+        "wick_pct": 25.53,
+        "log_vol_med_x": 2.8236
+      },
+      "limit_price": 0.043765,
+      "expires_ts": 1798858890015,
+      "signal_price": 0.04494
     }
   ]
 }
